@@ -60,4 +60,34 @@ coverage.xml
 .pyre/
 .venv/
 ttinter/
-cluster/
+/cluster/*
+!/cluster/turbulence/
+/cluster/turbulence/*
+!/cluster/turbulence/rounding_metrics.sh
+
+# Paper benchmark archive extracts to these original experiment paths.
+/metrics/data/masks/**
+!/metrics/data/masks/**/
+!/metrics/data/masks/**/*.py
+!/metrics/data/masks/full/wing3d-pass20-3573667/status.json
+/metrics/data/turbulence/fig6_rounding/**
+!/metrics/data/turbulence/fig6_rounding/**/
+!/metrics/data/turbulence/fig6_rounding/**/*.py
+!/metrics/data/turbulence/fig6_rounding/absolute_matched_ensemble/1e-8/divergence_summary.csv
+!/metrics/data/turbulence/fig6_rounding/absolute_matched_ensemble/1e-8/ranks_summary.csv
+/metrics/data/turbulence/fig6_rounding/logs/
+
+# Optional raster exports for plots distributed as PDFs.
+/examples/figs/p_metrics.png
+/examples/figs/probability_upsampling.png
+/examples/figs/quantum_finance_upsampling.png
+/metrics/plots/masks/*_results.png
+/metrics/plots/one_dimensional/derivatives/*.png
+/metrics/plots/one_dimensional/prrlu_vs_k/**/*.png
+/metrics/plots/one_dimensional/v8/*.png
+/metrics/plots/turbulence/completed_cluster/*.png
+/metrics/plots/turbulence/synthetic_results.png
+/metrics/plots/wing/3d/3d_wing_three_panel.png
+/metrics/plots/wing/3d/error_*.png
+/metrics/plots/wing/3d/global_pivots/*.png
+/metrics/plots/wing/mask/wing_mask_results.png

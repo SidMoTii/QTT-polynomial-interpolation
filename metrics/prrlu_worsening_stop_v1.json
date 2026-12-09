@@ -1,0 +1,15 @@
+{
+  "job_id": "3572393",
+  "launcher": "cluster/masks/prrlu_worsening_stop_pilot.sh",
+  "levels": [19, 21],
+  "max_sweeps": 100,
+  "worsening_patience": 3,
+  "worsening_rtol": 0.01,
+  "worsening_min_sweeps": 5,
+  "returned_iterate": "last",
+  "saved_tt_snapshots_per_fit": 1,
+  "history": "scalar errors, ranks, and active pivot records; no earlier TT snapshots",
+  "report": "metrics/PRRLU_WORSENING_STOP_PILOT.md",
+  "data_directory": "metrics/data/masks/pilots/prrlu_worsening_stop_v1",
+  "plot_stem": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_worsening_stop_v1"
+}

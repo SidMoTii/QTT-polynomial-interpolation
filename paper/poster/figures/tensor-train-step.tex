@@ -1,0 +1,26 @@
+% A single summand Q_k tensor T_k, drawn in a 422 x 69 mm poster scope.
+\begin{scope}[x=1mm,y=-1mm,
+    every node/.style={inner sep=0pt,outer sep=0pt,font=\PosterFont{38}{43}},
+    ttbond/.style={draw=Slate,line width=2.4pt,line cap=round},
+    ttcore/.style={rounded corners=1.5mm,line width=2.4pt}]
+  \node at (102,8) {Shifted coarse train $Q_k$};
+  \node[text=Violet] at (320,8) {Fine polynomial train $T_k$};
+  % Interior bonds may have higher rank. The tensor product joins the
+  % one-dimensional boundary bonds of Q_k and T_k.
+  \draw[ttbond] (23,37) -- (100,37);
+  \draw[ttbond] (143,37) -- (315,37);
+  \draw[ttbond] (358,37) -- (399,37);
+  \foreach \xx in {111,122,133,326,337,348}
+    \fill[Slate] (\xx,37) circle[radius=1.3mm];
+  \node[text=Slate,font=\PosterFont{34}{40}] at (211,27) {rank 1};
+  \foreach \xx/\digit in {23/{a_1},75/{a_2},173/{a_n}}{
+    \draw[ttbond] (\xx,37) -- (\xx,52);
+    \draw[ttcore,draw=Slate,fill=Slate!13] (\xx-9,29) rectangle (\xx+9,45);
+    \node[anchor=north] at (\xx,54) {$\digit$};
+  }
+  \foreach \xx/\digit in {249/{b_1},290/{b_2},399/{b_m}}{
+    \draw[ttbond] (\xx,37) -- (\xx,52);
+    \draw[ttcore,draw=Violet,fill=Violet!10] (\xx-9,29) rectangle (\xx+9,45);
+    \node[anchor=north] at (\xx,54) {$\digit$};
+  }
+\end{scope}

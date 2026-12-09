@@ -1,0 +1,13 @@
+{
+  "job_id": "3572253",
+  "launcher": "cluster/masks/prrlu_convergence_diagnostic.sh",
+  "cases": ["baseline_p19", "baseline_p21", "local_cutoff_p19"],
+  "max_sweeps_per_case": 100,
+  "reference_rmse_guide": 5e-15,
+  "threshold_policy": "Guide only; no validation-based stopping or success-driven retries",
+  "data_directory": "metrics/data/masks/pilots/prrlu_convergence_v1",
+  "plot_directory": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics",
+  "report": "metrics/PRRLU_CONVERGENCE_DIAGNOSTIC.md",
+  "production_pivoting_modified": false,
+  "replacements_stopped": ["3571244_0", "3571244_1", "3571244_2"]
+}

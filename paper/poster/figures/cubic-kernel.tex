@@ -1,0 +1,26 @@
+% Place this 305 x 110 mm plot in a shifted poster scope.
+\begin{scope}[x=1mm,y=-1mm,
+    every node/.style={inner sep=0pt,outer sep=0pt,font=\PosterFont{36}{41}}]
+  % x = 157 + 52t, y = 85 - 111 beta(t). The Bezier controls give
+  % the exact cubic pieces of the centered cardinal B-spline at -2,-1,0,1,2.
+  \def\kernelcurve{(53,85)
+    .. controls (70.333,85) and (87.667,85) .. (105,66.5)
+    .. controls (122.333,48) and (139.667,11) .. (157,11)
+    .. controls (174.333,11) and (191.667,48) .. (209,66.5)
+    .. controls (226.333,85) and (243.667,85) .. (261,85)}
+  \fill[Violet!7] \kernelcurve -- cycle;
+  \foreach \yy/\value in {11/{2/3},48/{1/3}}{
+    \draw[Slate!35,dashed,line width=1.25pt] (31,\yy) -- (157,\yy);
+    \node[anchor=east] at (25,\yy) {$\value$};
+  }
+  \draw[Slate,line width=2pt] (31,6) -- (31,85) -- (281,85);
+  \foreach \xx/\value in {53/-2,105/-1,157/0,209/1,261/2}{
+    \draw[Slate,line width=2pt] (\xx,85) -- (\xx,88);
+    \node[anchor=north] at (\xx,90) {$\value$};
+  }
+  \draw[Violet,line width=4.8pt,line join=round,line cap=round]
+    (38,85) -- \kernelcurve -- (276,85);
+  \node[anchor=west] at (287,85) {$x$};
+  \draw[Violet,line width=1.8pt] (187,35) -- (199,17) -- (205,17);
+  \node[anchor=west,text=Violet] at (209,17) {Cubic B-spline};
+\end{scope}

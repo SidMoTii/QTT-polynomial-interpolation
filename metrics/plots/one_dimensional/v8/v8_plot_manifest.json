@@ -1,0 +1,1511 @@
+{
+  "collected_at": "2026-11-20T09:40:07.021809+00:00",
+  "source_files": {
+    "1d_function_ed_vld_reset_v8_split_maxvol_hard_fullrmse_r20_s40.jsonl": {
+      "file": "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_hard_fullrmse_r20_s40.jsonl",
+      "bytes_collected": 1117818,
+      "pending_tail_bytes": 0,
+      "sha256": "7309a606a6f5859cf7f5cb6143443018f93b69f66eb2c2eb36b2de66a67f2086"
+    },
+    "1d_function_ed_vld_reset_v8_split_maxvol_hard_fullrmse_r21to50_s40.jsonl": {
+      "file": "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_hard_fullrmse_r21to50_s40.jsonl",
+      "bytes_collected": 1681386,
+      "pending_tail_bytes": 0,
+      "sha256": "59e55f3c2976ff76ee08f0e3c78051ed5469fcddc7c1b39111b20d3b35901ace"
+    },
+    "1d_function_ed_vld_reset_v8_split_maxvol_loose_fullrmse_r20_s40.jsonl": {
+      "file": "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_loose_fullrmse_r20_s40.jsonl",
+      "bytes_collected": 1118799,
+      "pending_tail_bytes": 0,
+      "sha256": "0514f3ff72cabc1f42fe0a701a523894dbede2e01f0ebacfac74e18029eff758"
+    },
+    "1d_function_ed_vld_reset_v8_split_maxvol_loose_fullrmse_r21to50_s40.jsonl": {
+      "file": "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_loose_fullrmse_r21to50_s40.jsonl",
+      "bytes_collected": 1683032,
+      "pending_tail_bytes": 0,
+      "sha256": "ddc81a06df5c8cc7065ed68d3b9cf06e2c45db4511671087fd1850ee44a27752"
+    },
+    "1d_function_ed_vld_reset_v8_split_prrlu_hard_fullrmse_r20_s40.jsonl": {
+      "file": "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_hard_fullrmse_r20_s40.jsonl",
+      "bytes_collected": 1336659,
+      "pending_tail_bytes": 0,
+      "sha256": "140c523f4a40f36f1df36f9f1aa7e1c7808a16f3ddbb6b1c493336a5dd287b3f"
+    },
+    "1d_function_ed_vld_reset_v8_split_prrlu_hard_fullrmse_r21to50_s40.jsonl": {
+      "file": "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_hard_fullrmse_r21to50_s40.jsonl",
+      "bytes_collected": 2003496,
+      "pending_tail_bytes": 0,
+      "sha256": "44f1a4c3d847083c0337a534f4468b7f8e8c9536c1af6f5fd9e925eae49c91a4"
+    },
+    "1d_function_ed_vld_reset_v8_split_prrlu_loose_fullrmse_r20_s40.jsonl": {
+      "file": "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_loose_fullrmse_r20_s40.jsonl",
+      "bytes_collected": 1309563,
+      "pending_tail_bytes": 0,
+      "sha256": "04446eae07dd5791c1fc55ae660dc13133ed948c59b1799bc86409a613744503"
+    },
+    "1d_function_ed_vld_reset_v8_split_prrlu_loose_fullrmse_r21to50_s40.jsonl": {
+      "file": "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_loose_fullrmse_r21to50_s40.jsonl",
+      "bytes_collected": 1966992,
+      "pending_tail_bytes": 0,
+      "sha256": "0edcf061b09ddedafcaef636174c9bf6096c5fb725e263b62ee7ba8827b6610b"
+    },
+    "1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r20.jsonl": {
+      "file": "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r20.jsonl",
+      "bytes_collected": 7311835,
+      "pending_tail_bytes": 0,
+      "sha256": "469c27ff1b07735114165d4801a4dfed51dbacdc0e5f60ec498a51a8878bc53e"
+    },
+    "1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r21to50.jsonl": {
+      "file": "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r21to50.jsonl",
+      "bytes_collected": 10969462,
+      "pending_tail_bytes": 0,
+      "sha256": "74560511c1c95bb216c8c2e6e62f14d285f1e84b241c73b8ff4e713aaf640d7b"
+    }
+  },
+  "inputs": {
+    "tti/shared/fullrmse": {
+      "files": [
+        "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r20.jsonl",
+        "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r21to50.jsonl"
+      ],
+      "rows": 4500,
+      "target_repetitions": 50,
+      "repetitions_min": 50,
+      "repetitions_max": 50,
+      "usable_min": 50,
+      "usable_max": 50,
+      "complete": true,
+      "complete_blocks_per_scale": {
+        "19": 50,
+        "20": 50,
+        "21": 50,
+        "22": 50,
+        "23": 50,
+        "24": 50,
+        "25": 50,
+        "26": 50,
+        "27": 50,
+        "28": 50
+      },
+      "capped_records": 0,
+      "per_point": [
+        {
+          "method": "TTI B3",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI B3",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI B3",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI B3",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI B3",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI B3",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI B3",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI B3",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI B3",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI B3",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI K",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI K",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI K",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI K",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI K",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI K",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI K",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI K",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI K",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI K",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI Keys",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI Keys",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI Keys",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI Keys",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI Keys",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI Keys",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI Keys",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI Keys",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI Keys",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "TTI Keys",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI B3",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI B3",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI B3",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI B3",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI B3",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI B3",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI B3",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI B3",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI B3",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI B3",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI K",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI K",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI K",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI K",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI K",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI K",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI K",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI K",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI K",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI K",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI Keys",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI Keys",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI Keys",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI Keys",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI Keys",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI Keys",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI Keys",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI Keys",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI Keys",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d TTI Keys",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI B3",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI B3",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI B3",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI B3",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI B3",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI B3",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI B3",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI B3",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI B3",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI B3",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI K",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI K",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI K",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI K",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI K",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI K",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI K",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI K",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI K",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI K",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI Keys",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI Keys",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI Keys",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI Keys",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI Keys",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI Keys",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI Keys",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI Keys",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI Keys",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd TTI Keys",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        }
+      ]
+    },
+    "maxvol/hard/fullrmse": {
+      "files": [
+        "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_hard_fullrmse_r20_s40.jsonl",
+        "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_hard_fullrmse_r21to50_s40.jsonl"
+      ],
+      "rows": 1500,
+      "target_repetitions": 50,
+      "repetitions_min": 50,
+      "repetitions_max": 50,
+      "usable_min": 50,
+      "usable_max": 50,
+      "complete": true,
+      "complete_blocks_per_scale": {
+        "19": 50,
+        "20": 50,
+        "21": 50,
+        "22": 50,
+        "23": 50,
+        "24": 50,
+        "25": 50,
+        "26": 50,
+        "27": 50,
+        "28": 50
+      },
+      "capped_records": 0,
+      "per_point": [
+        {
+          "method": "cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        }
+      ]
+    },
+    "prrlu/hard/fullrmse": {
+      "files": [
+        "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_hard_fullrmse_r20_s40.jsonl",
+        "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_hard_fullrmse_r21to50_s40.jsonl"
+      ],
+      "rows": 1500,
+      "target_repetitions": 50,
+      "repetitions_min": 50,
+      "repetitions_max": 50,
+      "usable_min": 27,
+      "usable_max": 50,
+      "complete": true,
+      "complete_blocks_per_scale": {
+        "19": 50,
+        "20": 50,
+        "21": 50,
+        "22": 50,
+        "23": 50,
+        "24": 50,
+        "25": 50,
+        "26": 50,
+        "27": 50,
+        "28": 50
+      },
+      "capped_records": 66,
+      "per_point": [
+        {
+          "method": "cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 27
+        },
+        {
+          "method": "cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 30
+        },
+        {
+          "method": "cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 35
+        },
+        {
+          "method": "cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 48
+        },
+        {
+          "method": "cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 46
+        },
+        {
+          "method": "cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 49
+        },
+        {
+          "method": "cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 49
+        },
+        {
+          "method": "cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        }
+      ]
+    },
+    "maxvol/loose/fullrmse": {
+      "files": [
+        "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_loose_fullrmse_r20_s40.jsonl",
+        "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_loose_fullrmse_r21to50_s40.jsonl"
+      ],
+      "rows": 1500,
+      "target_repetitions": 50,
+      "repetitions_min": 50,
+      "repetitions_max": 50,
+      "usable_min": 50,
+      "usable_max": 50,
+      "complete": true,
+      "complete_blocks_per_scale": {
+        "19": 50,
+        "20": 50,
+        "21": 50,
+        "22": 50,
+        "23": 50,
+        "24": 50,
+        "25": 50,
+        "26": 50,
+        "27": 50,
+        "28": 50
+      },
+      "capped_records": 0,
+      "per_point": [
+        {
+          "method": "cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        }
+      ]
+    },
+    "prrlu/loose/fullrmse": {
+      "files": [
+        "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_loose_fullrmse_r20_s40.jsonl",
+        "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_loose_fullrmse_r21to50_s40.jsonl"
+      ],
+      "rows": 1500,
+      "target_repetitions": 50,
+      "repetitions_min": 50,
+      "repetitions_max": 50,
+      "usable_min": 39,
+      "usable_max": 50,
+      "complete": true,
+      "complete_blocks_per_scale": {
+        "19": 50,
+        "20": 50,
+        "21": 50,
+        "22": 50,
+        "23": 50,
+        "24": 50,
+        "25": 50,
+        "26": 50,
+        "27": 50,
+        "28": 50
+      },
+      "capped_records": 19,
+      "per_point": [
+        {
+          "method": "cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 39
+        },
+        {
+          "method": "cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 47
+        },
+        {
+          "method": "cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 47
+        },
+        {
+          "method": "cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 49
+        },
+        {
+          "method": "cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 49
+        },
+        {
+          "method": "cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "d cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 19,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 20,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 21,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 22,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 23,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 24,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 25,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 26,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 27,
+          "saved": 50,
+          "usable": 50
+        },
+        {
+          "method": "dd cross",
+          "scale": 28,
+          "saved": 50,
+          "usable": 50
+        }
+      ]
+    }
+  },
+  "figures": [
+    {
+      "title": "Maxvol + PRRLU / hard / fullrmse",
+      "stem": "v8_combined_hard_fullrmse_3x4",
+      "coverage": "Both backends are shown separately; shared TTI records are counted once. maxvol: 50\u201350 saved repetitions per point (target 50); 50\u201350 usable after excluding 0 sweep-capped rows. prrlu: 50\u201350 saved repetitions per point (target 50); 27\u201350 usable after excluding 66 sweep-capped rows. TTI: 50\u201350 saved repetitions per point (target 50); 50\u201350 usable after excluding 0 sweep-capped rows."
+    },
+    {
+      "title": "Total time: K vs both crosses / hard / fullrmse / linear axis",
+      "stem": "v8_K_vs_cross_hard_fullrmse_total_time_linear",
+      "fit": "v8_K_vs_cross_hard_fullrmse_total_time_linear_fits.csv",
+      "coverage": "K uses one shared coarse setup for all three outputs. Cross totals sum three independent fits. Lines fit T = a + b M in seconds to the per-level means; a and b are printed inside each total-time plot. Totals use complete paired cross/TTI blocks; capped blocks are excluded. maxvol: 50\u201350 saved repetitions per point (target 50); 50\u201350 usable after excluding 0 sweep-capped rows. prrlu: 50\u201350 saved repetitions per point (target 50); 27\u201350 usable after excluding 66 sweep-capped rows. TTI: 50\u201350 saved repetitions per point (target 50); 50\u201350 usable after excluding 0 sweep-capped rows."
+    },
+    {
+      "title": "Maxvol + PRRLU / loose / fullrmse",
+      "stem": "v8_combined_loose_fullrmse_3x4",
+      "coverage": "Both backends are shown separately; shared TTI records are counted once. maxvol: 50\u201350 saved repetitions per point (target 50); 50\u201350 usable after excluding 0 sweep-capped rows. prrlu: 50\u201350 saved repetitions per point (target 50); 39\u201350 usable after excluding 19 sweep-capped rows. TTI: 50\u201350 saved repetitions per point (target 50); 50\u201350 usable after excluding 0 sweep-capped rows."
+    },
+    {
+      "title": "Total time: K vs both crosses / loose / fullrmse / linear axis",
+      "stem": "v8_K_vs_cross_loose_fullrmse_total_time_linear",
+      "fit": "v8_K_vs_cross_loose_fullrmse_total_time_linear_fits.csv",
+      "coverage": "K uses one shared coarse setup for all three outputs. Cross totals sum three independent fits. Lines fit T = a + b M in seconds to the per-level means; a and b are printed inside each total-time plot. Totals use complete paired cross/TTI blocks; capped blocks are excluded. maxvol: 50\u201350 saved repetitions per point (target 50); 50\u201350 usable after excluding 0 sweep-capped rows. prrlu: 50\u201350 saved repetitions per point (target 50); 39\u201350 usable after excluding 19 sweep-capped rows. TTI: 50\u201350 saved repetitions per point (target 50); 50\u201350 usable after excluding 0 sweep-capped rows."
+    }
+  ],
+  "bond_profiles": {
+    "file": "metrics/data/masks/v8_bond_profiles_M28.json",
+    "scale": 28,
+    "rep": 1,
+    "description": "Representative reconstructed core ranks, not repetition averages."
+  },
+  "plot_cleanup": {
+    "cleaned_at": "2026-11-27T11:07:08.480868+04:00",
+    "retained_stems": [
+      "v8_K_vs_cross_hard_fullrmse_total_time_linear",
+      "v8_K_vs_cross_loose_fullrmse_total_time_linear",
+      "v8_combined_hard_fullrmse_3x4",
+      "v8_combined_loose_fullrmse_3x4"
+    ],
+    "formats": [
+      "png",
+      "pdf"
+    ],
+    "selection": "Complete full-grid three-method comparisons; linear total-time plots"
+  }
+}

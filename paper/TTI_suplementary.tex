@@ -1,0 +1,846 @@
+\documentclass[
+  reprint,
+  amsmath,
+  amssymb,
+  aps,
+  floatfix,
+  prx,
+  longbibliography
+]{revtex4-2}
+\usepackage[american]{babel}
+\usepackage[normalem]{ulem}
+\usepackage{mathpazo}
+\usepackage{lmodern}
+\usepackage{physics}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{braket}
+%\usepackage{subfigure}
+\usepackage{dsfont}
+\usepackage{indentfirst}
+\usepackage{xcolor}
+\usepackage{mathrsfs}
+\usepackage{algpseudocode}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[unicode=true,bookmarks=false,hidelinks]{hyperref}
+\usepackage{bbm}
+\usepackage{multirow}
+\usepackage{hhline}
+\usepackage{xspace}
+
+\usepackage{placeins}     %  
+% Float tuning (helps, but not strictly required)
+\usepackage{ragged2e} % for \justifying (optional but recommended)
+
+\makeatletter
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \small
+  \parbox{\linewidth}{\justifying #1\quad #2\par}%
+  \vskip\belowcaptionskip
+}
+\makeatother
+
+%\
+
+\newcommand{\G}[2]{\exp\!\Big(-\tfrac12\big(\tfrac{x-#1}{#2}\big)^{\!2}\Big)}
+\newcommand{\C}[2]{\sin\!\Big(2\pi\big[#1\,x+\tfrac12(#2-#1)x^2\big]\Big)}
+\newcommand{\pp}[1]{(#1)_+}
+\newcommand{\quotes}[1]{``#1''}
+\newcommand{\eg}{\emph{e.g.}\xspace}
+\newcommand{\ie}{\emph{i.e.}\xspace}
+
+\newcommand{\identity}{\mathbbm{1}}
+\newcommand{\thetabf}{\boldsymbol{\theta}}
+\newcommand{\varphibf}{\boldsymbol{\varphi}}
+\newcommand{\omegabf}{\boldsymbol{\omega}}
+\newcommand{\etat}{\eta_{t}}
+\newcommand{\vecu}{\boldsymbol{u}}
+\newcommand{\vecv}{\boldsymbol{v}}
+\newcommand{\vecx}{\mathbf{x}}
+\newcommand{\vecy}{\mathbf{y}}
+\newcommand{\veca}{\mathbf{a}}
+\newcommand{\normx}{\norm{\vecx}}
+\newcommand{\sphere}{\mathbb{S}^{d-1}}
+\newcommand{\euclidean}{\mathbb{R}^{d}}
+\newcommand{\metric}{\boldsymbol{g}}
+\newcommand{\loss}{\mathcal{L}}
+\newcommand{\partialbf}{\boldsymbol{\partial}}
+\newcommand{\jacobian}{\mathbf{J}}
+\newcommand{\average}[1]{\mathbb{E}_{\thetabf}\left(#1\right)}
+
+\newcommand{\cnot}{$\operatorname{CNOT}~$}
+\newcommand{\xxz}{$\operatorname{XXZ}~$}
+\newcommand{\tfim}{$\operatorname{TFIM}$}
+\newcommand{\hwe}{$\operatorname{HWE}$}
+\newcommand{\he}{$\operatorname{HE}$}
+\newcommand{\heop}{$\operatorname{HE \, OP}$}
+\newcommand{\qol}{$\operatorname{QOL}$}
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\expmap}{ExpMap}
+\DeclareMathOperator{\Grad}{grad}
+\DeclareMathOperator{\Time}{TIME}
+
+\newcommand{\chem}[1]{\ensuremath{\operatorname{#1}}}
+
+
+%
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+
+\makeatletter
+
+\makeatother
+
+\usepackage{newtxtext, newtxmath}
+\renewcommand{\rmdefault}{newtxtext}
+\renewcommand{\sfdefault}{newtxtext}
+
+
+\begin{document}
+
+\title{Supplemental Material \\ {\normalsize Efficient upsampling for tensor-network and quantum-state encoded functions}}
+\author{Siddhartha Guzman}
+\author{Egor Tiunov}
+\author{Leandro Aolita}
+\affiliation{Quantum Research Center, Technology Innovation Institute, Abu Dhabi, UAE}
+
+%
+\maketitle
+%
+
+%\onecolumngrid
+\section{Supplementary Note 1 --- Polynomial Encoding and Shift Matrices}
+
+\vspace{.1cm}
+
+\label{App: plot_shift_encoding}
+In this note, we summarize the constructive QTT representation of polynomials given in \cite{oseledets_constructive_2013}. We also explain how to avoid exponentially small entries in the last core. Moreover, we show how to build shift operators as rank-2 MPOs for an arbitrary shift index.
+
+\subsection{Polynomials}
+\label{app:qtt_polynomials}
+
+Let \(M(x)=\sum_{k=0}^p c_k x^k\) be a degree-\(p\) polynomial defined on \([0,1)\) and sampled at the points \(x_i=i/2^N\), where \(i=\sum_{m=1}^N a_m 2^{N-m}\), \(a_m\in\{0,1\}\), and \(t_m=a_m 2^{-m}\). Reshaping the vector \(\{M(x_i)\}_{i=0}^{2^N-1}\) into the \(N\)-way tensor \(M_{a_1\cdots a_N}\), we can write its TT decomposition as \(M_{a_1\cdots a_N}=G_1(a_1)\cdots G_N(a_N)\). The cores are
+
+\begin{equation}
+\begin{aligned}
+G_1(a_1)&=\bigl(\phi_0(t_1),\ldots,\phi_p(t_1)\bigr),\\
+[G_k(a_k)]_{i,j}&=
+\begin{cases}
+\displaystyle\binom{i}{\,i-j\,} t_k^{\,i-j}, & i\ge j,\\
+0, & i<j,
+\end{cases}\\
+G_N(a_N)&=(1,\;t_N,\;\ldots,\;t_N^p)^\top,
+\end{aligned}
+\end{equation}
+
+where \(\phi_s(x)=\sum_{k=s}^p c_k \binom{k}{s} x^{k-s}\), with \(i,j=0,\dots,p\) and \(2\le k\le N-1\).
+
+We observe that the entries of the last core are proportional to powers of \(2^{-N}\). To avoid this issue, note that this decomposition is based on the binomial expansion \((u+v)^m=\sum_{j=0}^m \binom{m}{j} u^j v^{m-j}\), or, more generally, on polynomial sequences of binomial type, characterized by \(P_n(x+y)=\sum_{k=0}^n \binom{n}{k} P_k(x)P_{n-k}(y)\). Therefore, instead of working directly in the monomial basis, we may first rewrite \(M(x)\) in another polynomial basis and then perform the same construction.
+
+A useful choice is the Abel polynomial sequence, defined by \(A_0(x)=1\) and \(A_n(x)=x(x-an)^{n-1}\) for \(n\ge1\). Choosing \(a=\frac{1-2^N}{2^N}\) avoids exponentially small values in the last core. If we rewrite \(M(x)=\sum_{k=0}^p d_k A_k(x)\), then the corresponding encoding is
+
+\begin{equation}
+\begin{aligned}
+G_1(a_1)&=\bigl(\phi_0^A(t_1),\ldots,\phi_p^A(t_1)\bigr),\\
+[G_k(a_k)]_{i,j}&=
+\begin{cases}
+\displaystyle\binom{i}{\,i-j\,} A_{i-j}(t_k), & i\ge j,\\
+0, & i<j,
+\end{cases}\\
+G_N(a_N)&=(1,\;A_1(t_N),\;\ldots,\;A_p(t_N))^\top,
+\end{aligned}
+\end{equation}
+
+where \(\phi_s^A(x)=\sum_{k=s}^p d_k \binom{k}{s} A_{k-s}(x)\), with \(i,j=0,\dots,p\) and \(2\le k\le N-1\).
+
+\subsection{Shift Matrices}
+\label{app:shift_matrices}
+
+We now restate the results of~\cite{Kazeev2013}, writing the explicit TT cores of the shift operators. For \(k \in \{0,\dots,2^N-1\}\), we define the shift matrices \(S^{(k)}_{aa'}\), \(R^{(k)}_{aa'}\), and \(L^{(k)}_{aa'}\), with \(a,a' \in \{0,\ldots,2^N-1\}\), by
+\begin{equation}
+\begin{aligned}
+S_{aa'}^{(k)}  &= \delta_{a,(a'-k)\bmod 2^N},\\
+R_{aa'}^{(k)}  &= \mathbf{1}_{\{\,a = a' + k < 2^N\,\}},\\
+L_{aa'}^{(k)}  &= \mathbf{1}_{\{\,a' = a + k < 2^N\,\}}.
+\end{aligned}
+\end{equation}
+where \(\mathbf{1}_{\{\cdot\}}\) denotes the indicator function, which equals \(1\) if the condition in the subscript is satisfied and \(0\) otherwise. Here, \(S^{(k)}\) is the periodic (circular) shift by \(k\) positions, \(R^{(k)}\) is the right shift by \(k\) positions with zeros at the top, and \(L^{(k)}\) is the left shift by \(k\) positions with zeros at the bottom.
+
+Now write the shift index \(k\) in binary form as \(k=\sum_{i=0}^{N-1}2^i k_i\), and the indices \(a\) and \(a'\) in inverse binary ordering as \(a=\sum_{i=1}^N 2^{N-i} a_i\) and \(a'=\sum_{i=1}^N 2^{N-i} a'_i\), with \(k_i,a_i,a'_i \in \{0,1\}\). Then the shift matrices can be written as rank-2 MPOs:
+\begin{equation}
+\begin{aligned}
+S^{(k)}_{aa'} &= \mathcal{S}_{k_1}(c_1)\, G_{k_2}(c_2)\cdots G_{k_{N-1}}(c_{N-1})\, \mathcal{G}_{k_N}(c_N), \\
+R^{(k)}_{aa'} &= \mathcal{R}_{k_1}(c_1)\, G_{k_2}(c_2)\cdots G_{k_{N-1}}(c_{N-1})\, \mathcal{G}_{k_N}(c_N), \\
+L^{(k)}_{aa'} &= \mathcal{L}_{k_1}(c_1)\, G_{k_2}(c_2)\cdots G_{k_{N-1}}(c_{N-1})\, \mathcal{G}_{k_N}(c_N),
+\end{aligned}
+\end{equation}
+where \(c_i=(a_i,a'_i)\).
+
+In the equations above, the TT cores take different values depending on the binary digit \(k_i\). Explicitly, they are
+\begin{equation}
+\begin{aligned}
+\mathcal{S}_0(c_i) &=
+\begin{bmatrix}
+\delta_{a_i a'_i} & \delta_{a_i\,1-a'_i}
+\end{bmatrix},
+&
+\mathcal{S}_1(c_i) &=
+\begin{bmatrix}
+\delta_{a_i\,1-a'_i} & \delta_{a_i a'_i}
+\end{bmatrix}, \\
+\mathcal{R}_0(c_i) &=
+\begin{bmatrix}
+\delta_{a_i a'_i} & \delta_{a_i1}\,\delta_{a'_i0}
+\end{bmatrix},
+&
+\mathcal{R}_1(c_i) &=
+\begin{bmatrix}
+\delta_{a_i1}\,\delta_{a'_i0} & 0
+\end{bmatrix}, \\
+\mathcal{L}_0(c_i) &=
+\begin{bmatrix}
+0 & \delta_{a_i0}\,\delta_{a'_i1}
+\end{bmatrix},
+&
+\mathcal{L}_1(c_i) &=
+\begin{bmatrix}
+\delta_{a_i0}\,\delta_{a'_i1} & \delta_{a_i a'_i}
+\end{bmatrix}, \\
+G_0(c_i) &=
+\begin{bmatrix}
+\delta_{a_i a'_i} & \delta_{a_i1}\,\delta_{a'_i0} \\
+0 & \delta_{a_i0}\,\delta_{a'_i1}
+\end{bmatrix},
+&
+G_1(c_i) &=
+\begin{bmatrix}
+\delta_{a_i1}\,\delta_{a'_i0} & 0 \\
+\delta_{a_i0}\,\delta_{a'_i1} & \delta_{a_i a'_i}
+\end{bmatrix}, \\
+\mathcal{G}_0(c_i) &=
+\begin{bmatrix}
+\delta_{a_i a'_i} \\ 0
+\end{bmatrix},
+&
+\mathcal{G}_1(c_i) &=
+\begin{bmatrix}
+\delta_{a_i1}\,\delta_{a'_i0} \\
+\delta_{a_i0}\,\delta_{a'_i1}
+\end{bmatrix}.
+\end{aligned}
+\end{equation}
+
+For periodic boundary conditions, \(S^{(k)}\) is used. For more general problems, \(R^{(k)}\) and \(L^{(k)}\) are used together with appropriate boundary conditions.
+
+\section{Supplementary Note 2 --- Interpolation Methods}
+\label{app:interpolation_methods}
+
+In this note, we collect several techniques for constructing smooth interpolants and approximants from discrete data. Each subsection introduces a different approach, ranging from local polynomial formulas and spline constructions to convolution-based kernels, and provides the basic definitions needed in practice. These methods offer flexibility in balancing smoothness, support width, and computational cost.
+
+\subsection{Local Lagrange Interpolants}
+\label{app:lagrange}
+
+A local Lagrange interpolant of degree \(m\) on the interval \([x_i,x_{i+1}]\) is built from a stencil of \(m+1\) nearby nodes containing \(x_i\) and \(x_{i+1}\). Let \(J_i=\{s_i,\dots,s_i+m\}\) denote such a stencil, chosen as centered as possible around the midpoint of \([x_i,x_{i+1}]\). For example, when \(m=3\), a natural centered choice is \(J_i=\{i-1,i,i+1,i+2\}\). Near the boundary, the stencil is shifted so that all indices remain valid.
+
+For \(k\in J_i\), define the local Lagrange basis functions by \(\ell_{i,k}^{(m)}(x)=\prod_{j\in J_i,\;j\neq k}\frac{x-x_j}{x_k-x_j}\), so that \(\ell_{i,k}^{(m)}(x_j)=\delta_{kj}\) for all \(j,k\in J_i\). The interpolant on \([x_i,x_{i+1}]\) is then 
+
+\begin{equation}
+    F_i(x)=\sum_{k\in J_i}\ell_{i,k}^{(m)}(x)\,f(x_k).
+\end{equation} 
+Repeating this construction interval by interval yields a piecewise-polynomial interpolant that uses only local data. Adjacent pieces agree at the grid nodes, so the resulting interpolant is typically \(C^0\), although its derivatives may jump across interval boundaries.
+
+\subsection{Natural Cubic Splines}
+\label{app:natural_splines}
+
+A natural cubic spline is the unique piecewise-cubic function \(F\in C^2\) defined on $[x_1,x_N]$ such that \(F(x_k)=f(x_k)\) for all grid points and \(F''(x_1)=F''(x_N)=0\). Thus, unlike the local Lagrange interpolant, the spline is globally \(C^2\).
+
+On a uniform grid, with \(h=x_{k+1}-x_k\) for all \(k\), let \(f_k=f(x_k)\) and \(m_k=F''(x_k)\). The values \(\{m_k\}\) determine the curvature of the spline and satisfy, for \(k=2,\dots,N-1\), the tridiagonal system \(m_{k-1}+4m_k+m_{k+1}=\frac{6}{h^2}(f_{k+1}-2f_k+f_{k-1})\), together with the natural boundary conditions \(m_1=m_N=0\).
+
+Once \(\{m_k\}\) are known, the spline on \([x_k,x_{k+1}]\) is the unique cubic determined by the endpoint values \(f_k,f_{k+1}\) and the endpoint second derivatives \(m_k,m_{k+1}\). Writing \(t=(x-x_k)/h\in[0,1]\), one convenient form is 
+
+\begin{equation}
+\begin{aligned}
+F(x)&=(1-t)f_k+tf_{k+1}\\
+&\quad-\frac{h^2}{6}t(1-t)
+  \big[(2-t)m_k+(1+t)m_{k+1}\big].
+\end{aligned}
+\end{equation} 
+In this form, the first two terms correspond to linear interpolation, while the last two terms add the cubic correction needed to match the curvature and ensure global \(C^2\) smoothness.
+
+Although this linear system can be encoded as a low-rank MPO and solved with a \texttt{DMRG}-like method such as \texttt{ALS} or \texttt{AMEn}, this approach does not by itself provide a theoretical bound on the TT ranks, since the solution MPS is obtained variationally.
+
+\subsection{B--Spline Quasi-Interpolants}
+\label{sec:bsplines}
+
+For smooth approximation, one may use the normalized degree-\(p\) B-spline basis \(\{B_k^{(p)}\}\) on a uniform grid of spacing \(h\). There are two equivalent constructions.
+
+\noindent\textbf{Cox--de Boor recursion.}
+Define the zeroth-degree basis by \(B_k^{(0)}(x)=\chi(x-x_k)\), where \(\chi(x)=1\) for \(0\le x<h\) and \(\chi(x)=0\) otherwise, i.e. \(\chi\) is the box function of width \(h\). Higher-degree splines are then built recursively as
+\begin{equation}
+\begin{aligned}
+B_k^{(p)}(x)
+&=\frac{x-x_k}{p h}B_k^{(p-1)}(x)\\
+&\quad+\frac{x_{k+p+1}-x}{p h}B_{k+1}^{(p-1)}(x),\quad p\ge1.
+\end{aligned}
+\end{equation}
+
+\noindent\textbf{Iterated convolution.}
+Equivalently, a degree-\(p\) B-spline is obtained as the \((p+1)\)-fold self-convolution of \(\chi\):
+\begin{equation}
+\begin{aligned}
+B^{(p)}(x)&=h^{-p}
+\underbrace{(\chi*\cdots*\chi)}_{p+1\text{ factors}}(x),\\
+B_k^{(p)}(x)&=B^{(p)}(x-x_k).
+\end{aligned}
+\end{equation}
+This convolutional view makes the smoothing effect of B-splines explicit.
+
+For quasi-interpolation, it is convenient to use the centered cardinal B-spline kernel \(\beta_p\), obtained by recentering \(B^{(p)}\). On the uniform grid \(x_i=ih\), the simplest convolutional quasi-interpolant is
+\begin{equation}
+F(x)
+=
+\sum_{i\in\mathbb{Z}}
+f(x_i)\,
+\beta_p\!\left(\frac{x-x_i}{h}\right).
+\end{equation}
+For $p\geq1$, this operator reproduces constants and linear functions. For sufficiently smooth \(f\), it yields a \(C^{p-1}\) approximation with error \(\|f-F\|_{L^\infty}=\mathcal{O}(h^2)\), independently of the spline degree \(p\). Higher-order \(\mathcal{O}(h^{p+1})\) rates are possible with classical spline quasi-interpolants, but then the coefficients are no longer simply \(c_i=f(x_i)\). Instead, they are local linear combinations of nearby samples, i.e. a prefiltering step that produces an effective kernel with larger support.
+
+For the cubic case (\(p=3\)), the centered kernel is
+\begin{equation}
+\beta_3(t)=
+\begin{cases}
+\dfrac{1}{6}\bigl(4-6t^2+3|t|^3\bigr), & |t|<1,\\[1mm]
+\dfrac{1}{6}\bigl(2-|t|\bigr)^3, & 1\le |t|<2,\\[1mm]
+0, & |t|\ge2.
+\end{cases}
+\end{equation}
+Hence,
+\begin{equation}
+F(x)
+=
+\sum_{i=1}^{n}
+f(x_i)\,
+\beta_3\!\left(\frac{x-x_i}{h}\right).
+\end{equation}
+
+On each interval \([x_i,x_{i+1})\), setting \(t=(x-x_i)/h\in[0,1)\), the cubic quasi-interpolant can be written in local form as
+\begin{equation}
+F(x)
+=
+\sum_{k=-1}^{2}
+f(x_{i+k})\,P^{(k)}(t),
+\end{equation}
+where
+\[
+P^{(-1)}(t)=\frac{(1-t)^3}{6},\qquad
+P^{(0)}(t)=\frac{4-6t^2+3t^3}{6},
+\]
+\[
+P^{(1)}(t)=\frac{1+3t+3t^2-3t^3}{6},\qquad
+P^{(2)}(t)=\frac{t^3}{6}.
+\]
+Equivalently,
+\begin{equation}
+\left. F(x)\right|_{x\in[x_i,x_{i+1})}
+=
+\bigl[1\;\;t\;\;t^2\;\;t^3\bigr]\,
+M\,
+\begin{bmatrix}
+f_{i-1}\\
+f_i\\
+f_{i+1}\\
+f_{i+2}
+\end{bmatrix},
+\end{equation}
+with
+\[
+M=\frac{1}{6}
+\begin{bmatrix}
+1 & 4 & 1 & 0\\
+-3 & 0 & 3 & 0\\
+3 & -6 & 3 & 0\\
+-1 & 3 & -3 & 1
+\end{bmatrix}.
+\]
+
+In three dimensions, the tensor-product cubic quasi-interpolant is
+\begin{equation}
+\begin{aligned}
+F(x,y,z)
+&=\sum_{i,j,k} f(x_i,y_j,z_k)\,
+\beta_3\!\left(\frac{x-x_i}{h}\right)\\
+&\qquad{}\times\beta_3\!\left(\frac{y-y_j}{h}\right)
+\beta_3\!\left(\frac{z-z_k}{h}\right).
+\end{aligned}
+\end{equation}
+
+Equivalently, one may apply the 1D cubic quasi-interpolant successively along each axis. If \((x,y,z)\in[x_i,x_{i+1})\times[y_j,y_{j+1})\times[z_k,z_{k+1})\), define
+\begin{equation}
+\begin{aligned}
+T_{\alpha,\beta}(z)
+&=\mathrm{CA}_z\bigl(
+ f_{i+\alpha,j+\beta,k-1}, f_{i+\alpha,j+\beta,k},\\
+&\qquad f_{i+\alpha,j+\beta,k+1},
+ f_{i+\alpha,j+\beta,k+2};\,z\bigr),
+\end{aligned}
+\end{equation}
+for \(\alpha,\beta\in\{-1,0,1,2\}\), then
+\begin{equation}
+U_\alpha(y,z)
+=
+\mathrm{CA}_y\!\left(
+T_{\alpha,-1}(z),
+T_{\alpha,0}(z),
+T_{\alpha,1}(z),
+T_{\alpha,2}(z);\,y
+\right),
+\end{equation}
+for \(\alpha\in\{-1,0,1,2\}\), and finally
+\begin{equation}
+F(x,y,z)
+=
+\mathrm{CA}_x\!\left(
+U_{-1}(y,z),
+U_0(y,z),
+U_1(y,z),
+U_2(y,z);\,x
+\right),
+\end{equation}
+where \(\mathrm{CA}_u\) denotes the 1D cubic approximant along axis \(u\). This stencil-based construction is local, smooth, and avoids the solution of global systems.
+
+
+
+
+\subsection{Cubic Convolution (Keys) Interpolation}
+\label{sec:keys}
+
+Cubic convolution, as introduced by Keys~\cite{Keys1981}, provides a \(C^1\) interpolant without solving a linear system for the coefficients, unlike natural splines; see App.~\ref{app:natural_splines}. We start from the kernel-based interpolation formula
+\begin{equation}
+F(x)=\sum_{k} f(x_k)\,\varphi\!\left(\frac{x-x_k}{h}\right),
+\end{equation}
+where the Keys kernel is given by (see Fig.~\ref{fig:cubic_kernels})
+\begin{equation}
+\label{eq:keys}
+\varphi(r)=
+\begin{cases}
+\dfrac{3}{2}|r|^3-\dfrac{5}{2}|r|^2+1, & 0\le |r|<1,\\[0.5ex]
+-\dfrac{1}{2}|r|^3+\dfrac{5}{2}|r|^2-4|r|+2, & 1\le |r|<2,\\[0.25ex]
+0, & |r|\ge 2.
+\end{cases}
+\end{equation}
+Since \(\varphi\) has support in \([-2,2]\), only four neighboring samples contribute on each interval.
+
+For \(x\in[x_i,x_{i+1})\), set \(t=(x-x_i)/h\in[0,1)\). Then the interpolant depends on the four-point stencil \(\{f_{i-1},f_i,f_{i+1},f_{i+2}\}\) and can be written as
+\begin{equation}
+F(x)
+=
+\begin{bmatrix}
+1 & t & t^2 & t^3
+\end{bmatrix}
+M_{\mathrm{Keys}}
+\begin{bmatrix}
+f_{i-1}\\ f_i\\ f_{i+1}\\ f_{i+2}
+\end{bmatrix},
+\end{equation}
+with
+\begin{equation}
+M_{\mathrm{Keys}}=
+\begin{bmatrix}
+0 & 1 & 0 & 0\\[0.25ex]
+-\tfrac12 & 0 & \tfrac12 & 0\\[0.25ex]
+1 & -\tfrac52 & 2 & -\tfrac12\\[0.25ex]
+-\tfrac12 & \tfrac32 & -\tfrac32 & \tfrac12
+\end{bmatrix}.
+\end{equation}
+Equivalently,
+\begin{equation}
+F(x)
+=
+\sum_{k=-1}^{2} f(x_{i+k})\,P^{(k)}(t),
+\end{equation}
+where
+\[
+P^{(-1)}(t)=-\tfrac12 t+t^2-\tfrac12 t^3,\qquad
+P^{(0)}(t)=1-\tfrac52 t^2+\tfrac32 t^3,
+\]
+\[
+P^{(1)}(t)=\tfrac12 t+2t^2-\tfrac32 t^3,\qquad
+P^{(2)}(t)=-\tfrac12 t^2+\tfrac12 t^3.
+\]
+
+This construction satisfies \(F(x_j)=f(x_j)\) and yields a compactly supported \(C^1\) interpolant.
+
+The extension to higher dimensions is straightforward and is performed sequentially, one dimension at a time. For \((x,y,z)\in[x_i,x_{i+1})\times[y_j,y_{j+1})\times[z_k,z_{k+1})\), define
+\begin{equation}
+\begin{aligned}
+T_{\alpha,\beta}(z)
+&=\mathrm{CC}_z\bigl(
+ f_{i+\alpha,j+\beta,k-1}, f_{i+\alpha,j+\beta,k},\\
+&\qquad f_{i+\alpha,j+\beta,k+1},
+ f_{i+\alpha,j+\beta,k+2};\,z\bigr),
+\end{aligned}
+\end{equation}
+for \(\alpha,\beta\in\{-1,0,1,2\}\), then
+\begin{equation}
+U_\alpha(y,z)
+=
+\mathrm{CC}_y\!\left(
+T_{\alpha,-1}(z),
+T_{\alpha,0}(z),
+T_{\alpha,1}(z),
+T_{\alpha,2}(z);\,y
+\right),
+\end{equation}
+for \(\alpha\in\{-1,0,1,2\}\), and finally
+\begin{equation}
+F(x,y,z)
+=
+\mathrm{CC}_x\!\left(
+U_{-1}(y,z),
+U_0(y,z),
+U_1(y,z),
+U_2(y,z);\,x
+\right),
+\end{equation}
+where \(\mathrm{CC}_u\) denotes the 1D cubic convolution operator along coordinate \(u\).
+
+The kernel in Eq.~\eqref{eq:keys} has convergence rate \(\mathcal{O}(h^3)\), where \(h\) is the grid spacing. The \(C^1\) six-point cubic interpolating kernel in Fig.~\ref{fig:cubic_kernels} has convergence rate \(\mathcal{O}(h^4)\) and is given by
+\begin{equation}
+\phi(r)=
+\begin{cases}
+\displaystyle \frac{4|r|^3}{3}-\frac{7|r|^2}{3}+1, & 0\le |r|<1,\\[0.5em]
+\displaystyle -\frac{7|r|^3}{12}+3|r|^2-\frac{59|r|}{12}+\frac{5}{2}, & 1\le |r|<2,\\[0.5em]
+\displaystyle \frac{|r|^3}{12}-\frac{2|r|^2}{3}+\frac{7|r|}{4}-\frac{3}{2}, & 2\le |r|<3,\\[0.5em]
+0, & |r|\ge 3.
+\end{cases}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1\columnwidth]{figures/cubic_kernels.pdf}
+  \caption{\textbf{Cubic kernels:} a four-neighbor interpolation kernel with \(\mathcal{O}(h^3)\) convergence, a six-neighbor cubic interpolation kernel with \(\mathcal{O}(h^4)\) convergence, and a cubic B-spline quasi-approximation kernel with \(\mathcal{O}(h^2)\).}
+  \label{fig:cubic_kernels}
+\end{figure}
+
+\subsection{Six-tap cubic quasi-interpolation with \texorpdfstring{\(K_3\)}{K3}}
+\label{sec:k3}
+
+The kernel \(K_3\) used in the 1D benchmark is an even \(C^2\) piecewise cubic with support \([-3,3]\). To construct it, take a symmetric linear combination of the centered cubic spline \(\beta_3\) from Sec.~\ref{sec:bsplines} and its two unit shifts. If \(A\) is the central coefficient and \(B\) is the coefficient of each shift, the zeroth and second moment conditions require \(A+2B=1\) and \(1/3+2B=0\). This gives
+\begin{equation}
+\label{eq:k3-construction}
+K_3(t)=\frac{4}{3}\beta_3(t)
+-\frac{1}{6}\bigl[\beta_3(t-1)+\beta_3(t+1)\bigr].
+\end{equation}
+Writing \(z=|t|\), the local cubics are
+\begin{equation}
+\label{eq:k3}
+K_3(t)=
+\begin{cases}
+(15-27z^2+14z^3)/18, & 0\le z<1,\\
+(69-117z+63z^2-11z^3)/36, & 1\le z<2,\\
+-(3-z)^3/36, & 2\le z<3,\\
+0, & z\ge3.
+\end{cases}
+\end{equation}
+
+For \(x=x_i+hu\) with \(u\in[0,1)\), the six local polynomial pieces are \(P^{(k)}(u)=K_3(u-k)\), \(k=-2,\ldots,3\). The benchmark uses one-sided cubic extrapolation for samples outside the domain. The pieces satisfy
+\begin{equation}
+\sum_{k=-2}^{3} P^{(k)}(u)(k-u)^\ell=\delta_{\ell0},
+\qquad \ell=0,\ldots,3.
+\end{equation}
+Thus \(K_3\) reproduces polynomials through degree three. For exact coarse samples on a stencil where \(f\) is \(C^4\), Taylor expansion gives a reconstruction error of \(\mathcal O(h^{4-r})\) for derivative orders \(r=0,1,2\).
+
+\iffalse
+\subsection{Mitchell‐Netravali Filters}
+\label{sec:mitchell}
+
+Mitchell–Netravali filters form a family of compactly supported, piecewise-cubic kernels widely used in image processing, computer graphics, and signal reconstruction. They form a family of piecewise‐cubics parameterized by \((B,C)\).  For \(\lvert r\rvert<2\), these filters provide a tunable balance between sharpness, smoothness, and ringing artifacts by adjusting two parameters $(B,C)$. Moreover, they enable direct, local approximations with $C^1$ continuity, making them efficient and practical for real-time applications such as image resampling, anti-aliasing, and texture generation.
+
+
+\begin{equation}
+\label{eq:mitchell}
+M_{B,C}(r)
+=\frac{1}{6}
+\begin{cases}
+\begin{aligned}[t]
+&(12-9B-6C)\,|r|^3\\
+&-(18-12B-6C)\,|r|^2\\
+&+6-2B
+\end{aligned}
+&|r|<1,\\
+\begin{aligned}[t]
+&(-B-6C)\,|r|^3\\
+&+(6B+30C)\,|r|^2\\
+&-(12B+48C)\,|r|\\
+&+8B+24C
+\end{aligned}
+&1\le|r|<2,\\
+0,&\text{otherwise}.
+\end{cases}
+\end{equation}
+
+
+Then $F(x) =\sum_{k=1}^{N} M_{B,C}\!\Bigl(\tfrac{\lvert x - x_{k}\rvert}{h}\Bigr)\,f(x_{k})$
+is a \(C^{1}\) interpolant.  In particular, if \((B,C)=(1,0)\), then \(M_{1,0}(r)=B^{(3)}(r)\), the cubic B‐spline. Likewise, if $(B,C) = \bigl(0,\,\tfrac{1}{2}\bigr)$, the filter reduces to the Keys' cubic kernel.
+\fi
+
+\iffalse
+\subsection{ \textcolor{blue}{Kernel‐Based Interpolation (Radial Basis Functions)} \textcolor{red}{OPTIONAL} }
+
+\textcolor{red}{We can include an application of fourier/cosine interpolation via cardinal functions}
+
+
+Radial Basis Function (RBF) interpolation constructs a smooth interpolant \(F(x)\) in one (or more) dimensions by centering a radially symmetric kernel \(\phi(r)\) at each data point \(x_{k}\).  Given \(\{(x_{k},f(x_{k}))\}_{k=1}^{N}\), one seeks
+\[
+F(x) 
+\;=\; 
+\sum_{k=1}^{N} c_{k}\,\phi\Bigl(\lvert x - x_{k}\rvert\Bigr),
+\]
+together with the interpolation conditions \(F(x_{j})=f(x_{j})\) for \(j=1,\dots,N\).  This yields the \(N\times N\) linear system
+\[
+\sum_{k=1}^{N} c_{k}\,\phi\bigl(\lvert x_{j} - x_{k}\rvert\bigr)
+\;=\; f(x_{j}),
+\quad j=1,\dots,N,
+\]
+which is typically nonsingular provided \(\phi\) is chosen from a class of strictly positive‐definite kernels.
+
+Common choices of \(\phi(r)\) include Gaussian \(\bigl(e^{-(\varepsilon r)^{2}}\bigr)\), multiquadric \(\bigl(\sqrt{1 + (\varepsilon r)^{2}}\bigr)\), and thin‐plate spline \(\bigl(r^{3}\bigr)\).  When \(\phi\) has global support, each evaluation of \(F(x)\) requires \(O(N)\) work.  To obtain locality, one may choose compactly supported RBFs (Wendland functions), e.g.\ in one dimension:
+\[
+\phi(r) 
+= 
+(1 - r)_{+}^{\,4}\,(4r + 1), 
+\quad
+r=\frac{\lvert x - x_{k}\rvert}{R},
+\]
+which vanishes for \(r\ge1\).  Then 
+\[
+F(x)
+\;=\;
+\sum_{\lvert x - x_{k}\rvert \le R} c_{k}\,\phi\bigl(\tfrac{\lvert x - x_{k}\rvert}{R}\bigr)
+\]
+involves only neighboring points within distance \(R\).  In \(D\) dimensions, one replaces \(\lvert x - x_{k}\rvert\) by \(\|\mathbf{x} - \mathbf{x}_{k}\|\) and solves the analogous system for \(\{c_{k}\}\).  
+
+Once \(\{c_{k}\}\) are determined, evaluating \(F\) at any \(x\) costs \(O(1)\) if \(\phi\) is compactly supported, or \(O(N)\) if \(\phi\) is globally supported.  RBF interpolation is especially well‐suited for scattered data in higher dimensions, as no tensor‐product grid is required.
+
+\fi
+
+
+\section{Supplementary Note 3 --- Additional Applications and Benchmarks}
+
+\vspace{.1cm}
+
+\label{app:extra}
+This note gives further benchmarks for function encoding, image upsampling, synthetic noise, and quantum probability upsampling. Unless stated otherwise, the classical examples use interleaved QTT.
+
+\subsection{Function Encoding}
+\subsubsection{1D Function}
+\label{sec:1dfunciton}
+The one-dimensional benchmark uses the function
+
+
+% --- compact equation block (column-width friendly) ---
+\begingroup
+\small
+\setlength{\arraycolsep}{3pt}\renewcommand{\arraystretch}{1.05}
+\begin{align}
+f(x)
+&= A\,\tanh\!\Big(\frac{B(x)+B_g(x)+K_+(x)+K_-(x)}{2.5}\Big), \quad \quad \quad A=1,\nonumber\\[1pt]
+B(x)
+&= 0.28\,\sin(16\pi x)\,\G{0.20}{0.07} \nonumber\\
+&\quad + 0.24\,\cos(44\pi x)\,\G{0.36}{0.05} \nonumber\\
+&\quad + 0.20\,\C{5}{18}\,\G{0.58}{0.12} \nonumber\\
+&\quad + 0.18\,\sin(120\pi x)\,\G{0.73}{0.03}, \nonumber\\
+B_g(x)
+&= 0.07\,\sin(2\pi\!\cdot\!1.8\,x+0.2)
+ + 0.05\,\cos(2\pi\!\cdot\!3.3\,x+0.9), \nonumber\\
+K_+(x)
+&= \sum_{(a,s,w)\in\mathcal{H}_+} w\,\pp{x-a}^{3}\,\G{a}{s}, \nonumber\\[-2pt]
+\mathcal{H}_+
+&= \{(0.22,0.030,{+}0.8),\ (0.37,0.025,{-}0.6),\nonumber\\
+&\quad (0.61,0.035,{+}0.7),\ (0.82,0.022,{-}0.5)\}, \nonumber\\
+K_-(x)
+&= \sum_{(b,s,w)\in\mathcal{H}_-} w\,\pp{b-x}^{3}\,\G{b}{s}, \nonumber\\[-2pt]
+\mathcal{H}_-
+&= \{(0.28,0.030,{-}0.6),\ (0.42,0.028,{+}0.5),\nonumber\\
+&\quad (0.68,0.030,{-}0.5),\ (0.88,0.022,{+}0.4)\}.
+\label{eq:fh3}
+\end{align}
+
+The function is $C^2$, with jumps in its third derivative at the knots of the truncated cubic terms.
+\endgroup
+
+\noindent\begin{minipage}{\columnwidth}
+    \centering
+    \includegraphics[width=\columnwidth]{figures/function_derivatives_total_time.pdf}
+    \captionof{figure}{\textbf{Combined construction time for $f$, $f^\prime$, and $f^{\prime\prime}$.}
+    Time is in seconds. TTI with $K_3$ includes one shared coarse setup and all three fine-grid builds. The prrLU \texttt{TT-Cross} total sums the three independent fit times using the 20 passing fits of $f$ and all 20 Richardson fits per derivative at each resolution. The curves show means and one-standard-error bands.}
+    \label{fig:combined-derivative-time}
+\end{minipage}\par
+
+\subsubsection{Correlated Gaussian Function}
+
+For a two-dimensional correlated Gaussian, Fig.~\ref{fig:corr_gaussian} shows relative $\ell^2$ errors that vary little across the tested target grids for each TTI initialization. The coarse grid spacing is fixed across those targets. The TTI maximum rank is higher, but the added low-rank cores give a lower storage ratio at the largest tested resolutions.
+
+\begin{figure}[!tbp]
+    \centering
+    \includegraphics[width=0.9\columnwidth]{figures/corr_gaussian_results.pdf}
+    \caption{\textbf{Two-dimensional correlated Gaussian.} We compare a direct TT-Cross fit with TTI starting from a coarse TT-SVD or TT-Cross representation. Panel (a) shows relative $\ell^2$ error and construction time. Panel (b) shows maximum bond rank and storage as a percentage of the dense grid.}
+    \label{fig:corr_gaussian}
+\end{figure}
+
+\subsubsection{Soft 2D Masks}
+
+Sharp indicator functions can require large TT ranks~\cite{NezFernndez2025}. We use smooth masks as in Ref.~\cite{Peddinti2024}. Figure~\ref{fig:wing_mask} shows that TT-SVD followed by TTI gives lower error and lower storage ratios than direct TT-Cross over the tested airfoil grids. Figure~\ref{fig:circle_mask} gives the corresponding comparison for a centered circular mask.
+
+\begin{figure}[htbp!]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{figures/wing_mask_results.pdf}
+    \caption{\textbf{Two-dimensional airfoil mask.} A direct TT-Cross fit is compared with TTI starting from coarse TT-SVD and TT-Cross representations. The inset shows the soft mask. The panels report the same measures as Fig.~\ref{fig:corr_gaussian}.}
+    \label{fig:wing_mask}
+\end{figure}
+
+\begin{figure}[!tbp]
+    \centering
+    \includegraphics[width=0.9\columnwidth]{figures/circle_mask_results.pdf}
+    \caption{\textbf{Two-dimensional circular mask.} A direct TT-Cross fit is compared with TTI starting from coarse TT-SVD and TT-Cross representations. The inset shows the soft mask. The panels report the same measures as Fig.~\ref{fig:corr_gaussian}.}
+    \label{fig:circle_mask}
+\end{figure}
+
+
+\FloatBarrier
+% ================= (a)–(c): two-column row =================
+\begin{figure*}[!tp]
+  \centering
+  \setlength{\tabcolsep}{2pt} % small horizontal spacing
+
+  \begin{subfigure}[b]{0.32\linewidth}
+    \includegraphics[width=\linewidth]{figures/original.pdf}
+    \subcaption{Original image ($2048\times 2048$)}
+    \label{fig:orig}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.32\linewidth}
+    \includegraphics[width=\linewidth]{figures/downscaled.pdf}
+    \subcaption{Downscaled image ($128\times 128$)}
+    \label{fig:down}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.32\linewidth}
+    \includegraphics[width=\linewidth]{figures/upscaled.pdf}
+    \subcaption{Upscaled reconstruction}
+    \label{fig:up}
+  \end{subfigure}
+
+  \caption{\textbf{Image super-resolution pipeline (visuals).}
+  (a) original, (b) downscaled, (c) upscaled reconstruction.
+  Source photograph by Jeremy Lishner, \href{https://unsplash.com/photos/gray-concrete-temple-qQkhVM9bp10}{\emph{Gray concrete temple}} (2019), used under the \href{https://unsplash.com/license}{Unsplash License}. Panel (a) shows a grayscale crop.
+  Quantitative metrics are reported in Fig.~\ref{fig:superresolution-metrics}.}
+  \label{fig:superresolution}
+\end{figure*}
+
+
+\subsection{Image Super Resolution}
+\label{sec: image_superesolution}
+
+\begin{figure}[!tbp]
+  \centering
+  \includegraphics[width=0.95\columnwidth]{figures/metrics.pdf}
+  \caption{\textbf{Storage and relative error.}
+  The storage ratio decreases across the tested resolutions.
+  We also report the \emph{percentage} \(\ell^2\) error between the upscaled image
+  \(\,2^{7}\!\times\!2^{7}\rightarrow 2^{x}\!\times\!2^{x}\,\) and the downscaled image
+  \(\,2^{11}\!\times\!2^{11}\rightarrow 2^{x}\!\times\!2^{x}\,\) to match sizes.}
+  \label{fig:superresolution-metrics}
+\end{figure}
+
+
+We start with a grayscale image of $2^{11}\times2^{11}$ pixels and downsample it to $2^7\times2^7$ pixels. We encode the coarse image as a QTT-I by TT-SVD and apply the Keys cubic kernel along both axes. The boundary values used by the stencil are encoded in QTT form.
+
+Figure~\ref{fig:superresolution} shows the original, coarse, and upsampled images. Figure~\ref{fig:superresolution-metrics} compares the upsampled QTT with a reference image resampled to the same resolution. It shows the relative $\ell^2$ error and the fraction of stored entries over the tested grids.
+
+\subsection{Synthetic Noise}
+\label{app: synthetic_noise_extra}
+
+\begin{figure}[!tbp]
+    \centering
+    \includegraphics[width=0.92\columnwidth]{figures/p_metrics.pdf}
+    \caption{\textbf{1D QTT Perlin noise.} This figure shows two one-dimensional applications of fractal Perlin noise. The number of scales $M$ is the total number of cores, then total number of points is $2^M$. On the left we created a \textit{natural} circle, i.e. a circle with embedded noise that makes it look more natural. On the right we show a simple 1D landscape. The circle is made of 3 octaves, whereas the landscape has 4. Both of them have an initial noise grid of $2^3$ gradients. A cubic fade function was used with persistence values of $1/2$ and $1/10$, respectively.}
+    \label{fig:1dperlin}
+\end{figure}
+
+
+
+This section contains examples of one- and two-dimensional applications of synthetic coherent noise. Showcasing Perlin noise and the midpoint algorithm as QTTs. 
+
+
+\subsubsection{1D Noise: Landscapes and offsets}
+
+
+
+Here we present a 1D application of coherent noise. In Fig.~\ref{fig:1dperlin} we show a random 1D terrain plotted in 2D. These types of procedurally generated terrains are used in side-scrolling games. Another 1D application is presented in Fig.~\ref{fig:1dperlin}, where Perlin noise can be used to create natural hand-written figures.
+The total number of points is $N = 2^m$, where $m$ is the number of scales. Both examples can be built with complexity $\mathcal{O}(\log(N))$ and show exponential memory compression.  
+
+
+
+
+\subsubsection{2D Noise: Terrains}
+\begin{figure}[!tbp]
+    \centering
+    \includegraphics[width=0.95\columnwidth]{figures/terrain_metrics_fill.pdf}
+    \caption{\textbf{2D terrain by midpoint displacement algorithm.} This figure shows the maximum rank and the compression of a 2D terrain generated by our 2D extension of our QTT midpoint displacement algorithm, versus the number of scales $M$, i.e. the number of cores per dimension. We show that the maximum bond dimension grows linearly with the number of scales, achieving an exponential compression as shown by the left line. Each random noise insertion is a QTT of rank 5 and we use the TTI procedure to do bilinear interpolation. We set $\alpha = \frac{1}{2}$ and a rounding of $10^{-6}$, which still captures all the image details. The grid is periodic and the size varies from $2^8 \times 2^8$ up to $2^{18}\times 2^{18}$. We show the colored heatmap of a randomly generated terrain in 2D and its embedding in a torus.}
+    \label{fig:midpoint2d}
+\end{figure}
+
+In this two-dimensional application, we demonstrate the generation of random coherent terrains embedded in a three-dimensional space using the midpoint displacement algorithm. Although Perlin or cubic noise methods could be used for this purpose, the midpoint displacement algorithm uses linear interpolation, producing lower-rank QTTs. Although the midpoint algorithm produces some noticeable artifacts, it is the basis for more refined algorithms such as \textit{diamond-square} algorithm \cite{fournier_computer_1982}, which is still used for terrain generation in commercial software. Fig.~\ref{fig:midpoint2d} shows the rank growth together with the compression of randomly generated 2D terrains using the TN version of the midpoint displacement algorithm. 
+
+
+
+\clearpage
+\subsection{Quantum Probability Upsampling}
+\label{sec:supp-quantum-probability-upsampling}
+
+For each one-dimensional density $g$, let $p_i^{(n)}\propto g(x_i)$ denote its normalized samples on a uniform $n$-qubit grid. We use direct state preparation to load $\sum_i\sqrt{p_i^{(9)}}\ket{i}$, then apply the degree-three B-spline circuit with three refinement qubits and two shift-control ancillas. We obtain the twelve-qubit marginal $\widehat{p}$ by statevector simulation. In both examples it agrees with direct evaluation of the periodic quasi-interpolant to within $10^{-17}$ per outcome.
+
+We compare $\widehat{p}$ with $p_{\mathrm{ref}}=p^{(12)}$ over the entire output register using relative $\ell^2$ error $E_2=\|\widehat{p}-p_{\mathrm{ref}}\|_2/\|p_{\mathrm{ref}}\|_2$ and total variation distance $d_{\mathrm{TV}}=\|\widehat{p}-p_{\mathrm{ref}}\|_1/2$.
+
+\subsubsection{Position density of a coherent-state superposition}
+
+We consider an even superposition of two harmonic-oscillator coherent states with equal mean position and opposite mean momenta, a motional Schr\"odinger cat state~\cite{MonroeCat1996}. In dimensionless oscillator units its position wavefunction is
+\begin{equation}
+\psi(q)\propto e^{-q^2/2}\bigl(e^{ip_0q}+e^{-ip_0q}\bigr).
+\end{equation}
+We sample $g(q)=e^{-q^2}\cos^2(p_0q)$ on $[-5,5)$ with $p_0=5$. Figure~\ref{fig:supp-probability-upsampling} shows the interference fringes and the small positive density introduced around their nodes by the cubic kernel. The full-grid errors are $E_2=3.77\times10^{-3}$ and $d_{\mathrm{TV}}=2.10\times10^{-3}$.
+
+\noindent\begin{minipage}{\columnwidth}
+    \centering
+    \includegraphics[width=\columnwidth]{figures/probability_upsampling.pdf}
+    \captionof{figure}{\textbf{Position density of a motional cat state.} (a) Simulated output and analytic reference, with the nine-qubit input samples shown in the inset around the first positive interference node. (b) Signed density error across the twelve-qubit output grid. Densities are probabilities divided by their grid spacing.}
+    \label{fig:supp-probability-upsampling}
+\end{minipage}\par
+
+\newpage
+\subsubsection{Quantum finance: European digital call}
+
+We encode the risk-neutral terminal-price density of the Black--Scholes model~\cite{BlackScholes1973} on $[0,400)$. For a non-dividend-paying asset with initial price $S_0=100$, maturity $T=1$, risk-free rate $r=0.03$, and volatility $\sigma=0.20$, the terminal price is lognormal with $\ln(S_T/S_0)\sim\mathcal{N}((r-\sigma^2/2)T,\sigma^2 T)$. The probability beyond the upper endpoint is $2.96\times10^{-12}$. Figure~\ref{fig:supp-digital-call} shows the output density and its full-grid error. We obtain $E_2=2.51\times10^{-4}$ and $d_{\mathrm{TV}}=1.32\times10^{-4}$.
+
+A cash-or-nothing digital call pays one unit if $S_T>K$. We append a payoff qubit and use a reversible comparator to flip it exactly for output indices with $S_T>K$. The discounted value is $e^{-rT}\Pr(\mathrm{flag}=1)$. At $K=110$, the simulated value is $0.3248463$. Direct thresholding on the nine-qubit grid gives $0.3287236$, direct evaluation on the twelve-qubit grid gives $0.3247998$, and the continuous lognormal model gives $0.3249568$.
+
+Over 401 equally spaced strikes on $[80,150]$, applying the threshold to the corresponding probability distributions gives pricing RMSEs of $3.00\times10^{-3}$ on the nine-qubit grid, $3.77\times10^{-4}$ after upsampling, and $3.75\times10^{-4}$ on the directly evaluated twelve-qubit grid. The comparison measures discretization error in the discounted threshold probability.
+
+\noindent\begin{minipage}{\columnwidth}
+    \centering
+    \includegraphics[width=\columnwidth]{figures/quantum_finance_upsampling.pdf}
+    \captionof{figure}{\textbf{European digital call.} (a) Risk-neutral terminal-price density before and after refinement. The shaded region gives the probability of a unit payout at strike $K$, and the inset resolves the grid near the strike. (b) Signed terminal-price density error across the twelve-qubit output grid.}
+    \label{fig:supp-digital-call}
+\end{minipage}\par
+
+\clearpage
+%\bibliographystyle{apsrev4-2}
+\bibliography{biblio}
+
+\end{document}

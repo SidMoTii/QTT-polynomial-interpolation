@@ -1,0 +1,446 @@
+{
+  "expected_pairs": 400,
+  "completed_pairs": 400,
+  "repetitions_per_level": 20,
+  "target_levels": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "timing_definition": "Fit time includes oracle queries and excludes full-grid scoring.",
+  "per_derivative": {
+    "d cross": {
+      "budget": 5e-10,
+      "overall": {
+        "paired_repetitions": 200,
+        "jointly_passing": 179,
+        "richardson": {
+          "pass_count": 190,
+          "mean_rmse": 2.1910540557968449e-10,
+          "mean_fit_s": 3.135760919107124,
+          "median_fit_s": 3.135964307934046,
+          "mean_jointly_passing_fit_s": 3.1772511084485986
+        },
+        "autodiff": {
+          "pass_count": 185,
+          "mean_rmse": 2.473183670906267e-10,
+          "mean_fit_s": 9.15783603281714,
+          "median_fit_s": 1.1124383201822639,
+          "mean_jointly_passing_fit_s": 10.114678796245482
+        }
+      },
+      "by_level": [
+        {
+          "M": 19,
+          "paired_repetitions": 20,
+          "jointly_passing": 17,
+          "richardson": {
+            "pass_count": 18,
+            "mean_rmse": 2.312018871573244e-10,
+            "mean_fit_s": 2.254359552823007,
+            "median_fit_s": 2.302749352529645,
+            "mean_jointly_passing_fit_s": 2.278431444483645
+          },
+          "autodiff": {
+            "pass_count": 19,
+            "mean_rmse": 2.2848913091136186e-10,
+            "mean_fit_s": 1.0302394137717783,
+            "median_fit_s": 1.0138669852167368,
+            "mean_jointly_passing_fit_s": 1.0475505687953794
+          }
+        },
+        {
+          "M": 20,
+          "paired_repetitions": 20,
+          "jointly_passing": 15,
+          "richardson": {
+            "pass_count": 19,
+            "mean_rmse": 2.0314343133396637e-10,
+            "mean_fit_s": 2.480320884566754,
+            "median_fit_s": 2.538387910462916,
+            "mean_jointly_passing_fit_s": 2.500995322937767
+          },
+          "autodiff": {
+            "pass_count": 16,
+            "mean_rmse": 3.1844570984717253e-10,
+            "mean_fit_s": 0.9113743593916297,
+            "median_fit_s": 0.919706791639328,
+            "mean_jointly_passing_fit_s": 0.9357290122658014
+          }
+        },
+        {
+          "M": 21,
+          "paired_repetitions": 20,
+          "jointly_passing": 17,
+          "richardson": {
+            "pass_count": 18,
+            "mean_rmse": 2.473222963629383e-10,
+            "mean_fit_s": 2.6586099142208695,
+            "median_fit_s": 2.561426253989339,
+            "mean_jointly_passing_fit_s": 2.6668504214681246
+          },
+          "autodiff": {
+            "pass_count": 17,
+            "mean_rmse": 2.3622263852115876e-10,
+            "mean_fit_s": 0.9796195399947465,
+            "median_fit_s": 0.9842326994985342,
+            "mean_jointly_passing_fit_s": 0.999640986761626
+          }
+        },
+        {
+          "M": 22,
+          "paired_repetitions": 20,
+          "jointly_passing": 19,
+          "richardson": {
+            "pass_count": 20,
+            "mean_rmse": 1.6330424284559952e-10,
+            "mean_fit_s": 2.9087248775176704,
+            "median_fit_s": 2.970851669088006,
+            "mean_jointly_passing_fit_s": 2.9072080188872
+          },
+          "autodiff": {
+            "pass_count": 19,
+            "mean_rmse": 2.5931169560133033e-10,
+            "mean_fit_s": 1.0503652757033706,
+            "median_fit_s": 1.0405589705333114,
+            "mean_jointly_passing_fit_s": 1.0388767710445743
+          }
+        },
+        {
+          "M": 23,
+          "paired_repetitions": 20,
+          "jointly_passing": 18,
+          "richardson": {
+            "pass_count": 20,
+            "mean_rmse": 1.677342975555545e-10,
+            "mean_fit_s": 3.088493036199361,
+            "median_fit_s": 3.1285516088828444,
+            "mean_jointly_passing_fit_s": 3.103769777239197
+          },
+          "autodiff": {
+            "pass_count": 18,
+            "mean_rmse": 2.4999253552872997e-10,
+            "mean_fit_s": 1.0637603643350304,
+            "median_fit_s": 1.0477932319045067,
+            "mean_jointly_passing_fit_s": 1.0747386851451464
+          }
+        },
+        {
+          "M": 24,
+          "paired_repetitions": 20,
+          "jointly_passing": 18,
+          "richardson": {
+            "pass_count": 18,
+            "mean_rmse": 2.7916230161444677e-10,
+            "mean_fit_s": 3.2343636728823184,
+            "median_fit_s": 3.2089834874495864,
+            "mean_jointly_passing_fit_s": 3.2639462468731733
+          },
+          "autodiff": {
+            "pass_count": 19,
+            "mean_rmse": 2.3651803030774364e-10,
+            "mean_fit_s": 1.1407534849829972,
+            "median_fit_s": 1.1180702121928334,
+            "mean_jointly_passing_fit_s": 1.1476533756487899
+          }
+        },
+        {
+          "M": 25,
+          "paired_repetitions": 20,
+          "jointly_passing": 20,
+          "richardson": {
+            "pass_count": 20,
+            "mean_rmse": 2.2464608007964408e-10,
+            "mean_fit_s": 3.4224331975914537,
+            "median_fit_s": 3.4906244659796357,
+            "mean_jointly_passing_fit_s": 3.4224331975914537
+          },
+          "autodiff": {
+            "pass_count": 20,
+            "mean_rmse": 2.018259618321914e-10,
+            "mean_fit_s": 26.560274966806173,
+            "median_fit_s": 1.1893819766119123,
+            "mean_jointly_passing_fit_s": 26.560274966806173
+          }
+        },
+        {
+          "M": 26,
+          "paired_repetitions": 20,
+          "jointly_passing": 18,
+          "richardson": {
+            "pass_count": 19,
+            "mean_rmse": 2.1483393347640476e-10,
+            "mean_fit_s": 3.5993222652934493,
+            "median_fit_s": 3.579321477562189,
+            "mean_jointly_passing_fit_s": 3.613164619749619
+          },
+          "autodiff": {
+            "pass_count": 18,
+            "mean_rmse": 2.375675436001666e-10,
+            "mean_fit_s": 1.2458514362573623,
+            "median_fit_s": 1.2427121503278613,
+            "mean_jointly_passing_fit_s": 1.2552668230815067
+          }
+        },
+        {
+          "M": 27,
+          "paired_repetitions": 20,
+          "jointly_passing": 19,
+          "richardson": {
+            "pass_count": 19,
+            "mean_rmse": 2.0278296263110253e-10,
+            "mean_fit_s": 3.7310280296951532,
+            "median_fit_s": 3.691126645542681,
+            "mean_jointly_passing_fit_s": 3.750485122497929
+          },
+          "autodiff": {
+            "pass_count": 20,
+            "mean_rmse": 2.222597031487901e-10,
+            "mean_fit_s": 56.277928787563,
+            "median_fit_s": 1.327872616238892,
+            "mean_jointly_passing_fit_s": 59.17338592696347
+          }
+        },
+        {
+          "M": 28,
+          "paired_repetitions": 20,
+          "jointly_passing": 18,
+          "richardson": {
+            "pass_count": 19,
+            "mean_rmse": 2.569226227398637e-10,
+            "mean_fit_s": 3.979953760281205,
+            "median_fit_s": 3.967696337029338,
+            "mean_jointly_passing_fit_s": 4.030141201077236
+          },
+          "autodiff": {
+            "pass_count": 19,
+            "mean_rmse": 2.8255072160762187e-10,
+            "mean_fit_s": 1.318192699365318,
+            "median_fit_s": 1.320365353487432,
+            "mean_jointly_passing_fit_s": 1.3251645773028333
+          }
+        }
+      ]
+    },
+    "dd cross": {
+      "budget": 0.0008,
+      "overall": {
+        "paired_repetitions": 200,
+        "jointly_passing": 195,
+        "richardson": {
+          "pass_count": 195,
+          "mean_rmse": 0.00047429382295544466,
+          "mean_fit_s": 2.681030549770221,
+          "median_fit_s": 2.666771817021072,
+          "mean_jointly_passing_fit_s": 2.681836320956548
+        },
+        "autodiff": {
+          "pass_count": 196,
+          "mean_rmse": 0.000472773245552588,
+          "mean_fit_s": 1.1206027383264154,
+          "median_fit_s": 1.1099790995940566,
+          "mean_jointly_passing_fit_s": 1.1220999190727106
+        }
+      },
+      "by_level": [
+        {
+          "M": 19,
+          "paired_repetitions": 20,
+          "jointly_passing": 19,
+          "richardson": {
+            "pass_count": 19,
+            "mean_rmse": 0.0005823873236836274,
+            "mean_fit_s": 1.9636540552601218,
+            "median_fit_s": 1.9829794969409704,
+            "mean_jointly_passing_fit_s": 1.961896192870642
+          },
+          "autodiff": {
+            "pass_count": 19,
+            "mean_rmse": 0.0005823020631746676,
+            "mean_fit_s": 0.8206550433300436,
+            "median_fit_s": 0.8082574885338545,
+            "mean_jointly_passing_fit_s": 0.8205672023131659
+          }
+        },
+        {
+          "M": 20,
+          "paired_repetitions": 20,
+          "jointly_passing": 20,
+          "richardson": {
+            "pass_count": 20,
+            "mean_rmse": 0.00039741913627241245,
+            "mean_fit_s": 2.217131118103862,
+            "median_fit_s": 2.16552094835788,
+            "mean_jointly_passing_fit_s": 2.217131118103862
+          },
+          "autodiff": {
+            "pass_count": 20,
+            "mean_rmse": 0.0003974210790161194,
+            "mean_fit_s": 0.9249285789206624,
+            "median_fit_s": 0.8799139903858304,
+            "mean_jointly_passing_fit_s": 0.9249285789206624
+          }
+        },
+        {
+          "M": 21,
+          "paired_repetitions": 20,
+          "jointly_passing": 19,
+          "richardson": {
+            "pass_count": 19,
+            "mean_rmse": 0.00043750401691059084,
+            "mean_fit_s": 2.3633093904703855,
+            "median_fit_s": 2.3119181031361222,
+            "mean_jointly_passing_fit_s": 2.367473117909149
+          },
+          "autodiff": {
+            "pass_count": 20,
+            "mean_rmse": 0.0004228662976332056,
+            "mean_fit_s": 0.9777113388292491,
+            "median_fit_s": 0.9584154272451997,
+            "mean_jointly_passing_fit_s": 0.9800430489213843
+          }
+        },
+        {
+          "M": 22,
+          "paired_repetitions": 20,
+          "jointly_passing": 20,
+          "richardson": {
+            "pass_count": 20,
+            "mean_rmse": 0.00048639592008341097,
+            "mean_fit_s": 2.4707066621631384,
+            "median_fit_s": 2.4209699807688594,
+            "mean_jointly_passing_fit_s": 2.4707066621631384
+          },
+          "autodiff": {
+            "pass_count": 20,
+            "mean_rmse": 0.00048639716513642993,
+            "mean_fit_s": 1.0251995558850466,
+            "median_fit_s": 0.9939222978428006,
+            "mean_jointly_passing_fit_s": 1.0251995558850466
+          }
+        },
+        {
+          "M": 23,
+          "paired_repetitions": 20,
+          "jointly_passing": 19,
+          "richardson": {
+            "pass_count": 19,
+            "mean_rmse": 0.0005096099512665603,
+            "mean_fit_s": 2.5782669607549904,
+            "median_fit_s": 2.5807223562151194,
+            "mean_jointly_passing_fit_s": 2.572724268330555
+          },
+          "autodiff": {
+            "pass_count": 19,
+            "mean_rmse": 0.000509300440629317,
+            "mean_fit_s": 1.0801581058651208,
+            "median_fit_s": 1.0473952125757933,
+            "mean_jointly_passing_fit_s": 1.08206346454589
+          }
+        },
+        {
+          "M": 24,
+          "paired_repetitions": 20,
+          "jointly_passing": 20,
+          "richardson": {
+            "pass_count": 20,
+            "mean_rmse": 0.00044598163487186685,
+            "mean_fit_s": 2.7792229651473463,
+            "median_fit_s": 2.7349609648808837,
+            "mean_jointly_passing_fit_s": 2.7792229651473463
+          },
+          "autodiff": {
+            "pass_count": 20,
+            "mean_rmse": 0.00044598879584274443,
+            "mean_fit_s": 1.1560057545080782,
+            "median_fit_s": 1.1241998374462128,
+            "mean_jointly_passing_fit_s": 1.1560057545080782
+          }
+        },
+        {
+          "M": 25,
+          "paired_repetitions": 20,
+          "jointly_passing": 20,
+          "richardson": {
+            "pass_count": 20,
+            "mean_rmse": 0.0004937288663295087,
+            "mean_fit_s": 2.886607817746699,
+            "median_fit_s": 2.8843906866386533,
+            "mean_jointly_passing_fit_s": 2.886607817746699
+          },
+          "autodiff": {
+            "pass_count": 20,
+            "mean_rmse": 0.0004936747705781689,
+            "mean_fit_s": 1.211290168389678,
+            "median_fit_s": 1.1682830285280943,
+            "mean_jointly_passing_fit_s": 1.211290168389678
+          }
+        },
+        {
+          "M": 26,
+          "paired_repetitions": 20,
+          "jointly_passing": 20,
+          "richardson": {
+            "pass_count": 20,
+            "mean_rmse": 0.0004064927879591877,
+            "mean_fit_s": 3.067347805388272,
+            "median_fit_s": 3.0407654270529747,
+            "mean_jointly_passing_fit_s": 3.067347805388272
+          },
+          "autodiff": {
+            "pass_count": 20,
+            "mean_rmse": 0.00040643045334171616,
+            "mean_fit_s": 1.3142715987749398,
+            "median_fit_s": 1.3030470861122012,
+            "mean_jointly_passing_fit_s": 1.3142715987749398
+          }
+        },
+        {
+          "M": 27,
+          "paired_repetitions": 20,
+          "jointly_passing": 18,
+          "richardson": {
+            "pass_count": 18,
+            "mean_rmse": 0.0005469589297276438,
+            "mean_fit_s": 3.1095062367618085,
+            "median_fit_s": 3.1186705073341727,
+            "mean_jointly_passing_fit_s": 3.1059404163517885
+          },
+          "autodiff": {
+            "pass_count": 18,
+            "mean_rmse": 0.0005468866195480148,
+            "mean_fit_s": 1.3139545294456183,
+            "median_fit_s": 1.2738434607163072,
+            "mean_jointly_passing_fit_s": 1.3204286835259862
+          }
+        },
+        {
+          "M": 28,
+          "paired_repetitions": 20,
+          "jointly_passing": 20,
+          "richardson": {
+            "pass_count": 20,
+            "mean_rmse": 0.0004364596624496371,
+            "mean_fit_s": 3.3745524859055878,
+            "median_fit_s": 3.3370253164321184,
+            "mean_jointly_passing_fit_s": 3.3745524859055878
+          },
+          "autodiff": {
+            "pass_count": 20,
+            "mean_rmse": 0.0004364647706254961,
+            "mean_fit_s": 1.3818527093157171,
+            "median_fit_s": 1.3449489921331406,
+            "mean_jointly_passing_fit_s": 1.3818527093157171
+          }
+        }
+      ]
+    }
+  }
+}

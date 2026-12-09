@@ -1,6 +1,7 @@
 import torchtt as tntt
 from .utils import *
 from .int_tools import d_coeff_mat
+from .volume_interpolation import interpolate_comb_cubic, prepare_comb_cubic
 from torchtt._decomposition import SVD, rank_chop, lr_orthogonal
 import sys
 import secrets
@@ -1000,7 +1001,17 @@ def comb_mul(a,comb):
     comb[0][0] = a*comb[0][0]
     return comb
 
-def gen_comb_cascade_3d(Nscales=10, nrank=10, rrank=20,levels=None, seed=None,epsilon=0.1 , method = 'cubic', eps=1e-10,var=1,order=1, field='stream'):
+def gen_comb_cascade_3d(Nscales=10, nrank=10, rrank=20,levels=None, seed=None,epsilon=0.1 , method = 'cubic', eps=1e-10,var=1,order=1, field='stream',
+                       *, return_pre_round=False, labeled_tti=True, final_eps=None,
+                       round_each_octave=True, interpolation_eps=None):
+    """Generate the cascade with optional intermediate velocity rounding."""
+    if final_eps is not None and field != 'velocity':
+        raise ValueError('final_eps applies to velocity only')
+    if not round_each_octave and field != 'velocity':
+        raise ValueError('skipping intermediate rounding applies to velocity only')
+    final_eps = eps if final_eps is None else final_eps
+    if return_pre_round and field != 'velocity':
+        raise ValueError('pre-round fields are only available for velocity')
 
     if levels is None:
         levels = Nscales
@@ -1053,7 +1064,11 @@ def gen_comb_cascade_3d(Nscales=10, nrank=10, rrank=20,levels=None, seed=None,ep
         return Az, Ay, Az
 
     elif field == 'velocity':
+        if not noisex:
+            raise ValueError('velocity requires at least one cascade octave')
         base_scaling = 2.0 ** (-1.0/3.0)
+        if interpolation_eps is None:
+            interpolation_eps = min(eps, 1e-14)
         #pyAx = 0
         #pzAx = 0
         #pxAy = 0
@@ -1075,6 +1090,23 @@ def gen_comb_cascade_3d(Nscales=10, nrank=10, rrank=20,levels=None, seed=None,ep
 
             # Interpolate to full resolution using splines interpolation
 
+            elif method == 'cubic' and labeled_tti:
+                kernel = {1: 'keys', 2: 'bspline'}[order]
+                Ax, Ay, Az = (
+                    prepare_comb_cubic(noise[j], eps=interpolation_eps)
+                    for noise in (noisex, noisey, noisez)
+                )
+
+                def derivative(prepared, axis):
+                    orders = tuple(int(k == axis) for k in range(3))
+                    return comb_mul(am, interpolate_comb_cubic(
+                        prepared, Nscales, eps=interpolation_eps,
+                        kernel=kernel, derivatives=orders))
+
+                pyAx, pzAx = derivative(Ax, 1), derivative(Ax, 2)
+                pxAy, pzAy = derivative(Ay, 0), derivative(Ay, 2)
+                pxAz, pyAz = derivative(Az, 0), derivative(Az, 1)
+
             elif method == 'cubic':
                 pyAx = comb_mul(am, comb_interpolate_p(noisex[j],Nscales, eps=eps, order=order,p_derivative=[0,1,0]) )
                 pzAx =  comb_mul(am, comb_interpolate_p(noisex[j],Nscales, eps=eps, order=order,p_derivative=[0,0,1]) )
@@ -1095,23 +1127,23 @@ def gen_comb_cascade_3d(Nscales=10, nrank=10, rrank=20,levels=None, seed=None,ep
                 pyAz =  comb_mul(am, comb_interpolate_p_quad(noisez[j],Nscales, eps=eps,p_derivative=[0,1,0]) )
             
             
-            if i==2:
-                vx = comb_sum(pyAz, comb_mul(-1,pzAy))
-                vy = comb_sum(pzAx, comb_mul(-1,pxAz))
-                vz = comb_sum(pxAy, comb_mul(-1,pyAx))
+            curl = (
+                comb_sum(pyAz, comb_mul(-1, pzAy)),
+                comb_sum(pzAx, comb_mul(-1, pxAz)),
+                comb_sum(pxAy, comb_mul(-1, pyAx)),
+            )
+            if i == 2:
+                pre_round = curl
             else:
-                vx = comb_sum(vx, comb_sum(pyAz, comb_mul(-1,pzAy)))
-                vx = tree_compress_2(vx,eps=eps)
-                vy = comb_sum(vy, comb_sum(pzAx, comb_mul(-1,pxAz)))
-                vy = tree_compress_2(vy,eps=eps)
-                vz = comb_sum(vz, comb_sum(pxAy, comb_mul(-1,pyAx)))
-                vz = tree_compress_2(vz,eps=eps)
+                pre_round = tuple(comb_sum(total, term)
+                                  for total, term in zip(rounded, curl))
+            final_octave = i == levels - 1
+            rounded = pre_round
+            if final_octave or (round_each_octave and i > 2):
+                tolerance = final_eps if final_octave else eps
+                rounded = tuple(tree_compress_2(component, eps=tolerance)
+                                for component in pre_round)
 
-
-        #vy = tree_compress(vy,eps=eps)
-        #vx = tree_compress(vx,eps=eps)
-        #vz = tree_compress(vz,eps=eps)
-
-        return vx, vy, vz
+        return (pre_round, rounded) if return_pre_round else rounded
     else:
         raise Exception('Field not implemented')

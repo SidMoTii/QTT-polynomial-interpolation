@@ -1,0 +1,1059 @@
+{
+  "scope": "metrics/plots/one_dimensional",
+  "retain": [
+    {
+      "path": "metrics/plots/one_dimensional/derivatives/classical_bspline_dd_convergence.pdf",
+      "bytes": 27397,
+      "sha256": "6b1aed014d23f97f920a30dc0b1ed5baeb35b88b980b26d709c483fb787f98f5",
+      "retained_at": "metrics/plots/one_dimensional/derivatives/classical_bspline_dd_convergence.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/derivatives/classical_bspline_dd_convergence.png",
+      "bytes": 153692,
+      "sha256": "ae9eaa1b0238b993b0b2a534c3ffa9e5a8c97d9bae845c94447e0b70c85cdd02",
+      "retained_at": "metrics/plots/one_dimensional/derivatives/classical_bspline_dd_convergence.png"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/derivatives/k3_cosine_perturbation.pdf",
+      "bytes": 17492,
+      "sha256": "16778ce966864d7fb9bebfd03142c66de2a8913195c561d28610256b9b9543aa",
+      "retained_at": "metrics/plots/one_dimensional/derivatives/k3_cosine_perturbation.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/derivatives/k3_cosine_perturbation.png",
+      "bytes": 102521,
+      "sha256": "4a1d4e242014857432640dbb2ee7f20850cf7271675b889fabf2310c8904db7a",
+      "retained_at": "metrics/plots/one_dimensional/derivatives/k3_cosine_perturbation.png"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/derivatives/k3_f_h3_perturbation.pdf",
+      "bytes": 22046,
+      "sha256": "e721bf77857c4740e9d6bae573cca9eb377b3e04a5ca9c570ac91bb1379c5b46",
+      "retained_at": "metrics/plots/one_dimensional/derivatives/k3_f_h3_perturbation.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/derivatives/k3_f_h3_perturbation.png",
+      "bytes": 130305,
+      "sha256": "759aea4858f95e3013f245c747c706ab93320409e4ddb7ff5bfc28f286c566df",
+      "retained_at": "metrics/plots/one_dimensional/derivatives/k3_f_h3_perturbation.png"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/derivatives/tii_6tap_dd_convergence.pdf",
+      "bytes": 25987,
+      "sha256": "577d2954b730a723f9f6cde46ec7842c0e55d73d1a036cb7fe62175e1eef80c8",
+      "retained_at": "metrics/plots/one_dimensional/derivatives/tii_6tap_dd_convergence.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/derivatives/tii_6tap_dd_convergence.png",
+      "bytes": 152289,
+      "sha256": "fdabe4814561c22f712229a4433056d185cce7293204d3896c1e89db16348ec6",
+      "retained_at": "metrics/plots/one_dimensional/derivatives/tii_6tap_dd_convergence.png"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_3x4.pdf",
+      "bytes": 60212,
+      "sha256": "f9d7ce10b69add96da5b86989b99a2f5f12512957b7f84873eb2d61d18ce4a05",
+      "retained_at": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_3x4.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_3x4.png",
+      "bytes": 628776,
+      "sha256": "b0b1f71e24ac0791b29742587c7977189469b6ed3f83eee33055ef868fbb363f",
+      "retained_at": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_3x4.png"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_passing_error.pdf",
+      "bytes": 29108,
+      "sha256": "4609f3ce4dde489b57620b125202c26d6e4255a4d05e9425b0b6d9c03948e9cc",
+      "retained_at": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_passing_error.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_passing_error.png",
+      "bytes": 136460,
+      "sha256": "925cf6a39d7b2568b808f8e578078ca61bc72f7a38a1e189fb845524024bb424",
+      "retained_at": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_passing_error.png"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_rank_distribution.pdf",
+      "bytes": 28351,
+      "sha256": "1664df74ec95f32ff92abaf3ee3bc72f14b0de35a423f53ef40e55d3ddf0e5b3",
+      "retained_at": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_rank_distribution.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_rank_distribution.png",
+      "bytes": 289600,
+      "sha256": "dfe4a896db1c6671c6c7951cd50ddae93446fece90234889f9e3838a9fd89276",
+      "retained_at": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_rank_distribution.png"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_total_time.pdf",
+      "bytes": 24179,
+      "sha256": "a5592e610129b7aa291498467781b4206947d9ce7836f34727d6c7e17ea560cd",
+      "retained_at": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_total_time.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_total_time.png",
+      "bytes": 85979,
+      "sha256": "77deddb82ae76ba1cf6205d926cb52b1c260ba346b03f9123d7d5cfb017c8bc8",
+      "retained_at": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_total_time.png"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_fullrmse_total_time_linear.pdf",
+      "bytes": 171208,
+      "sha256": "c258c7c22333bde5d1155801c8d040b4eb335c388efc12095d35f5ef746c2b67",
+      "retained_at": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_fullrmse_total_time_linear.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_fullrmse_total_time_linear.png",
+      "bytes": 107060,
+      "sha256": "072471075a48cbefb3dbd8f0dc3a9b0c4c0afba596996e91bc50483ce05c194e",
+      "retained_at": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_fullrmse_total_time_linear.png"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_fullrmse_total_time_linear.pdf",
+      "bytes": 171174,
+      "sha256": "d752373df65ce48750871ae868e36b42181403ca340b3c2ef7f986422635c783",
+      "retained_at": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_fullrmse_total_time_linear.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_fullrmse_total_time_linear.png",
+      "bytes": 105346,
+      "sha256": "74db9cf62a37831c1e2ff63bcaebf1b19a86d2b5f457c45ee103fe15f138f969",
+      "retained_at": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_fullrmse_total_time_linear.png"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_combined_hard_fullrmse_3x4.pdf",
+      "bytes": 324587,
+      "sha256": "536e91973ddbc4799c9f8d438e7d4dba5b0e318ceb4ae3a0d2a98d33f727e198",
+      "retained_at": "metrics/plots/one_dimensional/v8/v8_combined_hard_fullrmse_3x4.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_combined_hard_fullrmse_3x4.png",
+      "bytes": 682893,
+      "sha256": "819777c6f263b5d9fc28b04c91505b74a11b5e437bf9da6753cb851f7e6cde6c",
+      "retained_at": "metrics/plots/one_dimensional/v8/v8_combined_hard_fullrmse_3x4.png"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_combined_loose_fullrmse_3x4.pdf",
+      "bytes": 324616,
+      "sha256": "eae71796cd4514ed36d6ec429c7a4f87968fed9ea4ec14dfddea79f0f9befbba",
+      "retained_at": "metrics/plots/one_dimensional/v8/v8_combined_loose_fullrmse_3x4.pdf"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_combined_loose_fullrmse_3x4.png",
+      "bytes": 700684,
+      "sha256": "ff8842b27b986fe9444e490b34e96128b399653988ef8735503545f9a92b0fd1",
+      "retained_at": "metrics/plots/one_dimensional/v8/v8_combined_loose_fullrmse_3x4.png"
+    }
+  ],
+  "delete": [
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_convergence_v1_baseline_p19.pdf",
+      "bytes": 35317,
+      "sha256": "723f579f29854ccd30d74d1be408464a55f36f4bdc3dbe5923c08d3ada91b320"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_convergence_v1_baseline_p19.png",
+      "bytes": 231116,
+      "sha256": "a6ae66056cda1f8c002f12c83afeb4ef00f37a0bd4f3beaa6c28db0b4741f24f"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_convergence_v1_baseline_p21.pdf",
+      "bytes": 34804,
+      "sha256": "8a29bb87de9dfd7745361ab4cdcca43bde137f650cc933f497c34039ecfcda02"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_convergence_v1_baseline_p21.png",
+      "bytes": 234309,
+      "sha256": "da822fb3c9d03911ed67db9d9034a5c33c875ead6657f6f6593ff2b14aa28a3f"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_convergence_v1_local_cutoff_p19.pdf",
+      "bytes": 31983,
+      "sha256": "02c6e7bc092b8a3434b59967e6aafdb6cd9ca32aaccb60037d25f3baae52bdd3"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_convergence_v1_local_cutoff_p19.png",
+      "bytes": 232362,
+      "sha256": "d2e3766508d2cc6bd1628dd86914642608462ffd89f1cfbacdf8b2daf36a94c7"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_distinct_pivots_f1e14_M19to23_combined.pdf",
+      "bytes": 26306,
+      "sha256": "fcf0247d5ca684cf5866f6473a349d17b610450f5deca8c9e665ef51ecd284ae"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_distinct_pivots_f1e14_M19to23_combined.png",
+      "bytes": 130921,
+      "sha256": "5b38339a62a09b027380dcba37bb12a59b32b336d61c0d8166e7438cc19d3d65"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_distinct_pivots_f1e14_M19to23_v1.pdf",
+      "bytes": 23737,
+      "sha256": "6762d0680103eef4938aec78e4ae03e93af596b8aff5e073f024d7ea4121220d"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_distinct_pivots_f1e14_M19to23_v1.png",
+      "bytes": 93865,
+      "sha256": "b0d87e389befdffca936e52ab54477e26594215f3040f68c185ab7e70ac2db9f"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_f1e13_p19_sweeps_and_pivots.pdf",
+      "bytes": 35506,
+      "sha256": "b21c66c2fa7c180ef0266ccb2aa5ecd1e5f35c2ce9f6e6ebdd96f5d716a65559"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_f1e13_p19_sweeps_and_pivots.png",
+      "bytes": 175939,
+      "sha256": "3c1d5c9bb90826b9ce123e529dd336679b296f24bf9a4f12bf60f1921e5c75f7"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1.pdf",
+      "bytes": 28681,
+      "sha256": "647e544e9aea4693ab419b9c7acfe996cb2e8d623800a39de28ff67b62626890"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1.png",
+      "bytes": 134393,
+      "sha256": "242b476876233b3910a2721201ea3d19ecb9e88871b1ffcac3f45a5b35e3c55c"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M19.pdf",
+      "bytes": 21606,
+      "sha256": "c3e97cbb60f1afbe0027532670eaa9ff5f3060789ca52875fb26a1617f1c00ee"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M19.png",
+      "bytes": 52767,
+      "sha256": "2145fea5149cb7f2d15c2d0cbd19aa7baf69da72771b2d7591a75af3066562d4"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M20.pdf",
+      "bytes": 21496,
+      "sha256": "335fca704f274d835f85f81a44f49c7743efa1a38c0b7d98d58a5a6f3d522fc5"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M20.png",
+      "bytes": 53579,
+      "sha256": "29e20563e2dfdf277e48ee85941a4958a227610dc626f585739483de50069146"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M21.pdf",
+      "bytes": 21470,
+      "sha256": "51b8d19a068b8ff2b52e6b471e8c33644984f1c3a5dea7dfffef3d94911fb8e6"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M21.png",
+      "bytes": 51267,
+      "sha256": "177fa66e0db7165a8bdaa714c1a84551335baffd9d2ce1734cfb3f38715b596c"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M22.pdf",
+      "bytes": 21606,
+      "sha256": "76b4fdc221b959cbec98ac7ba3b2d4d85b8db599bff414c06757cb7b092e951c"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M22.png",
+      "bytes": 62558,
+      "sha256": "207b31753695a6eb2480032916a744633a792cc2c8f7aaf501c4666a0bcf442a"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M23.pdf",
+      "bytes": 21639,
+      "sha256": "4d45b91ca0303928c2c5f3254cb0c353fecb92b6446a4724fbaf28c5046eaa77"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M23.png",
+      "bytes": 62455,
+      "sha256": "7a7304ad8d461764b869be31f3863297e19699fcde5e244a07df18ff169d1732"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M24.pdf",
+      "bytes": 21643,
+      "sha256": "0cf76abb09e21b498b5f27e542673c968fc17241057e07dac48b88305e34f33a"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M24.png",
+      "bytes": 62555,
+      "sha256": "94c638944a9d4265bc041ad948b855a4c4e1787e253ee701ab3c4da0686114cd"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M25.pdf",
+      "bytes": 21642,
+      "sha256": "fe2af6aa7cdf7c7d7f7d971fb18cef74c9cd531bc72c2476654a9a3f18490ccb"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M25.png",
+      "bytes": 62822,
+      "sha256": "9f5ea9523ec8599176ff775391355ad26827e5a8633317a10363ed91e8d0c6ae"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M26.pdf",
+      "bytes": 21652,
+      "sha256": "9b0cf9aa168625d54924824a5dc2458f4e1b8c1aea782d3538d1227a340d3951"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M26.png",
+      "bytes": 61663,
+      "sha256": "ed09c0dd66b7c03d298135809b780a202fc1a0e20838ddfe4e0f18b54312b17e"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M27.pdf",
+      "bytes": 21831,
+      "sha256": "c4e55f17f886973cb060bde753e5a30bd6d6a2cd64341119c76d2414e9275c5d"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M27.png",
+      "bytes": 63181,
+      "sha256": "6f9e0378011b8692a36eff940c5bb21a39a54f8712b12fb0bb814c979dde7094"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M28.pdf",
+      "bytes": 22103,
+      "sha256": "266168b3e4455f6d0b5af65c59506f39d16fdba667d8bfb9cf98860d0bea4e9d"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_full_domain_f1e14_r20_v1_M28.png",
+      "bytes": 61105,
+      "sha256": "df26bb11e6ed74ebe5c1e095a398f817b3c6754dde7d561526d4377a013c909e"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_pivots_f1e14_M20_v1.pdf",
+      "bytes": 20105,
+      "sha256": "86e12c40224a19076b3a8019d6a7b3438f72884d3250d44579459d78eda52365"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_uniform_pivots_f1e14_M20_v1.png",
+      "bytes": 51689,
+      "sha256": "ee1eb9210a69765cd3cd9decf845d9a64dee8c8eada34c4daf20be1c51b103d8"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_3x4.pdf",
+      "bytes": 59336,
+      "sha256": "9f83d593e3217e12db296371eb4223b3847433e3f218f022b65f34cc7fa4dafb"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_3x4.png",
+      "bytes": 623321,
+      "sha256": "22114bdfbd1a035a764679b3076b92bb6288c0bc258b19d2f5319c9df4ac2596"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_rank_distribution.pdf",
+      "bytes": 28216,
+      "sha256": "a2f7b6edc08e1872ef32a181fb0fd4b1d6722c20b67a467b6d5353edd12a8504"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_rank_distribution.png",
+      "bytes": 283061,
+      "sha256": "5080feda7da63c54064663e0acc7d0e92f12a85affeefa44372d6318c14e7717"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_total_time.pdf",
+      "bytes": 23841,
+      "sha256": "75403fd9f61639dd7a9222818c7ef2cecbee33ff49babacd417cceb693661fae"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_total_time.png",
+      "bytes": 115254,
+      "sha256": "91c047c6524880269f2797fdcdc8e4b53c26a389d2706d8f480d6ec70b0968f5"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_3x4.pdf",
+      "bytes": 59735,
+      "sha256": "c22704996ee8ec7029088e4720e9b0671ad12a2be55fc57b58afbd7096c6bcb3"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_3x4.png",
+      "bytes": 586797,
+      "sha256": "29795242dbd72da7686cf0ab6a51f47ba142f2dea3f58715c58f9989f0f0a2d7"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_rank_distribution.pdf",
+      "bytes": 28150,
+      "sha256": "772d0ccfabca073c3ccba59f5ecf39d2d3a6acfb3940225d0ce50dcf12c796bb"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_rank_distribution.png",
+      "bytes": 283268,
+      "sha256": "cb7cb90d5d7c9cefaaaa0d503681a61b3c34bcfa83bc1be65174529a7c5560d7"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_3x4.pdf",
+      "bytes": 59762,
+      "sha256": "78d2b18727f769d3c619fa36ef3e94b8c031a506c44d849707db6368461f109c"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_3x4.png",
+      "bytes": 591242,
+      "sha256": "b6f1f03a74dc1cb30319455bb910bbed745b2ccfe940dd6b5afdadba58e7bfdc"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_rank_distribution.pdf",
+      "bytes": 28150,
+      "sha256": "1cbaceae091ed176461ac8cc3d961555af095a40f3062affe5e64221618442f6"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_rank_distribution.png",
+      "bytes": 283268,
+      "sha256": "cb7cb90d5d7c9cefaaaa0d503681a61b3c34bcfa83bc1be65174529a7c5560d7"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_total_time.pdf",
+      "bytes": 23723,
+      "sha256": "5f9924a7dbc965b79796c87caea61a135be1e128ce155bd431ec61abb61c7cd8"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_total_time.png",
+      "bytes": 93703,
+      "sha256": "0c684837d578ddcde0a0af1872bf7b5302d0c3ddcf5fb615815c978ac9ea9b88"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_total_time.pdf",
+      "bytes": 23714,
+      "sha256": "0d9473701e844f11c7db2962ec818bceace8f92951565347aabdbd083ff8b6c7"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_total_time.png",
+      "bytes": 91041,
+      "sha256": "b3604d9b9d38a9e1af3f0338c9b87d1200656cfd2cc3f14d12cf26b5e0dc3d80"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_3x4.pdf",
+      "bytes": 59308,
+      "sha256": "03d96212aa908564b4e0f261650016a4e1c95428da41a4a6136707312b87224f"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_3x4.png",
+      "bytes": 621855,
+      "sha256": "510c7b483d7033204f16f28c314781ec02064c9bf5e607914884d6e1facd5b6a"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_rank_distribution.pdf",
+      "bytes": 28150,
+      "sha256": "51e9a030a83b6e2a4cb859a684d4e50b8ab803e8313a1a1c90dd15f7e2fce20f"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_rank_distribution.png",
+      "bytes": 283268,
+      "sha256": "cb7cb90d5d7c9cefaaaa0d503681a61b3c34bcfa83bc1be65174529a7c5560d7"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_total_time.pdf",
+      "bytes": 23837,
+      "sha256": "fa4012732e55cca9a3f195195db40388734c75358fa73eeabab63df0d0350f8f"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_total_time.png",
+      "bytes": 114646,
+      "sha256": "f5396a02d0edc22557be12f3ac107b14d45b79c6aa3538c4ee73bcb4b953bff3"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e13_worsening_r20_f_only.pdf",
+      "bytes": 39079,
+      "sha256": "8d5cc937e20a8873b4546663e230a2287ce073c63d319d288094d684a7882c2f"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e13_worsening_r20_f_only.png",
+      "bytes": 293159,
+      "sha256": "7311928c2b61844f98a7e8eabd8f39f664e277302ce1f917433040b168bd7c62"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_3x4.pdf",
+      "bytes": 59513,
+      "sha256": "d24c9f1c25b44cf463497aee135d04829e0069016c7de3033a9e44b0947e6101"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_3x4.png",
+      "bytes": 646587,
+      "sha256": "f8dfadef9be7bcf798a1dcd7205063835b73ce84bf1d9051e56a7b751dfa80ac"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_rank_distribution.pdf",
+      "bytes": 28321,
+      "sha256": "c80323fd8f582b5c56ecaf3e61284792372fb8a52cf32d558664332e422940a9"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_rank_distribution.png",
+      "bytes": 288247,
+      "sha256": "2e3d4b2976bbc417e3327b4660a9db77b86f6ce27820ac807579b7d174e1cb2c"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_total_time.pdf",
+      "bytes": 23839,
+      "sha256": "3c6393a2a50cb82c5486191a69544a80a59bcacb199141b6d0b2565592f758a4"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_total_time.png",
+      "bytes": 114066,
+      "sha256": "84057bd5cb07e63cb15f66f6dc91f465858c271922f1910afad98a4208ebedd0"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_3x4.pdf",
+      "bytes": 59965,
+      "sha256": "ad1a13725baac5a33b0a22246c8106c64b86ec165eb25b32b565230169817ae3"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_3x4.png",
+      "bytes": 610777,
+      "sha256": "b6199d3d2963781111eb47c20ca8fb80ff73d03b4b217ba275167744bdaa29fa"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_rank_distribution.pdf",
+      "bytes": 28321,
+      "sha256": "3c2fb0d3849d2e222ad8f6996b507df593f4d3f2fe8bf6f631a01d7d6a225bd3"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_rank_distribution.png",
+      "bytes": 288247,
+      "sha256": "2e3d4b2976bbc417e3327b4660a9db77b86f6ce27820ac807579b7d174e1cb2c"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_3x4.pdf",
+      "bytes": 59972,
+      "sha256": "66394554f481a78bc4e3a13786d9a5f64398c3363bbccf2733179ff8ac2e2dd7"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_3x4.png",
+      "bytes": 616417,
+      "sha256": "5e1f34301590a27a7cf19d12499867a8c4f483707ca0fd105c3dcba39ec15529"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_rank_distribution.pdf",
+      "bytes": 28321,
+      "sha256": "83c0d6c18c264d07c80175624f375f23538bc7201fb8c85f862122a38cb53f9a"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_rank_distribution.png",
+      "bytes": 288247,
+      "sha256": "2e3d4b2976bbc417e3327b4660a9db77b86f6ce27820ac807579b7d174e1cb2c"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_total_time.pdf",
+      "bytes": 23712,
+      "sha256": "1b1a290c40a998458eb3226e6ae9636c9e02f1401cc2b4f049944060c504a263"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_total_time.png",
+      "bytes": 93944,
+      "sha256": "0f8b2dfd6dc0ed5732fd65ee6c1f45c491f9aa1a1f6594e15edebb300ac18705"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_total_time.pdf",
+      "bytes": 23706,
+      "sha256": "ca233cdd4569d21b6c1a9312c35bc0abdf30439119f5ae40098f34836f92ef28"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_total_time.png",
+      "bytes": 91178,
+      "sha256": "c40ecdef01365c685852abdb4e47f0d7158857d4e0034c5b151d2439c5851f17"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_3x4.pdf",
+      "bytes": 59491,
+      "sha256": "a2d8d29e125070540bd7dcd901af018188e7f2e3c0283e737be5ad96e448042e"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_3x4.png",
+      "bytes": 647261,
+      "sha256": "43f3ec54b037b25048213cbe9a73c0d731956811fc5239e608a49a5b2c258758"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_rank_distribution.pdf",
+      "bytes": 28321,
+      "sha256": "7b104a96e19a3b8ba6ac14350f2f5801ff09334c9b2f6a23ee82f495a7af1254"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_rank_distribution.png",
+      "bytes": 288247,
+      "sha256": "2e3d4b2976bbc417e3327b4660a9db77b86f6ce27820ac807579b7d174e1cb2c"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_total_time.pdf",
+      "bytes": 23832,
+      "sha256": "6fc8aabcdcbc9b4c8f2c7e20ce6c97be8b9ce9801f9025d03132efd487cbe0cb"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_total_time.png",
+      "bytes": 114660,
+      "sha256": "ee7e3aabe546b1fd0b589c0a75fc4e928e596b1906baacebda3b1abdfd4c1f82"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_3x4.pdf",
+      "bytes": 60166,
+      "sha256": "18c22005bf4c29049b3374fbb0918d1618ff91ea30bd0f7960277ed71fae333d"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_3x4.png",
+      "bytes": 630112,
+      "sha256": "ff80ff33856552a50e4976c92f157bf4216e3e643895fe8b5f2bdda2760eba16"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_passing_error.pdf",
+      "bytes": 29096,
+      "sha256": "d4551dd017b93509957cb4f7ce688edefe4716f523ac978807e4184a282bd8d9"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_passing_error.png",
+      "bytes": 136768,
+      "sha256": "bc49ee98ba9e5775f9b0db246e6b8f8ea07a0ed6aa70ad04688986ab527bbf28"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_rank_distribution.pdf",
+      "bytes": 28351,
+      "sha256": "4bd4412a6beb7eb9121be6aa50464b377dde6afac1400fbf65f55d0ebf13fe22"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_rank_distribution.png",
+      "bytes": 289600,
+      "sha256": "dfe4a896db1c6671c6c7951cd50ddae93446fece90234889f9e3838a9fd89276"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_total_time.pdf",
+      "bytes": 23788,
+      "sha256": "f9fe5c93b72944a14d0d44f5654d756662852f1d64a8497df21ed38f7cdc99b2"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_total_time.png",
+      "bytes": 99040,
+      "sha256": "ea8f161980bda0ee30d183e1a0a11d806abdafae25f33cadd237394f353f0f6c"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_fullrmse_total_time.pdf",
+      "bytes": 202418,
+      "sha256": "3dd8ce65db237403876979fa33b638b052922cd44887ccd3c12eaa381946f6f2"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_fullrmse_total_time.png",
+      "bytes": 89728,
+      "sha256": "c222a33f8bcb861525065f7a33e1d1748abbbc26d8ebde01e3cacb9ba62bc894"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_sampled_total_time.pdf",
+      "bytes": 202459,
+      "sha256": "824e177c119f0aab461af157d301fed9dfa1006113ad3a8c0a03859dad082b86"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_sampled_total_time.png",
+      "bytes": 91628,
+      "sha256": "d31592dee9d1ff922e804019b8c194d009ef1ae671c164c1e20304a56744f7cc"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_sampled_total_time_linear.pdf",
+      "bytes": 171238,
+      "sha256": "97301e7b50a6a8cbaf4bbe1d580bce78e4a9ccba709e6171eb5e504185867f80"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_sampled_total_time_linear.png",
+      "bytes": 108467,
+      "sha256": "f4c480afea4d2d4d30cb87f7999c4976a9f97206f37e4c465bcfc86cbfc27cd6"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_fullrmse_total_time.pdf",
+      "bytes": 202424,
+      "sha256": "7cba8aa84aee1c5a4423837d5cce6b3a3346f10e8940c8d57d996509c90cefe4"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_fullrmse_total_time.png",
+      "bytes": 89932,
+      "sha256": "e250d0febade5bbbe0ef43402faa58f28bd8b2360c0e32b6ff1afa0178a4aec7"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_sampled_total_time.pdf",
+      "bytes": 202458,
+      "sha256": "57b16fc65e173b81db0e55e0120475278f7f2c972a2b2f76b6604f40e8a4e037"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_sampled_total_time.png",
+      "bytes": 89896,
+      "sha256": "536f3bcb61b95bcd7530bafe693b2c39d2215ed19b9e91e272f1eb0f5718aa36"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_sampled_total_time_linear.pdf",
+      "bytes": 171200,
+      "sha256": "3401b3707decc19b0ecbceb8f09f2cbdbcad2a2102720e94ad55c8a7aaa96a23"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_sampled_total_time_linear.png",
+      "bytes": 105789,
+      "sha256": "cc88a61d52f3be7e9ce12e9fa1baff80fe0eb0d5624dcaa4716cd070abc81cb8"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_all_plots.html",
+      "bytes": 16411,
+      "sha256": "e977b586981afae3edfd44fe4b3e4d91a006edf51317db2b3a3a063bf07bb7c7"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_all_plots.zip",
+      "bytes": 12511940,
+      "sha256": "a7f13c1e81b101ae7dc1ab959150f15f4de5946417d72383dd96cf6b41c40330"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_combined_hard_sampled_3x4.pdf",
+      "bytes": 325916,
+      "sha256": "36c2c660809e4e89eab333ff31a389f4dcbd1320aaeb8aee5b2b5638be66b33f"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_combined_hard_sampled_3x4.png",
+      "bytes": 698993,
+      "sha256": "2cf49b1954793e45cb183ca5dcdd80f846049af815664ed25acfffb336f1a331"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_combined_loose_sampled_3x4.pdf",
+      "bytes": 325875,
+      "sha256": "ec86ebe1236d892583571a587bc5f00715dd6a34db8f55466476c083d1eea6e3"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_combined_loose_sampled_3x4.png",
+      "bytes": 695332,
+      "sha256": "3ab02b68e25554bfc3c1e447ada9fd005e0e824ebf8a4f38a9efc9ef0d058339"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_maxvol_hard_fullrmse_3x4.pdf",
+      "bytes": 313042,
+      "sha256": "1359f237020a0d783ae3d6a6e0314c092d62759b32ae0d2954106dba2925cd54"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_maxvol_hard_fullrmse_3x4.png",
+      "bytes": 583777,
+      "sha256": "665dcd867d6ebef0c16f8eb013ea40eed44bb6098b153d705b65d18f6c15c2e9"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_maxvol_hard_sampled_3x4.pdf",
+      "bytes": 314419,
+      "sha256": "5dbc6ae7c988d1d53a4b086d9b712fb1f70685402f44850abf472d25b456e928"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_maxvol_hard_sampled_3x4.png",
+      "bytes": 595442,
+      "sha256": "dd18db45c63ecf34ad21b767b3d0091837a030572f394fd869bc7b451754772a"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_maxvol_loose_fullrmse_3x4.pdf",
+      "bytes": 313026,
+      "sha256": "d3b7efc480f74d1f61d5f632b8676f05362f7d73177586ab0a08513eddb566f4"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_maxvol_loose_fullrmse_3x4.png",
+      "bytes": 600510,
+      "sha256": "d2a70c394c4a098765a68f207bcd7d7d1389caa843401f34145561b0734edbf1"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_maxvol_loose_sampled_3x4.pdf",
+      "bytes": 314279,
+      "sha256": "4c4c19a4e79b671c6b303e94f2f710d596513106122cb3e6544060c79cd8e63f"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_maxvol_loose_sampled_3x4.png",
+      "bytes": 594017,
+      "sha256": "74e44c97df515a7d197e01e345c0e051776129529b77ba478bfaab3865d6e7c0"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_prrlu_hard_fullrmse_3x4.pdf",
+      "bytes": 312434,
+      "sha256": "7998cd2260baed47d47d30df60763fe6fc644ae4840d1be71166d4cc7ccf708c"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_prrlu_hard_fullrmse_3x4.png",
+      "bytes": 570401,
+      "sha256": "c1dc2294cccb510f356d71c2bd10cada65da72d1a27f899643863f85681dfbe2"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_prrlu_hard_sampled_3x4.pdf",
+      "bytes": 313673,
+      "sha256": "fc16595ca96877dd62f0e0797f62156236b0c79247050094acc06dd97e933a67"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_prrlu_hard_sampled_3x4.png",
+      "bytes": 582196,
+      "sha256": "f0c9c796b62a3ee7f130d7fc62f95ab19c46ded6e165bbf167854633e6fd6124"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_prrlu_loose_fullrmse_3x4.pdf",
+      "bytes": 312458,
+      "sha256": "c720dd481d87e6f599e6b747a831cfaaa4d539cc492a6abfdc61fe984f6dd58d"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_prrlu_loose_fullrmse_3x4.png",
+      "bytes": 577888,
+      "sha256": "228806dc86ba38c488956b30664672111e49916e48b758d996a040715857968d"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_prrlu_loose_sampled_3x4.pdf",
+      "bytes": 313629,
+      "sha256": "61adf43cc59dca5f292ceb4c4f0b15f79274ec5aa056f700206ea8d80ae0e004"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_prrlu_loose_sampled_3x4.png",
+      "bytes": 579305,
+      "sha256": "f5b5e647813c2470847235ab54cca25c5ea87661d1d59335b0354fceda7f29ae"
+    }
+  ],
+  "archive_metadata": [
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_distinct_pivots_f1e14_M19to23_combined.csv",
+      "bytes": 2501,
+      "sha256": "c8e9bfd284753a35c90496aaeb8a029e01c517e18e599b07259201599e9d18bb",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/diagnostics/prrlu_distinct_pivots_f1e14_M19to23_combined.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_distinct_pivots_f1e14_M19to23_combined.json",
+      "bytes": 8353,
+      "sha256": "d94ede6926f2f392c30eb8fd74e2944eeb62eea5c6b911ac0acbe5e75e16209e",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/diagnostics/prrlu_distinct_pivots_f1e14_M19to23_combined.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_f1e13_p19_sweeps_and_pivots.json",
+      "bytes": 5758,
+      "sha256": "9419cf4651df78eaaf9c3fc8f9947d6a3dfd88a771fade9d3cfcc46c25cb19b0",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/diagnostics/prrlu_f1e13_p19_sweeps_and_pivots.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_3x4.json",
+      "bytes": 7950,
+      "sha256": "e8bda22540037695d407efe59b8bf055fe814d193920b17575a6b890eba6c1f9",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_3x4.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_3x4_coverage.csv",
+      "bytes": 898,
+      "sha256": "b6decd1790d279f4d65433a1888499b6a073f363d48bc15e4baadbbe2b3dde56",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_3x4_coverage.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_total_time.csv",
+      "bytes": 30039,
+      "sha256": "58026aa389a036a5793a8369e018ed5936b19d180169da7a0a0fdb3603eade02",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v1_worsening_r20_total_time.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_3x4.json",
+      "bytes": 7731,
+      "sha256": "0614c24667c951b5c4d726b2c4733faebca0a50180581efdf910c91cb52e74bb",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_3x4.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_3x4_coverage.csv",
+      "bytes": 895,
+      "sha256": "334330625a69b5e06875b592fd5e42b0d7bf0cadeb3469d06a9c6a8389fd274b",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_3x4_coverage.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_3x4.json",
+      "bytes": 7732,
+      "sha256": "412bd58c6fad2e9a8a846ec6185b9069bf8bfd15d14b9c001a2473e1d89afeac",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_3x4.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_3x4_coverage.csv",
+      "bytes": 895,
+      "sha256": "334330625a69b5e06875b592fd5e42b0d7bf0cadeb3469d06a9c6a8389fd274b",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_3x4_coverage.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_total_time.csv",
+      "bytes": 19386,
+      "sha256": "2556bb6d17a2be6e3b78445e038f86f5b9929ec678177ac27dd8d8d3481785ea",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_s100_total_time.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_total_time.csv",
+      "bytes": 19395,
+      "sha256": "fe017d6f55c98c543a1d34bb3d2ab94f2e44afc691ec96db99cb5498c0ef44f2",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v2_r20_total_time.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_3x4.json",
+      "bytes": 7951,
+      "sha256": "5bb1151394aa14b2110e7a5b8f353e17c81142f0d5fa33b90e578419c509fad0",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_3x4.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_3x4_coverage.csv",
+      "bytes": 898,
+      "sha256": "83aaa7af074d169c7b931f47881ea96c31dd2ab2f31b9ef62874e43cdbf5f5a7",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_3x4_coverage.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_total_time.csv",
+      "bytes": 30026,
+      "sha256": "d2e968bfd55fa677b88271b6a1c8f28a7655cfa4376fe55fafb2ad81580528d4",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v2_worsening_r20_total_time.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e13_worsening_r20_f_only.json",
+      "bytes": 4917,
+      "sha256": "ad2238fffd6de29cd47c46d8c81b79180e6d0fa4ecce6c202d905ef7a9ce2d4e",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e13_worsening_r20_f_only.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e13_worsening_r20_f_only_coverage.csv",
+      "bytes": 330,
+      "sha256": "fc91fe28bcc71c772b9fd58d7bfe25f80144a81226461e052baf19c8b0726ab9",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e13_worsening_r20_f_only_coverage.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_3x4.json",
+      "bytes": 8921,
+      "sha256": "665de708a30d969727a8e7a85f23a80b6c83669a296274aa5eb04297c05a3740",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_3x4.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_3x4_coverage.csv",
+      "bytes": 898,
+      "sha256": "9111e564d21f7ded327cb25df3634fc5b3841e79582c131f0b9d37387cbaa110",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_3x4_coverage.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_total_time.csv",
+      "bytes": 30035,
+      "sha256": "a6ca7206beb6694a02ab03695edcf9b29436faaea69cd1eecb7afe80f31bae2e",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_f1e14_worsening_r20_total_time.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_3x4.json",
+      "bytes": 7731,
+      "sha256": "3090eb90aba64435f56ef156a5b9d617d81e5be40eeb0c9ebeb49f803ccb36ff",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_3x4.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_3x4_coverage.csv",
+      "bytes": 895,
+      "sha256": "6ea4d9a61ff25307670a60c500951e52fd6d54debfcbbebd28b0020df6e79905",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_3x4_coverage.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_3x4.json",
+      "bytes": 7732,
+      "sha256": "32e6d83e47ba86640c97c3e58eb6a01ef52123e878af887128e03155068cdf54",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_3x4.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_3x4_coverage.csv",
+      "bytes": 895,
+      "sha256": "6ea4d9a61ff25307670a60c500951e52fd6d54debfcbbebd28b0020df6e79905",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_3x4_coverage.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_total_time.csv",
+      "bytes": 19394,
+      "sha256": "dfa9d80fecde0fcc0e56b3d8b1fdcc7ca381ce8f37d06ffd2132c0b76c37f948",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_total_time.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_total_time.csv",
+      "bytes": 19370,
+      "sha256": "8f00142af519723d2f0aa73753894144b3c2c25581d311fad820d146aaee5fdb",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_total_time.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_3x4.json",
+      "bytes": 7951,
+      "sha256": "7abf4dd95a7ac939228230c6e0ab11f4cb40fd93c9ac638b7b1e2c2d162f1770",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_3x4.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_3x4_coverage.csv",
+      "bytes": 898,
+      "sha256": "575a058b787748801a55770bee100b2829b684fe25632751246db67697e5e4f4",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_3x4_coverage.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_total_time.csv",
+      "bytes": 30042,
+      "sha256": "13c6afe077110d5cf058eb497b4d106839245639bab3daab5b57dbfa75f437e7",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v3_worsening_r20_total_time.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_3x4.json",
+      "bytes": 10044,
+      "sha256": "71161acdc7db20b6d5d893a5a9de532fa4dc4247ba4264f2fb4c9d2d15674901",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_3x4.json"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_3x4_coverage.csv",
+      "bytes": 1005,
+      "sha256": "34778755d5e7bff415a74a273bc21a0b57f6169bfd3ef633cecd146032a7a1e6",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_3x4_coverage.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_total_time.csv",
+      "bytes": 30021,
+      "sha256": "4a95725c0a606a045f94d17a34796f6819e204c1034600fc50b91261dcd16b32",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_total_time.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_fullrmse_total_time_fits.csv",
+      "bytes": 374,
+      "sha256": "af61e80ad9deb4835c446a54def2ce6fa92cc329dcc3ef8245996c2d1a3f4aa4",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/v8/v8_K_vs_cross_hard_fullrmse_total_time_fits.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_sampled_total_time_fits.csv",
+      "bytes": 371,
+      "sha256": "26717042367bf1d235bc44c17e563d04abd2d151129d5878ea373aa5de338b35",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/v8/v8_K_vs_cross_hard_sampled_total_time_fits.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_hard_sampled_total_time_linear_fits.csv",
+      "bytes": 371,
+      "sha256": "26717042367bf1d235bc44c17e563d04abd2d151129d5878ea373aa5de338b35",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/v8/v8_K_vs_cross_hard_sampled_total_time_linear_fits.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_fullrmse_total_time_fits.csv",
+      "bytes": 376,
+      "sha256": "3e73558e876019e6fa6075d59dee2b2c36791f0fcd67dd1680368bae02e7d647",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/v8/v8_K_vs_cross_loose_fullrmse_total_time_fits.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_sampled_total_time_fits.csv",
+      "bytes": 371,
+      "sha256": "31d8cd35b5e31cb7637d48b07828cca3518873c47f79a3233120b4ddcfaead54",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/v8/v8_K_vs_cross_loose_sampled_total_time_fits.csv"
+    },
+    {
+      "path": "metrics/plots/one_dimensional/v8/v8_K_vs_cross_loose_sampled_total_time_linear_fits.csv",
+      "bytes": 371,
+      "sha256": "31d8cd35b5e31cb7637d48b07828cca3518873c47f79a3233120b4ddcfaead54",
+      "archived_to": "metrics/archive/plot_cleanup_20261127_110708/metadata/v8/v8_K_vs_cross_loose_sampled_total_time_linear_fits.csv"
+    }
+  ],
+  "latest_manifest": "metrics/prrlu_kbaseline_hard_v4_uniform_pass20_M24_local_v1.json",
+  "v8_stems": [
+    "v8_K_vs_cross_hard_fullrmse_total_time_linear",
+    "v8_K_vs_cross_loose_fullrmse_total_time_linear",
+    "v8_combined_hard_fullrmse_3x4",
+    "v8_combined_loose_fullrmse_3x4"
+  ],
+  "cleaned_at": "2026-11-27T11:07:08.480868+04:00",
+  "relocations": {
+    "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_rank_distribution.png": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_rank_distribution.png",
+    "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_rank_distribution.pdf": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_rank_distribution.pdf",
+    "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_passing_error.png": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_passing_error.png",
+    "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_passing_error.pdf": "metrics/plots/one_dimensional/prrlu_vs_k/diagnostics/prrlu_vs_K_hard_v4_uniform_pass20_M24_local_v1_passing_error.pdf"
+  },
+  "raw_data_hashes": {
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_loose_fullrmse_r21to50_s40.jsonl": "0edcf061b09ddedafcaef636174c9bf6096c5fb725e263b62ee7ba8827b6610b",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_loose_fullrmse_r20_s40.jsonl": "0514f3ff72cabc1f42fe0a701a523894dbede2e01f0ebacfac74e18029eff758",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_sampled_r20.jsonl": "591f67534d9365c734540efaaf97549e834f28c78adc421f05c51fbb39e68881",
+    "metrics/data/masks/1d_function_ed_vld_Kref_prrlu_hard_v3_worsening_fullrmse_r1to20_s100.jsonl": "3a36463b1f92e9073409cbc23918da65703f8efc9288ae10f213358d50c9430a",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r20.jsonl": "469c27ff1b07735114165d4801a4dfed51dbacdc0e5f60ec498a51a8878bc53e",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_hard_sampled_r20_s40.jsonl": "9ae039cc07e7dc1803e1a10d1d14980df1278fcbd83ac7662e2696f3212f4dde",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r21to50.jsonl": "74560511c1c95bb216c8c2e6e62f14d285f1e84b241c73b8ff4e713aaf640d7b",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_hard_fullrmse_r21to50_s40.jsonl": "59e55f3c2976ff76ee08f0e3c78051ed5469fcddc7c1b39111b20d3b35901ace",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_loose_fullrmse_r21to50_s40.jsonl": "ddc81a06df5c8cc7065ed68d3b9cf06e2c45db4511671087fd1850ee44a27752",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_hard_fullrmse_r21to50_s40.jsonl": "44f1a4c3d847083c0337a534f4468b7f8e8c9536c1af6f5fd9e925eae49c91a4",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_hard_fullrmse_r20_s40.jsonl": "7309a606a6f5859cf7f5cb6143443018f93b69f66eb2c2eb36b2de66a67f2086",
+    "metrics/data/masks/diagnostics/prrlu_uniform_pass20_hard_v4_M24_local_v1/selected_function_metrics.jsonl": "fb091e6db44e5d68d5aeffd01d6b0d83a13b5b8ad99ffb9061b2bbe1061717d3",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_loose_sampled_r20_s40.jsonl": "ab36a2077cef329a230ecfb1efdc143458827c0626908bff9860c24ffb838421",
+    "metrics/data/masks/v8_bond_profiles_M28.json": "53a2f82fd85b9e395bbbc7755ea972f0e1625c6008db1d001f94656d3489d14b",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_hard_fullrmse_r20_s40.jsonl": "140c523f4a40f36f1df36f9f1aa7e1c7808a16f3ddbb6b1c493336a5dd287b3f",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_maxvol_loose_sampled_r20_s40.jsonl": "2972dd46d197758b60b328324f6111d9c94e5a15244ef1e92fcfb07963f59e9b",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_hard_sampled_r20_s40.jsonl": "e85d757799f57dba5d00b9ac659edcbecd2dc29fcecb7b38a0ae00a39408cf14",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_prrlu_loose_fullrmse_r20_s40.jsonl": "04446eae07dd5791c1fc55ae660dc13133ed948c59b1799bc86409a613744503"
+  },
+  "retained_figure_count": 12,
+  "deleted_figure_count": 63,
+  "deleted_bundle_count": 2,
+  "raw_data_verified_unchanged": true
+}

@@ -1,0 +1,214 @@
+% Build from paper/poster with pdfLaTeX.
+% A0: pdflatex -jobname=conference-poster-a0 conference-poster.tex
+% A1: pdflatex -jobname=conference-poster-a1 '\def\PosterAOne{1}\input{conference-poster.tex}'
+% Composition and colors follow amplitude encoding.pptx. Figures are in figures/ and ../figures/.
+% The layout uses millimetres at A0 and scales to the A1 sheet.
+
+\pdfminorversion=7
+\RequirePackage{fix-cm}
+\documentclass{article}
+\ifdefined\PosterAOne
+  \usepackage[paperwidth=594mm,paperheight=841mm,margin=0mm]{geometry}
+\else
+  \usepackage[paperwidth=841mm,paperheight=1189mm,margin=0mm]{geometry}
+\fi
+
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{amsmath,newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{
+  pdftitle={Efficient upsampling for tensor-network and quantum-state encoded functions},
+  pdfauthor={Siddhartha Guzman, Egor Tiunov, Leandro Aolita},
+  pdfsubject={Conference poster on tensor-train interpolation and quantum probability upsampling},
+  pdfdisplaydoctitle
+}
+\graphicspath{{figures/}{../figures/}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{Violet}{HTML}{6400FF}
+\definecolor{Lavender}{HTML}{F5F5FB}
+\definecolor{TitleInk}{HTML}{373D3F}
+\definecolor{Ink}{HTML}{212529}
+\definecolor{Slate}{HTML}{415569}
+\definecolor{Gray}{HTML}{C4C4C4}
+
+\newcommand{\PosterFont}[2]{\fontsize{#1}{#2}\selectfont\spaceskip=.22em\relax}
+\newcommand{\BodyFont}{\PosterFont{41}{47}}
+\newcommand{\NoteFont}{\PosterFont{34}{39}}
+\newcommand{\HeadingFont}{\PosterFont{51}{55}\bfseries}
+\newcommand{\SubheadingFont}{\PosterFont{44}{49}\bfseries}
+\newcommand{\RefFont}{\PosterFont{30}{32}}
+\newcommand{\Refs}[1]{\textcolor{Violet}{\mbox{[#1]}}}
+
+\newcommand{\TextAt}[4]{%
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt,text width=#3mm]
+    at (#1,#2) {\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\relax #4\par};%
+}
+\newcommand{\ImageAt}[5][]{%
+  \node[anchor=north west,inner sep=0pt,outer sep=0pt] at (#2,#3)
+    {\includegraphics[width=#4mm,#1]{#5}};%
+}
+\newcommand{\SectionTab}[3]{%
+  \draw[Violet,line width=1.45pt] (27,#1+11) -- (814,#1+11);
+  \fill[Violet,rounded corners=10mm] (27,#1) rectangle (27+#2,#1+22);
+  \node[text=white] at (27+#2/2,#1+10.8) {\PosterFont{43}{47}\bfseries #3};
+}
+\newcommand{\PseudocodeBox}[5]{%
+  \begin{scope}
+    \clip[rounded corners=3mm] (#1,#2) rectangle (#3,#4);
+    \fill[Violet!7] (#1,#2) rectangle (#3,#4);
+    \fill[Violet] (#1,#2) rectangle (#3,#2+15);
+  \end{scope}
+  \draw[Violet,rounded corners=3mm,line width=1.4pt] (#1,#2) rectangle (#3,#4);
+  \node[anchor=west,inner sep=0pt,text=white] at (#1+7,#2+7.5)
+    {\PosterFont{38}{42}\bfseries #5};
+}
+\newcommand{\ApplicationTab}[2]{%
+  \fill[Gray,rounded corners=7mm] (#1,845) rectangle (#1+252,866);
+  \node at (#1+126,855.5) {\PosterFont{37}{41}\bfseries #2};
+}
+
+\AddToHook{shipout/background}{%
+  \put(0,-\paperheight){%
+    \resizebox{\paperwidth}{\paperheight}{%
+      \begin{tikzpicture}[x=1mm,y=-1mm,text=Ink]
+        \path[use as bounding box] (0,0) rectangle (841,1189);
+        \fill[white] (0,0) rectangle (841,1189);
+
+        \fill[Violet] (0,0) rectangle (841,38);
+        \ImageAt{27}{3.5}{129}{tii-qrc-logo.png}
+        \node[anchor=east,text=white,inner sep=0pt] at (814,19)
+          {\PosterFont{35}{40}\bfseries Quantum Algorithms Group};
+        \TextAt{27}{45}{787}{\color{TitleInk}\PosterFont{92}{94}\bfseries
+          Efficient upsampling for tensor-network and\\
+          quantum-state encoded functions}
+        \TextAt{28}{114}{785}{\color{TitleInk}\PosterFont{43}{49}\bfseries
+          Siddhartha Guzman \enspace\textperiodcentered\enspace Egor Tiunov
+          \enspace\textperiodcentered\enspace Leandro Aolita}
+        \TextAt{28}{136}{785}{\color{TitleInk}\PosterFont{34}{39}
+          Quantum Research Center, Technology Innovation Institute, Abu Dhabi, UAE}
+
+        \fill[Lavender] (0,157) rectangle (841,235);
+        \TextAt{27}{160}{787}{\color{Violet}\HeadingFont Motivation}
+        \TextAt{27}{182}{787}{\BodyFont
+          Fine grids are expensive to sample in simulation and imaging. Tensor-train interpolation (TTI)
+          upsamples coarse tensor trains of black-box functions. A related quantum circuit samples finer
+          distributions from coarse probability-encoded states. At $2^{28}$ points, TTI builds $f$, $f'$ and $f''$ about
+          $25\times$ faster than state-of-the-art TT-Cross \Refs{1, 2}.}
+
+        \SectionTab{241}{327}{Algorithm overview}
+        \TextAt{27}{271}{447}{\SubheadingFont Local kernel quasi-interpolation}
+        \TextAt{27}{299}{450}{\color{Violet}\PosterFont{47}{50}
+          $F(x_a+hu)=\sum_{k\in\mathbb{Z}} f_{a+k}\,\phi(u-k)
+                    =\sum_{k\in\mathcal K} f_{a+k}\,P^{(k)}(u)$.}
+        \TextAt{27}{331}{447}{\NoteFont
+          With coarse spacing $h$ and $0\le u<1$, only shifts $k\in\mathcal K$
+          contribute. Each piece is $P^{(k)}(u)=\phi(u-k)$, with $f_a=f(x_a)$
+          extended at the boundary \Refs{10, 11}.}
+        \begin{scope}[shift={(512,264)}]
+          % Retain the paper's curves and sample annotations. Only replace the
+          % axis lettering; the source PDF is 251.045 bp wide at 251 mm here.
+          \begin{scope}[even odd rule]
+            \clip (-1,-1) rectangle (252,131)
+              (31,10) rectangle (52,20.5)
+              (61,120.5) rectangle (184,130)
+              (241,119) rectangle (250,129);
+            \ImageAt{0}{0}{251}{approximation.pdf}
+          \end{scope}
+          \node[anchor=east,inner sep=0pt,font=\PosterFont{36}{40}] at (50.8,15.7) {$f(x)$};
+          \node[anchor=west,inner sep=0pt,font=\PosterFont{36}{40}] at (244,124) {$x$};
+          \foreach \x/\label in {71.6/{x_{i-1}},105.6/{x_i},122.6/x,139.5/{x_{i+1}},173.6/{x_{i+2}}}
+            \node[anchor=north,inner sep=0pt,font=\PosterFont{30}{34}] at (\x,122.2) {$\label$};
+        \end{scope}
+
+        \draw[Gray,line width=1.1pt] (27,397) -- (814,397);
+        \TextAt{27}{402}{455}{\SubheadingFont Tensor-network upsampling}
+        \ImageAt[trim=6bp 445bp 6bp 5bp,clip]{27}{425}{453}{super_machine.pdf}
+        \PseudocodeBox{489}{402}{814}{500}{Tensor-train pseudocode}
+        \TextAt{496}{420}{312}{\PosterFont{40}{43}
+          \textbf{Input}\quad $n$-core train $Q$, stencil $\mathcal K$, $m$ fine bits.\\
+          \textbf{for each} $k\in\mathcal K$\\
+          \hspace*{6mm}Apply a matrix-product shift, $(Q_k)_a\gets Q_{(a+k)\bmod 2^n}$.\\
+          \hspace*{6mm}Build $m$-core $T_k(b)=P^{(k)}(b/2^m)$.\\
+          \textbf{return}\quad $\mathrm{TT\text{-}round}\!\left(\sum_k Q_k\otimes T_k\right)$}
+        \TextAt{491}{503}{322}{\NoteFont\color{Slate}
+          For a fixed kernel and bounded ranks, adding and rounding $m$ cores costs $O(m)$ \Refs{2, 5, 8, 9}.}
+
+        \draw[Gray,line width=1.25pt] (27,534) -- (814,534);
+        \TextAt{27}{538}{455}{\HeadingFont Quantum probability upsampling}
+        \ImageAt[trim=9bp 7bp 7bp 8bp,clip]{37}{557}{420}{qtt_circuit.pdf}
+        \PseudocodeBox{489}{538}{814}{721}{Quantum sampling pseudocode}
+        \TextAt{496}{557}{310}{\PosterFont{41}{44}
+          \textbf{Input}\quad $A=\sum_{a=0}^{2^n-1}\sqrt{p_a}\,|a\rangle$, $B=|0^m\rangle$, $C=|0^q\rangle$.\\
+          \textbf{Set}\quad $P_{kb}=\beta^{(p)}(b/2^m-k)$, $w_k=\sum_b P_{kb}$.}
+        \TextAt{496}{592}{311}{\PosterFont{45}{47}
+          \begin{tabular}{@{}r@{\hspace{4mm}}l@{}}
+            1 & Prepare $C\gets\sum_k\sqrt{w_k/2^m}\,|k\rangle$.\\
+            2 & Apply the quantum Fourier transform $\mathcal F_A$.\\
+            3 & \textbf{for each} $k$ with $w_k>0$, \textbf{controlled on} $C=k$\\
+            4 & \hspace*{6mm}$|c\rangle_A\mapsto e^{-2\pi i k c/2^n}|c\rangle_A$\\
+            5 & \hspace*{6mm}$|0^m\rangle_B\mapsto\sum_b\sqrt{P_{kb}/w_k}\,|b\rangle_B$\\
+            6 & Apply $\mathcal F^{\dagger}$ to $A$. Measure $(a,b)$ on $A,B$.\\
+            7 & \textbf{return}\quad $2^m a+b$ \quad (fine-grid index).
+          \end{tabular}}
+        \TextAt{491}{725}{323}{\PosterFont{38}{43}\bfseries Gate count and serial depth}
+        \TextAt{491}{742}{322}{\PosterFont{40}{45}\color{Violet}
+          $G_0=O\!\left(n^2+p(n+q+1)+m\sum_k\chi_k^2\right),\quad D_0\le G_0$.}
+        \TextAt{491}{760}{322}{\NoteFont\color{Slate}
+          At spline degree $p$, $q=\lceil\log_2(p+1)\rceil$. Measuring the generally mixed state on $AB$
+          samples the normalized B-spline quasi-interpolant. Bounds assume unrestricted connectivity
+          and supplied input, weights and rank-$\chi_k$ kernel trains \Refs{3, 4, 6, 7}.}
+
+        \SectionTab{816}{228}{Applications}
+        \ApplicationTab{27}{1D function and derivatives}
+        \ApplicationTab{294}{Synthetic turbulence}
+        \ApplicationTab{562}{Motional cat-state density}
+        \begin{scope}[shift={(27,868)}]
+          \input{figures/timing-legend-inside.tex}
+        \end{scope}
+        \begin{scope}[shift={(294,868)}]
+          \input{figures/turbulence-spectrum.tex}
+        \end{scope}
+        \begin{scope}[shift={(562,869)}]
+          \input{figures/cat-state-insets.tex}
+        \end{scope}
+        \TextAt{27}{1052}{250}{\NoteFont
+          At $2^{28}$ points, TTI takes 0.51 s for $f$, $f'$ and $f''$ (insets). TT-Cross takes 12.60 s.}
+        \TextAt{294}{1052}{250}{\NoteFont
+          The curl of an upsampled vector potential gives a $1024^3$ velocity field. Both spectra approach $k^{-5/3}$ at intermediate scales.}
+        \TextAt{562}{1052}{252}{\NoteFont
+          Upsampling 512 to 4,096 points gives $0.377\%$ relative $\ell^2$ error and $0.210\%$ total variation distance \Refs{12}.}
+
+        \draw[Violet,line width=1.35pt] (133,1098) -- (814,1098);
+        \TextAt{27}{1089}{105}{\PosterFont{38}{42}\bfseries\color{Violet} References}
+        \TextAt{27}{1108}{393}{\RefFont
+          \Refs{1} Guzman, Tiunov \& Aolita, this work (2026).\\
+          \Refs{2} Oseledets \& Tyrtyshnikov, Linear Algebra Appl. 432, 70 (2010).\\
+          \Refs{3} Malz et al., Phys. Rev. Lett. 132, 040404 (2024).\\
+          \Refs{4} Ran, Phys. Rev. A 101, 032310 (2020).\\
+          \Refs{5} Oseledets, SIAM J. Sci. Comput. 33, 2295 (2011).\\
+          \Refs{6} Shakeel, Quantum Inf. Process. 19, 323 (2020).}
+        \TextAt{432}{1108}{382}{\RefFont
+          \Refs{7} Vale et al., IEEE Trans. Comput.-Aided Des. 43, 802 (2024).\\
+          \Refs{8} Kazeev et al., SIAM J. Sci. Comput. 35, A1511 (2013).\\
+          \Refs{9} Oseledets, Constr. Approx. 37, 1 (2013).\\
+          \Refs{10} de Boor, Computation of Curves and Surfaces, 313 (1990).\\
+          \Refs{11} Keys, IEEE Trans. Acoust. Speech Signal Process. 29, 1153 (1981).\\
+          \Refs{12} Monroe et al., Science 272, 1131 (1996).}
+
+        \fill[Violet] (0,1176) rectangle (841,1189);
+        \node[text=white] at (420.5,1182.5)
+          {\PosterFont{28}{31}\bfseries\href{https://tii.ae/quantum}{tii.ae/quantum}};
+      \end{tikzpicture}%
+    }%
+  }%
+}
+
+\begin{document}
+\null
+\end{document}

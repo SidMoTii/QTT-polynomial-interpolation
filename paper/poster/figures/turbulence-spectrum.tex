@@ -1,0 +1,30 @@
+% The original energy spectrum and legends, with poster-sized axes.
+\begin{scope}[x=1mm,y=-1mm,text=black,
+    every node/.style={inner sep=0pt,outer sep=0pt},
+    spectrum axis/.style={draw=black,line width=1.6pt},
+    spectrum tick/.style={font=\PosterFont{37}{40}}]
+  \node[font=\rmfamily\PosterFont{42}{47}] at (148,8)
+    {Energy spectrum $E(k)$};
+
+  % Place the original log-log axes and both legends across the column.
+  % Place the velocity snapshot independently to preserve its aspect ratio.
+  \begin{scope}[even odd rule]
+    \clip (46,18) rectangle (250,140) (55,64.3) rectangle (150,138.85);
+    \ImageAt[viewport=56.8512bp 88.452bp 384.0725bp 336.42bp,clip,height=122mm]
+      {46}{18}{204}{synthetic_results_original_seeds.pdf}
+  \end{scope}
+  \ImageAt[viewport=72bp 91.44bp 222.48bp 241.20bp,clip]
+    {52.5}{60.9}{77}{synthetic_results_original_seeds.pdf}
+  \draw[spectrum axis] (46,18) rectangle (250,140);
+
+  % Tick positions follow the logarithmic scales of the source PDF.
+  \foreach \xx/\exponent in {58.52/0,110.50/1,162.46/2,214.43/3}{
+    \draw[spectrum axis] (\xx,140) -- ++(0,1.8);
+    \node[spectrum tick,anchor=north] at (\xx,142.5) {$10^{\exponent}$};}
+  \foreach \yy/\exponent in {132.29/-10,108.21/-8,84.13/-6,60.05/-4,35.98/-2}{
+    \draw[spectrum axis] (46,\yy) -- ++(-1.8,0);
+    \node[spectrum tick,anchor=east] at (43,\yy) {$10^{\exponent}$};}
+  \node[rotate=90,font=\PosterFont{40}{44}] at (8.0,80) {$E(k)$};
+  \node[font=\PosterFont{41}{45}] at (148,168)
+    {$k=\sqrt{k_x^2+k_y^2+k_z^2}$};
+\end{scope}

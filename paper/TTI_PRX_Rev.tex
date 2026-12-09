@@ -1,0 +1,1301 @@
+\documentclass[%
+  reprint,
+  superscriptaddress,
+  amsmath,amssymb,
+  floatfix,
+  aps,
+  showkeys,
+  prx,
+  longbibliography
+]{revtex4-2}
+
+% microtypography
+\usepackage[
+  activate={true,compatibility},
+  final,
+  tracking=true,
+  kerning=true,
+  nopatch=footnote
+]{microtype}
+%\usepackage[english]{babel}
+% font encoding
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% page layout
+\usepackage[margin=1in]{geometry}
+
+% math packages
+\usepackage{mathtools}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{bbm}         % <— added as requested
+\usepackage{physics}
+\usepackage{stmaryrd}
+
+% graphics & floats
+\usepackage{dsfont}
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+%\usepackage{float}
+\usepackage{placeins}     %  
+% Keep full-width figures on separate pages while allowing text below.
+\setcounter{dbltopnumber}{1}
+
+
+% algorithms
+\usepackage[noend]{algpseudocode}
+\usepackage{algorithm}
+
+% theorems
+\usepackage{amsthm}
+
+% hyperlinks
+\usepackage[hidelinks]{hyperref}
+
+% TikZ
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+
+% allow removing section‐based resetting for figures
+\usepackage{chngcntr}
+\counterwithout{equation}{section}  % equations by section
+\counterwithout{figure}{section}    % figures global
+
+% custom commands
+
+\newcommand{\G}[2]{\exp\!\Big(-\tfrac12\big(\tfrac{x-#1}{#2}\big)^{\!2}\Big)}
+\newcommand{\C}[2]{\sin\!\Big(2\pi\big[#1\,x+\tfrac12(#2-#1)x^2\big]\Big)}
+\newcommand{\pp}[1]{(#1)_+}
+
+\newcommand{\citer}[1]{\textcolor{blue}{#1}}
+
+\newcommand{\ET}[1]{{\color{blue}$\big[\![$~\raisebox{.7pt}{E}\!\!\:\raisebox{-.7pt}{T}: \textit{#1}~$]\!\big]$}}
+
+\DeclareRobustCommand{\rchi}{{\mathpalette\irchi\relax}}
+\newcommand{\irchi}[2]{\raisebox{\depth}{$#1\chi$}}
+
+% fully-justified captions (override revtex’s centering)
+\makeatletter
+\renewcommand\@makecaption[2]{%
+  \par
+  \vskip\abovecaptionskip
+  \begingroup
+    \small\rmfamily
+    \begingroup
+      \samepage
+      \flushing
+      \let\footnote\@footnotemark@gobble
+      \@make@capt@title{#1}{#2}\par
+    \endgroup
+  \endgroup
+  \vskip\belowcaptionskip
+}
+\makeatother
+
+% table‐column types
+\renewcommand\tabularxcolumn[1]{m{#1}}
+\newcolumntype{M}{>{\centering}X}
+\newcolumntype{Y}{>{\hsize=.17\textwidth\arraybackslash}X}
+\newcolumntype{C}{>{\hsize=.115\textwidth\centering\arraybackslash}X}
+\newcolumntype{R}{>{\hsize=.115\textwidth\raggedleft\arraybackslash}X}
+
+\newcommand{\legendbox}[1]{%
+  \textcolor{#1}{\rule{\fontcharht\font`X}{\fontcharht\font`X}}%
+}
+
+% annotation macros
+\newcommand{\LA}[1]{{\color{red}$\big[\![$~\raisebox{.7pt}{L}\!\!\:\raisebox{-.7pt}{A}: \textit{#1}~$]\!\big]$}}
+\newcommand{\la}[1]{{\color{red}#1}}
+\newcommand{\et}[1]{{\color{blue}$\big[\![$~\raisebox{.7pt}{E}\!\!\:\raisebox{-.7pt}{T}: \textit{#1}~$]\!\big]$}}
+\newcommand{\STE}[1]{{\color{teal}$\big[\![$~\raisebox{.7pt}{S}\!\!\:\raisebox{-.7pt}{P}: \textit{#1}~$]\!\big]$}}
+\newcommand{\ste}[1]{{\color{teal}#1}}
+\newcommand{\rp}[1]{{\color{purple}#1}}
+\newcommand{\RP}[1]{{\color{purple}$\big[\![$~\raisebox{.7pt}{R}\!\!\:\raisebox{-.7pt}{P}: \textit{#1}~$]\!\big]$}}
+\newcommand{\NS}[1]{{\color{brown}$\big[\![$~\raisebox{.7pt}{S}\!\!\:\raisebox{-.7pt}{P}: \textit{#1}~$]\!\big]$}}
+\newcommand{\ns}[1]{{\color{brown}#1}}
+\newcommand{\SM}[1]{{\color{orange}$\big[\![$~\raisebox{.7pt}{S}\!\!\:\raisebox{-.7pt}{M}: \textit{#1}~$]\!\big]$}}
+\newcommand{\sm}[1]{#1}
+
+% custom theorem environment
+\newtheorem{theorem}{Observation}
+
+\begin{document}
+
+\title{Efficient upsampling for tensor-network and quantum-state encoded functions}
+
+\author{Siddhartha Guzman}
+\affiliation{Quantum Research Center, Technology Innovation Institute, Abu Dhabi, UAE}
+
+\author{Egor Tiunov}
+\affiliation{Quantum Research Center, Technology Innovation Institute, Abu Dhabi, UAE}
+\author{Leandro Aolita}
+\affiliation{Quantum Research Center, Technology Innovation Institute, Abu Dhabi, UAE}
+\date{\today}
+
+\begin{abstract}
+\sm{Fine-grid data are needed in scientific simulation, image processing, and the synthesis of geometric structures and random fields. Explicitly constructing these grids can be prohibitively expensive, even when the coarse data have a compressed representation. We introduce an upsampling framework that operates directly on tensor trains (TTs) and a related quantum construction for data encoded in measurement probabilities. The classical method combines shift operators with local polynomial pieces and uses only the original coarse samples. At fixed kernel and bounded ranks, constructing and rounding the added TT cores takes work linear in the number of added scales. A normalized error bound accounts for reconstruction, coarse-data approximation, and rounding. The quantum circuit samples from a finer distribution defined by B-spline quasi-interpolation. The retained register is generally mixed, and the full joint state supports expectation estimation given reversible input and payoff preparation. We demonstrate the framework on function values and derivatives, three-dimensional soft masks, and synthetic turbulence.}
+\end{abstract}
+
+
+
+
+
+
+\keywords{MPS, Tensor Trains, Quantum States, Interpolation, Quasi-Interpolation, Synthetic Noise}
+
+\flushbottom
+\maketitle
+
+\section{Introduction}
+\label{sec: introduction}
+
+Upsampling, namely the construction of a finer-resolution representation from coarse data, is a fundamental operation in approximation theory, signal and image processing, and computer graphics. It includes interpolation, where the refined representation matches the given samples exactly, and quasi-interpolation, where it is reconstructed from local combinations of samples without requiring exact pointwise agreement, as well as more general forms of resampling and synthesis of fine-scale structure. These ideas underlie the approximation of multivariate functions \cite{multiva}, signal and image processing \cite{Schafer1973, Wang2022}, and procedural modeling in computer graphics \cite{Lagae2010,Perlin1985}. In practice, they appear in numerical PDE solvers \cite{Fasshauer1999, Hagstrom2015}, image resampling \cite{Parker1983,Keys1981}, and the construction of textures and noise fields, often termed \emph{synthetic noise} \cite{Lagae2010,Fournier1982}. A prominent extension is \textit{fractional Brownian motion} (fBm), or \textit{fractal noise} \cite{MidpointDisplacement,DiamondSquare,Perlin2002,Cook2005}, which has found applications in network traffic \cite{Leland1994}, hydrology \cite{Molz1997}, geophysical phenomena \cite{Mandelbrot1982}, porous media \cite{Jilesen2012}, turbulent dispersion \cite{Lilly2017}, and turbulence super-resolution \cite{Kim2008}. However, although classical upsampling schemes are highly effective in one dimension, in higher dimensions their cost typically grows exponentially with the number of dimensions. Even moderately refined meshes can therefore become intractable. This is another manifestation of the \textit{curse of dimensionality}, which affects a wide range of numerical problems, from machine learning and data science to the simulation of many-body quantum systems.
+
+Tensor trains (TTs)~\cite{oseledets_tensor-train_2011}, known as matrix product states (MPS) in quantum physics~\cite{white,vidal}, provide low-rank factorizations of structured multivariate arrays. Applications include the compression of functions~\cite{oseledets_constructive_2013,constructive_iteration,tindal2024}, PDE solvers~\cite{ttpde1,ttpde2,Peddinti2024,Markeeva2018-nv,Ali2025-aw}, turbulence modeling~\cite{Gourianov,stefano}, and multivariate analysis~\cite{GarcaRipoll2021}.
+Quantum states provide a related representation. An $n$-qubit state can encode a probability distribution over $2^n$ outcomes through its amplitudes. These states, called \emph{q-samples}, underpin quantum Monte Carlo and Markov-chain algorithms with speedups under suitable access assumptions~\cite{Montanaro2015,Somma2008,Magniez2011,Paparo2014,Rebentrost2018}.
+Interestingly, any quantum state admits a TT representation \cite{white,vidal}, where the ranks of the tensors depend directly on the entanglement of the state. Conversely, a normalized TT specifies a quantum state that can be prepared using MPS-to-circuit constructions~\cite{seq_generation,Ran2020,Malz2024}; the resources depend on the number of cores, their ranks, target accuracy, and circuit architecture.
+
+
+On the tensor-network side, several strategies have been proposed to build TT representations of function-related tensors \cite{oseledets_tensor-train_2011, lindsey_multiscale_2024,qttchevishev,lubasch_multigrid_2018,ali_piecewise_2024}, among them sampling-based Tensor Cross Interpolation (\texttt{TT-Cross})~\cite{oseledets_tt-cross_2010,Savostyanov2011} has emerged as the state-of-the-art practical method for function approximation~\cite{NezFernndez2025,tree_cross}. However, it can overestimate TT ranks, its number of black-box evaluations may be the same order as the full tensor size, and its overall complexity still scales at least linearly with the number of TT-cores.
+
+Lindsey~\cite{lindsey_multiscale_2024} constructs QTT representations using multiscale Chebyshev interpolation. In the basic construction, each half of the domain is represented by an interpolating polynomial built from function evaluations at Chebyshev--Lobatto nodes, which generally lie off the target uniform grid. Loeschcke \emph{et al.}~\cite{coarsetofine} use a linear-interpolation MPO to prolong a learned visual QTT by one dyadic level, doubling the resolution along each axis. The prolonged QTT initializes another stage of fitting to samples of the finer target grid. Their experiments use backpropagation with Adam, and the learned result can depend on initialization and the batches sampled during training. Our tensor-train interpolation (TTI) starts from a TT of values on a uniform coarse grid. For a prescribed kernel, shift MPOs and local polynomial pieces construct the requested fine-scale cores directly from the coarse samples, with one upsampling operation per coordinate.
+
+In the quantum setting, a classical probability distribution over bit strings can be represented by a quantum state whose measurement outcomes reproduce the same distribution. This viewpoint underlies the quantum-sampling formulation of Aharonov and Ta-Shma \cite{qsamp_1}, the state-preparation method of Grover and Rudolph for efficiently integrable distributions \cite{grover_load}, and the construction by Low \emph{et al.} \cite{Low2014} of quantum states encoding Bayesian-network joint probability distributions.
+Several proposals address \emph{upsampling} of distributions already encoded in quantum states~\cite{chebtrans,MartnezdeLejarza2025,RamosCalderer2022}. Global fits can exhibit Gibbs-type oscillations near nonsmooth features, and independently fitted patches can limit control over smoothness at their interfaces.
+
+\sm{Our tensor-network construction supports interpolation and quasi-interpolation with local polynomial kernels~\cite{Keys1981,Thevenaz2000,unser}. It also produces representations of derivatives from the coarse function samples. At fixed kernel and bounded ranks, constructing and rounding the added cores takes work linear in their number. We test the method on functions, derivatives, and a three-dimensional airfoil mask. We also use it to generate synthetic turbulence, whose construction cost depends on the number of octaves and the ranks of the accumulated tensor train. The quantum circuit implements B-spline quasi-interpolation in the measurement probabilities. Appendix~\ref{app: QCU} bounds the gate count, circuit depth, and finite-precision synthesis cost.}
+
+Section~\ref{sec: preliminaries} introduces the tensor representations and reconstruction kernels. Sections~\ref{sec: QTT interpolation} and~\ref{Sec:QC_SR} present the tensor-network and quantum upsampling methods. Section~\ref{sec: results} reports the numerical results, and Appendices~\ref{app:TTrep}--\ref{App:turbulence} provide technical details and algorithms. The Supplemental Material~\cite{TTIsupplement} gives explicit kernels and additional examples.
+
+\section{Preliminaries: Tensor Representations and Kernel Interpolation}
+\label{sec: preliminaries}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/super_machine.pdf}
+\caption{
+\textbf{Upsampling framework.} Schematic of the proposed multiscale upsampling framework for tensor-network and quantum-state representations. \textbf{(a)} Upsampling of an MPS, $f_{\boldsymbol a}$, encoding function values sampled on a dyadic grid via a mixed MPO--MPS tensor-train interpolation operator (TTI-O), which lifts an \(n\)-core MPS to an \(n+m\)-core representation with tunable smoothness of the upsampled function. \textbf{(b)}  \sm{Upsampling of nonnegative values encoded in the measurement probabilities of an $n$-qubit register. The circuit adds $m$ fine-scale qubits and $q=\lceil\log_2(p+1)\rceil$ ancillary qubits, where $p$ is the degree of the quasi-interpolation kernel; the retained registers are in the generally mixed state $\rho_{AB}$. Measuring them samples the normalized quasi-interpolant.} \textbf{(c)} Components of the TTI-O: shift matrices, \(S^{(k)}_{aa'}f_{a'} = f_{a+k}\), encoded as MPOs, and shifted polynomial kernels, \(P^{(k)}(u)=\phi\!\left(u-k\right)\), with $u\in[0,1)$, encoded as MPS as $P^{(k)}_{\boldsymbol{b}} \equiv P^{(k)}(x_{\boldsymbol{b}})$. Cut legs mean evaluating the tensor at that index. The indices $k$, $a$ and $a'$ are integers, bold indices are binary bit-strings, and indices with sub-indices take binary values. The full TTI-O is constructed as a superposition of tensor products of shift matrices and polynomial kernels. \textbf{(d)} Components of the quantum upsampler: $\mathcal F$ denotes the QFT; the controlled phase blocks implement $S_k^\dagger$, where $S_k\ket a=\ket{a+k\bmod2^n}$; the MPS--QC encoder prepares the square-root polynomial-piece states; and the ancillary register is prepared in $\ket\psi=\sum_k\alpha_k\ket k$. The ancillary register and all workspace are retained during coherent reflections. }
+    \label{fig:TTI}
+\end{figure*}
+
+
+We summarize the tensor representations and reconstruction kernels used below. Appendices~\ref{app:TTrep} and~\ref{app: interpolation} give further details.
+
+A $d$--way tensor $\mathcal A \in \mathbb R^{n_{1}\times \cdots \times n_{d}}$ can be stored in \emph{Tensor Train} (TT) \cite{Oseledets2011} form as:
+\begin{equation}
+\label{eq: tt-from}
+    \mathcal A_{\mathbf i}
+    =
+    \mathcal A_{i_{1}i_2\dots i_{d}}
+    \;=\; 
+G_{1}(i_{1})\,G_{2}(i_{2})\cdots G_{d}(i_{d}),
+\end{equation}
+where $\mathbf i=(i_1,\ldots,i_d)$, $i_k\in\{1,\ldots,n_k\}$, and $G_k(i_k)\in\mathbb R^{r_{k-1}\times r_k}$ is a matrix slice of the $k$th \emph{core}, with $r_0=r_d=1$. The bond dimensions $r_k$ are the \emph{TT ranks}. When every physical index has size two, the decomposition is called a \emph{quantized tensor train} (QTT)~\cite{quantics}.
+
+It is possible to extend TT factorization to multidimensional linear operators,
+called \textit{tensor train matrices} (TTM) \cite{Oseledets2010}, known as
+Matrix Product Operators (MPO) in the physics literature \cite{earlympo,Pirvu2010},
+as
+\begin{align}
+    \label{eq: tto}
+    \mathcal O_{\mathbf i;\mathbf j}
+    &=
+    \mathcal O_{\,i_{1}\ldots i_{d};\,j_{1}\ldots j_{d}} \nonumber\\
+&=\;
+G_{1}(i_{1},j_{1})\,G_{2}(i_{2},j_{2})\cdots G_{d}(i_{d},j_{d}),
+\end{align}
+where $\mathbf i=(i_1,\ldots,i_d)$ and $\mathbf j=(j_1,\ldots,j_d)$ are the
+row and column multi-indices, respectively. Here $i_k\in\{1,\dots,n_k\}$,
+$j_k\in\{1,\dots,m_k\}$, and each
+$G_k(i_k,j_k)\in\mathbb{R}^{r_{k-1}\times r_k}$ is a matrix slice of a
+four-dimensional tensor, with $r_0=r_d=1$.
+
+Consider a $d$-dimensional tensor with $2^N$ entries along each axis. In both \emph{QTT-interleaved} (QTT-I)~\cite{Ye2024} and \emph{QTT-Tucker} (QTT-T)~\cite{Tucker1966,DeLathauwer2000}, coordinate index $i_k$ is written as $i_k=\sum_{j=1}^N a_{k,j}2^{N-j}$, with $a_{k,j}\in\{0,1\}$. We call each bit position $j$ a \emph{scale}. QTT-I groups the bits of all coordinates at each scale in the order $(a_{1,1},\ldots,a_{d,1},\ldots,a_{1,N},\ldots,a_{d,N})$. QTT-T places a QTT along each coordinate and connects the branches through a Tucker core stored as a TT. Figure~\ref{fig:ndtt}\textbf{(a,b)} shows these two formats, with further details in Appendix~\ref{app:TTrep}.
+
+TT-SVD builds a tensor train by taking successive SVDs of tensor unfoldings~\cite{oseledets_tensor-train_2011}. TT-Cross instead fits a tensor train from selected entries~\cite{oseledets_tt-cross_2010,Savostyanov2011}. TTI starts with a representation already available on a coarse grid and applies a reconstruction kernel to build the fine-scale cores. Interpolating kernels reproduce the coarse samples, while quasi-interpolating kernels can preserve polynomial reproduction and smoothness without requiring exact agreement at the nodes~\cite{Boor1990,Sablonniere2005}. Appendix~\ref{app: interpolation} and Supplemental Material Note~II give the reconstruction formulas.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/mlti_int.pdf}
+\caption{\textbf{Multi-dimensional Tensor Train Interpolation (TTI).} \(\mathbf{(a)}\) \(d\)-dimensional interpolation in the \textit{QTT-I} format: each TTI-O acts along one dimension, with identity padding on the remaining dimensions, yielding a product of \(d\) coupled one-dimensional TTI-O operators. \(\mathbf{(b)}\) \(d\)-dimensional interpolation in the \textit{QTT-T} format: each TTI-O acts independently on its corresponding dimension. Different colors denote different dimensions, and \(k\) labels the scales. Here, \(G_{i,k}\) denotes the cores in the \textit{QTT-I} representation, while \(U_{i,k}\) denotes the unitary cores in the \textit{QTT-T} representation. \textbf{(c)} Graphical representation of the TTI-O defined in Eq.~\ref{eq: TTIO}.}
+    \label{fig:ndtt}
+\end{figure*}
+
+We use compactly supported piecewise-polynomial kernels~\cite{Keys1981,Thevenaz2000,unser}. Let $x_a=ah$ for $a=0,\ldots,N-1$, with $h=1/N$, and let $\phi$ be such a kernel. For $x=x_a+hu$ with $0\leq u<1$, define $\mathcal K$ as the set of integer shifts $k$ for which $\phi(u-k)$ is nonzero somewhere on this interval. With periodic boundary conditions, the reconstruction is
+\begin{equation}
+\label{eq: gen_int}
+F(x)=\sum_{k\in\mathcal K} f(x_{a+k})\,\phi(u-k).
+\end{equation}
+Interpolation requires $F(x_a)=f(x_a)$ at every coarse node. Quasi-interpolation uses the same local form and can reproduce low-degree polynomials without matching every sample~\cite{Boor1990,Sablonniere2005}. Appendix~\ref{app: interpolation} relates polynomial reproduction to the reconstruction error. For a tensor-product kernel $\boldsymbol\phi(\mathbf x)=\prod_{j=1}^d\phi(x_j)$, the reconstruction is a sequence of one-dimensional operations.
+
+\section{Tensor Train Interpolation}
+\label{sec: QTT interpolation}
+
+Tensor train interpolation (TTI) implements Eq.~\eqref{eq: gen_int} directly on a QTT, for both interpolation and quasi-interpolation. Consider samples of $f:[0,1)\to\mathbb R$ on the coarse grid $x_a=2^{-n}a$, stored as an $n$-core QTT $f_{\boldsymbol a}=f(x_a)$. The binary expansion of $a$ gives $\boldsymbol a=(a_1,\ldots,a_n)$. To add $m$ scales, we introduce $\boldsymbol b=(b_1,\ldots,b_m)$ with local coordinate $x_b=2^{-m}b$. The output is sampled at $x_a+2^{-n}x_b$.
+
+For each $k\in\mathcal K$, let $P^{(k)}(u)=\phi(u-k)$ be the local polynomial piece, sampled and stored as a QTT $P^{(k)}_{\boldsymbol b}=P^{(k)}(x_b)$. Define the shift matrix by $\sum_{a'}S^{(k)}_{aa'}f_{a'}=f_{a+k}$, with coarse indices taken modulo $2^n$. The upsampled QTT is
+\begin{equation}
+\label{eq: ttint}
+F_{\boldsymbol a,\boldsymbol b}
+=\sum_{\boldsymbol a'}\left(
+   \sum_{k\in\mathcal K}
+   S^{(k)}_{\boldsymbol a\boldsymbol a'}\otimes P^{(k)}_{\boldsymbol b}
+ \right)f_{\boldsymbol a'}.
+\end{equation}
+Each shift is an MPO of rank at most two~\cite{Kazeev2013}, so a direct sum of shifts has coarse MPO ranks at most $2|\mathcal K|$. The remaining cores encode the local polynomials~\cite{oseledets_constructive_2013}. When every $P^{(k)}$ is polynomial of degree at most $p$ on $[0,1)$, they share the span of $1,u,\ldots,u^p$. The ranks within the added tail are then at most $p+1$, since each polynomial in the local coordinate separates across any split of its binary digits into at most $p+1$ terms. Figure~\ref{fig:TTI} illustrates this MPO--MPS operator.
+
+Let \(M=n+m\) be the total number of scales, the first \(n\) scales carry operator legs while the remaining \(m\) scales are vector legs. Define $ c_k =(a_k,\, a'_k)$ if $ k \le n$ and $ c_k = b_{k-n}$ if $ k>n$, where $a_k$, $a'_k$ and $b_k$ take binary values. Therefore, we can write the 1D TTI operator (TTI-O) as:
+
+\begin{equation}
+\label{eq: TTIO}
+    \text{TTI-O} = G_1( c_1) \cdots G_M( c_M)
+\end{equation}
+with $G_k(c_k) \in \mathbb{R}^{r_{k-1} \times r_k}$ and $r_0=r_M=1$. This operator acts on an MPS as a normal MPO-MPS contraction over the first $n$ legs, see Fig.~\ref{fig:TTI}\textbf{a}.
+\sm{With a fixed coarse TT and a fixed stencil, the coarse computations are independent of $m$. When each local piece is a polynomial of degree at most $p$, writing the added cores costs $O(m(p+1)^2)$ and standard tail rounding costs $O(m(p+1)^3)$. The measured tail cost is small compared with the coarse stages in the benchmarks of Sec.~\ref{sec: results}.}
+
+Multi‐dimensional convolution interpolation is realized as an iterated sequence of 1D interpolations, refining one coordinate at a time. For QTT-T this is trivial, since we can apply TTI to each dimension independently, see Fig.~\ref{fig:ndtt}\textbf{b}. On the other hand, for QTT-I we extend the 1D TTI–O to a \(d\)-dimensional operator. This construction was done in \cite{Markeeva2020} for two-dimensional operators, but the generalization to $d$-D is straightforward. We build the cores of the multidimensional TTI-O using the 1D cores and padding identities such that the cores labeled by the same dimension $m$ are acted by the same TTI-O, see Fig.~\ref{fig:ndtt}.\textbf{a}. Explicitly, a core labeled by dimension $m \in \{1,\ldots,d\}$ and scale $k\in \{1,\ldots,M\}$ takes the form: 
+
+\begin{equation}
+\label{eq:multicore}
+    G_{m,k}( c_{m,k}) = \mathds{1}^{\otimes(m-1)}_{r_k}\otimes G_k(c_{m,k})\otimes \mathds{1}^{\otimes(d-m)}_{r_{k-1}}.
+\end{equation}
+
+\noindent Here, $\mathds{1}_r$ is the $r\times r$ identity matrix. For a single polynomial per local piece, the QTT-T operator tail ranks along each branch are bounded by $p+1$. The QTT-I operator tail ranks are bounded by $(p+1)^d$ because the operators along the $d$ axes are combined in one chain.
+
+Moreover, our framework is not restricted to kernel-based polynomial interpolation, other interpolation and quasi-interpolation methods, such as Lagrange interpolation \cite{stoer_introduction_2002}, can be incorporated as well; see Supplemental Material Sec.~IIA for \(C^0\) interpolants and Sec.~II for a broader review. The construction also extends straightforwardly to non-periodic functions by modifying the shift matrices to include the appropriate boundary terms. In the tensor-network setting, these corrections are implemented through element-wise matrix additions or subtractions, each representable as a rank-1 MPO.
+
+
+\section{Quantum Upsampling}
+\label{Sec:QC_SR}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/qtt_circuit.pdf}
+\caption{\textbf{Quantum-Circuit Spline Quasi-Interpolation.}
+A quantum routine to upsample a function encoded in the probabilities of a quantum state.
+\textbf{(a)} Full quasi-interpolation circuit, illustrated for an odd degree $p$ with schematic control patterns.
+The circuit first prepares the ancilla state $\ket{\psi}$ (see Eq.~\eqref{eq:psi}). After applying the QFT $\mathcal{F}$, the $\ket{k}$ register controls the shift operators (see Eq.~\eqref{eq:qc-shift-qft}) and the associated square-root polynomial piece states. Black dots denote controls and white dots denote anti-controls. Grounded wires indicate that those qubits are ignored in the sampling implementation. In the Fourier domain, the shift operators are implemented as $R_z(\theta)=\operatorname{diag}(1,e^{i\theta})$ rotations.
+\textbf{(b)} Decomposition of the diagonal gate $R_z^{(k)}$ into single-qubit rotations.
+\textbf{(c)} Schematic of the MPS-to-quantum-circuit (MPS--QC) encoder (see~\cite{Ran2020,Malz2024}). The circuit prepares the polynomial states $\ket{\sqrt{P^{(k)}}}$.}
+    \label{fig:mps-qc}
+\end{figure*}
+
+We use nonnegative B-spline kernels to upsample data encoded in the measurement probabilities of a quantum state. The circuit acts on the $n$-qubit coarse register $A$, the $m$-qubit fine-scale register $B$, and a control register $C$. Tracing out $C$ gives the generally mixed state $\rho_{AB}$. Computational-basis measurement yields the normalized quasi-interpolant in Eq.~\eqref{eq:qc_int}. For coherent estimation, the full joint state and workspace are retained (Appendix~\ref{app: QCU}). Figure~\ref{fig:mps-qc} shows the circuit.
+
+Let $f$ be nonnegative on the periodic domain $[0,1)$ and let $Z_n>0$ be its sum over the coarse grid. Its probability encoding is
+\begin{equation}
+\label{eq:qc-fstate}
+    \ket{f}
+    =
+    \frac{1}{\sqrt{Z_n}}
+    \sum_{a=0}^{2^n-1} \sqrt{f_a}\,\ket{a},
+    \qquad
+    Z_n := \sum_{a=0}^{2^n-1} f_a .
+\end{equation}
+
+\noindent Here $f_a=f(2^{-n}a)$, with coarse indices taken modulo $2^n$. The fine-scale register has local coordinate $x_b=2^{-m}b$ and the output basis index is $e=2^ma+b$.
+
+For the centered degree-$p$ B-spline $\beta^{(p)}$, with $p\geq1$, let $P^{(k)}(u)=\beta^{(p)}(u-k)$ on $[0,1)$ and $P_{kb}=P^{(k)}(x_b)$. The set of candidate shifts is $\mathcal K_p=\{-\lfloor p/2\rfloor,\ldots,\lfloor p/2\rfloor+1\}$. The desired probabilities are
+\begin{equation}
+\label{eq:qc_int}
+\pi_e=\frac{1}{2^m Z_n}\sum_{k\in\mathcal K_p} f_{a+k}P_{kb}.
+\end{equation}
+
+Define $\alpha_k=(2^{-m}\sum_b P_{kb})^{1/2}$ and let $\mathcal K_+$ contain the shifts with $\alpha_k>0$. Shifts with zero weight contribute nothing to Eq.~\eqref{eq:qc_int}. We label $k$ by its residue modulo $|\mathcal K_p|$ in a $q=\lceil\log_2(p+1)\rceil$-qubit control register. The circuit prepares
+\begin{equation}
+\label{eq:qc-map}
+\begin{aligned}
+\ket{\Omega_f}
+&=U_I\bigl(\ket{0}_q\,\ket{f}\,\ket{0}_m\bigr)\\
+&=\sum_{k\in\mathcal K_+}\alpha_k\ket{k}\,
+S_k^\dagger\ket f\,\ket{\sqrt{P^{(k)}}},
+\end{aligned}
+\end{equation}
+where $S_k\ket{a}=\ket{a+k\bmod 2^n}$ and
+\begin{equation}
+\label{eq:qc-kernelstate}
+\ket{\sqrt{P^{(k)}}}
+=\alpha_k^{-1}\sum_b\sqrt{2^{-m}P_{kb}}\,\ket b,
+\qquad k\in\mathcal K_+.
+\end{equation}
+
+Moreover, $S_k$ is diagonal in the Fourier basis~\cite{Shakeel2020-yv}. \sm{Using the convention of the quantum Fourier transform (QFT)
+$\mathcal F\ket a=2^{-n/2}\sum_c e^{2\pi iac/2^n}\ket c$
+and $R_z(\theta)=\operatorname{diag}(1,e^{i\theta})$,
+its exact decomposition is}
+\begin{equation}
+\label{eq:qc-shift-qft}
+    S_k
+    = 
+    \mathcal{F}^{\dagger}
+    \left(\bigotimes_{j=1}^{n} R_z\!\left(\frac{\pi k}{2^{j-1}}\right)\right)
+    \mathcal{F},
+\end{equation}
+
+
+
+In the following, we describe the components of $U_I$, as illustrated in Fig.~\ref{fig:mps-qc}\textbf{a}.
+First, we prepare on the $q$ ancilla qubits the state
+\begin{equation}
+\label{eq:psi}
+    \ket{\psi}=\sum_{k\in\mathcal K_+}\alpha_k\ket{k}.
+\end{equation}
+Since the B-spline kernel forms a partition of unity, $\ket{\psi}$ is normalized.
+Second, to implement the controlled modular shifts $S_k^\dagger$ on $\ket{f}$ with $\ket{k}$ as controls,
+we apply  $\mathcal{F}$, so that each controlled shift reduces to controlled single-qubit $R_z$
+rotations in Fourier space.
+Third, using the same controls, the circuit prepares the $m$-qubit state $\ket{\sqrt{P^{(k)}}}$.
+Finally, we apply $\mathcal{F}^\dagger$ to return to the computational basis.
+For each $k$, the controlled operations match its computational-basis label. A control on a zero bit is implemented by conjugating the control with $X$. Measuring $A$ and $B$ in $\ket{\Omega_f}$ yields Eq.~\eqref{eq:qc_int}, as derived in Appendix~\ref{app: QCU}.
+
+The ancilla state $\ket{\psi}$ can be prepared efficiently~\cite{Farias2025}, and controlled one- and two-qubit rotations can be optimized following~\cite{Vale2024}. The controlled polynomial states are compiled using an MPS--QC encoder~\cite{Ran2020,Malz2024}.
+The kernel states can be approximated in TT form from their sampled square-root amplitudes using \texttt{TT-SVD} or \texttt{TT-Cross}. Over the tested degrees $p=1,\ldots,10$ and fine registers of up to 20 qubits, the largest observed TT rank was 11 at near-machine precision and 5 at $L_2$ error $10^{-6}$. Appendix~\ref{app: QCU} gives resource bounds in terms of these approximation ranks and the synthesis precision.
+
+\iffalse
+\sm{Furthermore, for a non-negative periodic function \(f\in C^2([0,1])\)  and a non-negative kernel with linear precision (e.g. unprefiltered B-spline kernels), $\sum_k k P_{k b}=x_b$, Taylor expansion with $h=2^{-n}$ yields
+
+
+\begin{equation}
+\begin{aligned}
+&\left| \sum_k f(x_a+kh)P^{(k)}(x_b)-f\left(x_a+hx_b\right)\right| 
+\\& \leq\frac{h^2}{2}\left\|f^{\prime \prime}\right\|_{\infty} \sum_k P^{(k)}(x_b)\left(k-x_b\right)^2 .
+\end{aligned}
+\end{equation}
+}
+
+\sm{
+Fixing the kernel, a uniformly bounded second moment gives a second-order error independent of the number of added scales. This estimate concerns function values; approximation of the kernel states and circuit gates introduces additional sampling error.
+}
+
+
+
+\sm{If we label the input register $A$, the upsampling register as $B$ and the ancillary register as $C$, ignoring $C$ gives the generally mixed state $\rho_{AB}=\operatorname{Tr}_C(\ket{\Omega_f}\bra{\Omega_f})$.
+Since the states $\ket k$ are orthogonal, the probability of
+measuring $(a,b)$ is additive, $\sum_{k\in\mathcal K}\alpha_k^2(f_{a+k}/Z_n)
+[2^{-m}P_{kb}/\alpha_k^2]=\pi_{a,b}$.
+Thus measuring $AB$ yields Eq.~\eqref{eq:qc_int}, although its retained state is generally not the pure state with amplitudes $\sqrt{\pi_{a,b}}$. Appendix~\ref{app: QCU} gives the full reduced-state calculation
+and explains coherent expectation estimation. Ancillas may be ignored in final
+sampling, whereas accelerated amplitude estimation additionally
+requires reversible input preparation or equivalent reflection access.}
+\fi
+
+
+\begin{figure*}[t]
+    \centering
+\includegraphics[width=\textwidth]{figures/prrlu_vs_K_hard_v13_M23_M27_repeats_ttsvd_3x4.pdf}
+\caption{\textbf{1D function encoding.} Comparison of tensor-train interpolation with the $C^2$ cubic kernel $K_3$ (solid) and prrLU \texttt{TT-Cross} (dashed) for $f$ and its first two derivatives (top to bottom).
+\textbf{(a)} Reference function and derivatives.
+\textbf{(b)} Full-grid RMSE.
+\textbf{(c)} Construction time. Crosses mark the mean coarse TT-SVD time, which is included in the TTI time in each row.
+\textbf{(d)} Compression. Insets show bond ranks at $M=28$, with a $K_3$ profile and the prrLU median and interquartile range.
+The curves show means and one-standard-error bands over 20 repetitions per resolution. The direct fits of $f$ meet full-grid RMSE $\leq 10^{-14}$. Both derivative rows include all 20 Richardson fits per resolution. In total, 190/200 fits of $f^\prime$ and 195/200 fits of $f^{\prime\prime}$ reach full-grid RMSE targets of $5\times10^{-10}$ and $8\times10^{-4}$, respectively.
+}
+\label{fig:1d_function}
+\end{figure*}
+
+
+
+
+\section{Applications}
+\label{sec: results}
+
+\begin{figure*}[t]
+    \centering
+\includegraphics[width=\textwidth]{figures/global_pivots_three_panel_passing_coarse_build.pdf}
+\caption{\textbf{3D soft-mask encoding.} Tensor-train interpolation with the $C^1$ Keys cubic kernel on QTT-Tucker (QTT-T + Int) and interleaved QTT (QTT-I + Int), compared with direct QTT-Tucker prrLU fitting (QTT-T cross).
+\textbf{(a)} Held-out RMSE (solid, left axis) and construction time (dashed, right axis). Crosses mark the mean coarse decomposition time included in the TTI curves. Coarse sampling and error evaluation are timed separately.
+\textbf{(b)} Compression.
+\textbf{(c)} Bond ranks at $M=15$. The QTT-T branches for $x$, $y$, and $z$ appear in consecutive blocks, ordered from the core toward each leaf.
+\textbf{(d)} Airfoil embedded in the computational domain.
+Curves show means and one-standard-deviation bands over the first 20 repetitions per method and scale that meet held-out RMSE $\leq 0.01$.
+}
+\label{fig:3d_wing}
+\end{figure*}
+
+We evaluate TTI on function and mask encoding and on synthetic noise generation. The benchmarks compare construction time, compression, bond ranks, and approximation error as the grid size increases. The Supplemental Material includes additional examples.
+
+\subsection{Function and Mask Encoding}
+\label{sec: function_encoding}
+
+We first build a coarse QTT with \texttt{TT-SVD}~\cite{oseledets_tensor-train_2011}, then apply TTI to each target grid. The one-dimensional example tests function values and derivatives from the same coarse samples. The three-dimensional example uses a \emph{soft mask}, a smoothed indicator that transitions from one inside the body to zero outside. Both comparisons use prrLU for the direct \texttt{TT-Cross} fits and \texttt{torchTT}~\cite{torchtt} for the tensor-train calculations. The Supplemental Material includes two-dimensional Gaussian and soft-mask examples.
+
+\subsubsection{1D function}
+
+Figure~\ref{fig:1d_function} uses the oscillatory $C^2$ function defined in Sec.~III\,A\,1 of the Supplemental Material. We construct an 18-core QTT with \texttt{TT-SVD}, giving a coarse grid spacing of $h=2^{-18}$, and use our six-tap cubic kernel $K_3$ to upsample it to $M=19$--$28$ cores.
+
+We construct $K_3$ as an even piecewise cubic supported on $[-3,3]$, choosing its coefficients for $C^2$ continuity and exact reproduction of polynomials through degree three. Each cell uses six coarse samples, and we obtain the derivatives by differentiating the local polynomial pieces $P^{(k)}(u)=K_3(u-k)$. For $C^4$ data and exact coarse samples, the reconstruction error is $\mathcal O(h^{4-r})$ for derivative orders $r=0,1,2$ [Eq.~\eqref{eq:app-classical-derivative-bound}]. The test function has jumps in $f^{(3)}$, so these rates apply on stencils away from the jumps. The construction and explicit kernel are given in Sec.~II\,E of the Supplemental Material.
+
+TTI uses only the coarse function samples. The baseline independently fits $f$, $f^\prime$, and $f^{\prime\prime}$ with prrLU \texttt{TT-Cross}. The Richardson derivative oracle evaluates the function at stencil points around the queried grid nodes, including off-grid points. We score both methods against reference derivatives computed by automatic differentiation. The direct autodiff control gave comparable mean RMSE on the same seeds, grids, and error targets.
+
+At fixed coarse spacing, the TTI RMSE levels off as scales are added [Fig.~\ref{fig:1d_function}\textbf{(b)}]. Its construction time varies little over the tested resolutions, while the prrLU times tend to increase [Fig.~\ref{fig:1d_function}\textbf{(c)}]. The function timing averages over the first 20 fits at each $M$ that meet full-grid RMSE $\leq 10^{-14}$, with independent repeat batches used at $M=23,27$. It includes pivot selection and fitting for the successful runs. The derivative rows use a separate prrLU protocol and include all 20 fits per resolution. Each TTI repetition reuses the same coarse QTT and shift-and-round setup for all three outputs. The timer starts from the sampled coarse data. Supplemental Material Sec.~III\,A\,1 shows the total construction time for all three outputs.
+
+\begin{figure*}[t]
+    \centering
+\includegraphics[width=\textwidth]{figures/synthetic_results_original_seeds.pdf}
+\caption{\textbf{Synthetic turbulence.} QTT-Interleaved (QTT-I) and QTT-Tucker (QTT-T) with final velocity rounding at $10^{-8}$.
+\textbf{(a)} Energy spectrum $E(k)$ with $k^{-5/3}$ guides and a representative velocity magnitude in the inset.
+\textbf{(b)} Flatness of longitudinal velocity increments. The dashed horizontal line marks the Gaussian value of 3. The inset shows median bond ranks and the interquartile range at $M=10$.
+\textbf{(c)} Stored tensor entries as a percentage of dense storage. The inset shows mean absolute divergence $\langle|\nabla\cdot\boldsymbol u|\rangle$ before (dashed) and after (solid) final rounding. We evaluate divergence on the full grid for $M=5,6$ and at $10^6$ uniformly sampled grid points per realization for $M\geq 7$. Both stages use the same points.
+The curves and divergence inset show means and one-standard-deviation bands over 20 realizations per encoding and scale. The divergence results use the original seed set at every resolution. OpenAI Codex assisted with replotting panel (c) from the recorded runs.
+}
+\label{fig:synthetic_turbulence}
+\end{figure*}
+
+
+\subsubsection{3D soft mask}
+\label{sec: 3d_mask}
+
+Soft indicator functions have been used to encode solid obstacles for tensor-network fluid solvers~\cite{Peddinti2024}. Tensor trains have also been used to compress truncated signed-distance fields for rendering~\cite{Boyko2020}. We soften the indicator function of a tapered airplane wing and place it in a computational box with room for the surrounding flow. We start from a coarse grid of $2^{10}$ points per axis, then apply the four-tap $C^1$ Keys cubic kernel~\cite{Keys1981} along each axis. We compare TTI on QTT-I and QTT-T with a direct QTT-Tucker prrLU fit using global pivots.
+
+For each method and scale, we retain the first 20 repetitions with RMSE at most $0.01$ on a held-out sample of $524{,}288$ grid points. The plotted TTI time includes coarse decomposition, coarse shift and rounding, and fine-scale construction. The decomposition covers Morton-ordered TT-SVD for QTT-I and compact-grid extraction, TT-SVD, and branch quantization for QTT-T. Coarse sampling and validation are measured separately.
+
+The interpolation formats give nearly identical mean RMSE, and QTT-T gives the shortest mean construction times over the tested range [Fig.~\ref{fig:3d_wing}\textbf{(a)}]. The direct cross fits that meet the shared error target have higher mean RMSE and longer mean construction times at each tested scale. QTT-T enables upsampling and rounding on individual branches of $M+1$ cores, whereas QTT-I uses a single chain of $3M$ cores. The storage ratio falls with increasing $M$ for all three methods [Fig.~\ref{fig:3d_wing}\textbf{(b)}]. Figure~\ref{fig:3d_wing}\textbf{(c)} shows the bond-rank profiles at $M=15$.
+
+\subsection{Synthetic Noise}
+\label{Sec: synthetic_noise}
+
+
+
+
+We now turn to synthetic coherent noise, with three-dimensional turbulence as our main example. The mathematical foundations of the constructions used here are reviewed in Appendix~\ref{app: synthetic noise}. In particular, Figs.~\ref{fig:midpoint} and \ref{fig:ptt} show how the \textit{midpoint displacement algorithm} and \textit{Perlin noise} can be reproduced within the TTI formalism. Additional one- and two-dimensional examples are provided in Supplemental Material Sec.~III.
+
+\subsubsection{3D Noise: Turbulence}
+
+As a representative application of synthetic noise, we develop a tensor-network framework for generating three-dimensional turbulence snapshots in our two main architectures, \textit{QTT-interleaved} and \textit{QTT-Tucker}. Although Perlin noise is widely used in procedural modeling \cite{Lagae2010} (see Appendix~\ref{App: perlin} and Fig.~\ref{fig:ptt}), we instead employ a multiscale additive cascade construction (see Appendix~\ref{App:turbulence}). The octave weights in the cascade target Kolmogorov scaling.
+
+We generate a velocity field $\boldsymbol u=\nabla\times\boldsymbol A$ from a vector potential $\boldsymbol A$ so that the exact curl is divergence-free. For each octave $m=2,\ldots,M-1$, we sample a random tensor train for each component of $\boldsymbol A$ and differentiate its cubic B-spline quasi-interpolant on the finest grid. The weights in Eq.~\eqref{eq:turb_ansatz_appendix} target Kolmogorov scaling. Algorithm~\ref{alg:qtt_Vcascade} gives the construction.
+
+We collect the spectra over 20 synthetic snapshots per encoding on a $1024^3$ grid. The QTT-I spectra use directly drawn binary rank-10 MPS octaves. We display only spherical shells below the axial Nyquist frequency and rescale the QTT-I wavenumbers and spectral density for visual separation while preserving integrated energy. Both spectra have a slope near $-5/3$ over the intermediate range shown in Fig.~\ref{fig:synthetic_turbulence}\textbf{a}. For the QTT-I flatness in Fig.~\ref{fig:synthetic_turbulence}\textbf{b}, we draw rank-10 MPS octaves with one size-8 mode per level, then quantize each octave into binary cores. We compute the flatness of the longitudinal increments from $65{,}536$ sampled origins at each separation in each of twenty realizations. QTT-T flatness uses the full grid. Both encodings exhibit flatness above the Gaussian value of 3 at small separations. The rank profiles at $M=10$ show a lower peak bond rank for QTT-T. With the chosen octave generators, QTT-T also has lower storage ratios over the scales tested in panel~\textbf{(c)}. The QTT-I rank, storage, and divergence curves use grouped rank-10 MPS octaves with a rank cap of 5 after quantization, with 20 realizations at each scale. Storage is measured by the number of stored core entries divided by the number of entries in the dense grid. Appendix~\ref{App:turbulence} gives the divergence diagnostics.
+
+
+
+\section{Discussion and Outlook}
+\label{sec: conclusions}
+
+TTI constructs fine-scale cores from a coarse tensor train using a local reconstruction kernel. Appendix~\ref{app: interpolation} bounds the normalized fine-grid RMSE in terms of the coarse grid spacing, the coarse-TT error, and rounding. At fixed coarse data and kernel, the bound is uniform in the number of added scales when the rounding error is controlled. For polynomial pieces of fixed degree, the added cores have bounded ranks and take $O(m)$ work to construct and round. In QTT-T, each coordinate is upsampled on its own branch. In QTT-I, the operator tail ranks can grow exponentially with the number of coordinates.
+
+\sm{In the quantum setting, our circuit produces a coherent joint state whose measurement probabilities on the extended $(n+m)$-qubit register reproduce the normalized kernel quasi-interpolant. Even though the reduced state is generally mixed, we can work coherently with the full state for specific applications. For periodic $C^2$ inputs, the approximation error is quadratic in the coarse-grid spacing. The control register uses $q=\lceil\log_2(p+1)\rceil$ qubits.
+Given the coarse input state and MPS approximations with bond ranks $\chi_k$ for the square-root kernel pieces, the upsampling circuit uses $O\bigl(n^2+p(n+q+1)+m\sum_k\chi_k^2\bigr)$ elementary gates with unrestricted connectivity. Appendix~\ref{app: QCU} gives the depth bound and finite-precision synthesis costs.}
+
+Beyond compression, data augmentation, and upsampling, our TTI construction opens several promising directions. First, it can provide an accurate low-rank warm start for \texttt{DMRG}-like optimization algorithms. A similar idea was first proposed in~\cite{lubasch_multigrid_2018} and later used in~\cite{coarsetofine} to learn visual data representations of 3D objects. Since these methods operate in spaces whose effective dimension grows exponentially with the number of TT-cores, random initialization becomes increasingly impractical and can lead to poor local minima. By contrast, TTI offers a structured initialization that can substantially improve both robustness and efficiency. This suggests a natural route toward enhanced tensor-network solvers, including PDE pipelines based on variational optimization. Second, TTI produces low-rank approximations that can be mapped directly to shallow quantum circuits through MPS--QC encoders~\cite{Ran2020,Malz2024}. Finally, while our present procedural noise constructions are only weakly band-limited, more refined alternatives such as \emph{Wavelet Noise}~\cite{Cook2005} are nearly perfectly band-limited and appear naturally compatible with our TTI framework.
+
+With reversible input preparation and payoff evaluation, the joint state can support quantum Monte Carlo estimation~\cite{Montanaro2015}, including derivative pricing~\cite{Rebentrost2018} and financial risk analysis~\cite{WoernerEgger2019}. \sm{We defer applications such as quantum simulated annealing for combinatorial optimization~\cite{Somma2008}, quantum-walk-based search~\cite{Magniez2011}, speedups for learning agents~\cite{Paparo2014} for future work, since they require extra algorithms and analysis. Extending the method to produce a pure refined q-sample would likewise require a separate preparation or disentangling procedure, whose cost is not established here.} Finally, a natural direction is to extend the quantum upsampling construction beyond probability-encoded functions to non-negative data encoded directly in quantum amplitudes. This would allow one to use not only quasi-interpolation kernels with quadratic error, but also (quasi-)interpolation kernels with higher convergence rates. 
+%Using amplitude encoding rather than probability encoding could also reduce the total circuit depth, since degree-\(p\) polynomial pieces admit exact MPS representations with rank at most \(p+1\), improving the encoding of the polynomial pieces using MPS-to-QC. The main difficulty is that, in this setting, the ancilla register carrying the normalization of the polynomial pieces can no longer be traced out. The upsampling must instead be recovered from conditional measurements of the ancilla and the upsampled state. However, because (quasi-)interpolation kernels decay polynomially, this conditional post-processing requires polynomially many measurements, making it impractical. This motivates the design of measurement-efficient kernels or, alternatively, the development of different interpolation schemes for amplitude-encoded data.
+
+
+Together, the aforementioned directions suggest that the upsampling of tensor networks and quantum states is not only a practical interpolation or compression tool but also a useful bridge between multiscale scientific computing, synthetic noise, and quantum algorithms.
+
+
+\section*{Acknowledgments}
+We thank Raghavendra Peddinti, Stefano Pisoni, Akshat Shah, Ilia Luchnikov, and Giancarlo Camilio for discussions and feedback.
+
+\section*{AI Use Disclosure}
+During revision, we used OpenAI Codex (GPT-6) to check consistency among the manuscript, equations, figures, and referee comments. It helped revise the text, verify the reported summaries against saved benchmark files, and prepare plots from the existing simulation outputs and plotting code. The authors are responsible for the final analysis and manuscript.
+
+%\bibliographystyle{apsrev4-2}  % or another style you prefer
+\bibliography{biblio}  % without the “.bib” extension
+\clearpage 
+
+\appendix
+\makeatletter
+\@addtoreset{equation}{section}     % reset eq counter at each appendix section
+\makeatother
+\renewcommand{\theequation}{\Alph{section}\arabic{equation}}
+
+\makeatletter
+\@addtoreset{figure}{section}      % reset at each appendix section
+\makeatother
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{\Alph{section}\arabic{figure}}
+
+\section{Tensor Train Representation}
+\label{app:TTrep}
+
+In this Appendix, we briefly review the tensor-network formats used throughout this work. We first recall the tensor-train (TT) decomposition, then describe its quantized variant (QTT) for data on dyadic grids, and finally discuss multivariate extensions, including interleaved QTT and QTT-Tucker representations.
+
+\subsection{Tensor Train Representation}
+
+Let \(\mathcal{A}\in\mathbb{R}^{n_{1}\times n_{2}\times \cdots \times n_{d}}\) be a \(d\)-way tensor. In TT form, we introduce three dimensional tensors, called \textit{cores}, $G_{k}\in\mathbb{R}^{r_{k-1}\times n_{k}\times r_{k}},\, k=1,\dots,d,$ with \(r_{0}=r_{d}=1\). Each entry of \(\mathcal{A}\) is written as
+\begin{equation}
+\label{eq:tt-definition}
+\mathcal{A}_{i_{1}\dots i_{d}}
+=
+G_{1}(i_{1})\,G_{2}(i_{2})\cdots G_{d}(i_{d}),
+\end{equation}
+where \(G_{k}(i_{k})\in\mathbb{R}^{r_{k-1}\times r_{k}}\) denotes the matrix slice of the \(k\)-th core at index \(i_{k}\). The integers \(r_{1},\dots,r_{d-1}\) are the \emph{TT ranks}, or the bond dimensions. The minimal TT ranks are the ranks of the standard unfolding matrices that separate the indices \((i_{1},\dots,i_{k})\) from \((i_{k+1},\dots,i_{d})\). When these ranks remain small, the TT representation can be exponentially more compact than the full tensor. In the special case \(n_k=2\) for all \(k\), the representation is commonly referred to as a \emph{quantized tensor train} (QTT).
+
+\subsection{Function Encoding in QTT}
+
+For simplicity, let \(f:[0,1)\to\mathbb{R}\) be a function sampled on a uniform dyadic grid of size \(2^{N}\), although the extension to any domain $[a,b)$ is straightforward.  Let the points be uniformly spaced $x_{i} \;=\; \frac{i}{2^{N}}, 
+\quad
+i = 0,1,\dots,2^{N}-1,$
+and let \(f_{i} = f(x_{i})\).  Each integer \(i\) admits a binary expansion $i \;=\; a_{1}\,2^{\,N-1} + a_{2}\,2^{\,N-2} + \cdots + a_{N}\,2^{\,0},
+\qquad a_{k}\in\{0,1\}.$ Equivalently, define $x_{a_{1}\dots a_{N}} 
+\;=\; \sum_{k=1}^{N} a_{k}\,2^{-k}$ and $ f_{a_{1}\dots a_{N}} \;=\; f\bigl(x_{a_{1}\dots a_{N}}\bigr).$
+
+Thus the vectorized function values $f(x_i)$ are reshaped into an \(N\)-way tensor of size \(2\times 2\times \cdots \times 2\), whose entries are \(f_{a_{1}\dots a_{N}}\).  A QTT decomposition then writes Eq.~\eqref{eq:tt-definition} with cores of dimensions \(r_{k-1}\times 2 \times r_{k}\) as:
+\begin{equation}
+\label{eq:qtt-definition}
+f_{a_{1}\dots a_{N}}
+\;=\; G_{1}(a_{1})\,G_{2}(a_{2})\cdots G_{N}(a_{N}) ,
+\end{equation}
+
+When \(f\) is sufficiently smooth, e.g.\ an analytic function or a polynomial of fixed degree, the TT ranks can remain small (often independent of \(N\)), so the storage cost $\sum_{k=1}^{N} r_{k-1}\,2\,r_{k} \;=\; \mathcal{O}(N\,r^{2}) $ is exponentially smaller than \(2^{N}\).  In particular, elementary low-rank examples include exponential functions \(e^{\alpha x}\) (rank \(1\)), trigonometric functions \(\sin(\omega x+\phi)\) and \(\cos(\omega x+\phi)\) (rank \(2\)), and any polynomial of degree \(p\) (rank at most \(p+1\)). A rank bound of $\sqrt{\Omega}$ for $\Omega$-bandlimited functions was found in \cite{lindsey_multiscale_2024}, while in \cite{compressibility} several rank bounds were found when the function is replaced by a polynomial expansion.
+
+\subsection{Multivariate Encoding}
+
+There are several ways to encode a $d$-dimensional $2^N\times\cdots\times2^N$ tensor into a QTT-like format: sequential (all bits of each coordinate grouped), interleaved (bit-interleaving across dimensions), or more general tree-tensor networks (see \cite{tindal2024} for different examples), like QTT-Tucker (see Fig.~\ref{fig:TTI}).  While our scheme applies to any, we focus on QTT-interleaved (QTT-I) and QTT-Tucker (QTT-T).
+
+To build the QTT-I format we write each coordinate index $i_m=\sum_{k=1}^N a_{m,k}2^{N-k}$ with bits $a_{m,k}\in\{0,1\}$.  Interleaving weaves bits by significance, yielding a QTT with $dN$ cores 
+$G_{m,k}(a_{m,k})\in\mathbb R^{r_{d(k-1)+m-1}\times r_{d(k-1)+m}}$ of physical dimension 2.  The function values are recovered through the contraction
+\begin{equation}
+\label{eq:interleaved-qtt-cores}
+\begin{aligned}
+f_{a_{1,1}\dots a_{d,N}}
+&=\prod_{k=1}^N\; \left( \prod_{m=1}^d
+G_{m,k}\bigl(a_{m,k}\bigr) \right) \\
+%&=G_{1,1}(a_{1,1})\cdots G_{d,1}(a_{d,1})\;\cdots\; \\ 
+%&\cdots G_{1,N}(a_{1,N})\cdots G_{d,N}(a_{d,N}).
+\end{aligned}
+\end{equation}
+
+Alternatively, one may group the $d$ bits at each scale $k$ into a single multi-bit index 
+$b_k=(a_{1,k},\dots,a_{d,k})\in\{0,\dots,2^d-1\}$ 
+and define cores $H_k(b_k)\in\mathbb R^{r_{k-1}\times r_k}$ of physical dimension $2^d$, so that
+\begin{equation}
+\label{eq:interleaved-qtt-b}
+f_{b_1 \dots b_N}
+=H_1(b_1)\,H_2(b_2)\,\cdots\,H_N(b_N).
+\end{equation}
+
+Both representations are equivalent, one uses fine grained cores per bit, the other bundled cores per scale, and can be chosen based on implementation convenience.  
+
+
+\subsection{QTT-Tucker encoding}
+\label{sec:tucker}
+
+Tucker decomposition \cite{Tucker1966,DeLathauwer2000} provides a multilinear generalization of the singular value decomposition (SVD) to higher-order tensors.  Let 
+\(\mathcal{A}\in\mathbb{R}^{n_{1}\times n_{2}\times \cdots \times n_{d}}\) be a \(d\)-way tensor.  
+The Tucker model represents \(\mathcal{A}\) as a product of a smaller \emph{core tensor} \(\mathcal{G}\) and a collection of factor matrices $U_{k}\;\in\;\mathbb{R}^{n_{k}\times r_{k}}, \qquad k=1,\dots,d ,$
+where each \(r_{k}\) is the dimension of the latent space associated with mode \(k\).  Using the mode-$n$ product \(\times_{n}\),  i.e., for $\mathcal{X}\in\mathbb{R}^{I_1\times\cdots\times I_d}$ and $U\in\mathbb{R}^{J\times I_n}$ one has $(\mathcal{X}\times_n U)_{i_1\ldots i_{n-1}\, j\, i_{n+1}\ldots i_d}=\sum_{i_n=1}^{I_n}\mathcal{X}_{i_1\ldots i_n\ldots i_d}\,U_{j i_n}$, the decomposition is written
+\begin{equation}
+\label{eq:tucker-definition}
+\begin{aligned}
+\mathcal{A} &= \mathcal{G}\;\times_{1} U_{1}\;\times_{2} U_{2}\;\cdots\times_{d} U_{d} \\
+\mathcal{A}_{i_1 \ldots i_d} &=  \sum_{\gamma_1, \ldots, \gamma_d}\mathcal{G}_{\gamma_1 \ldots \gamma_d} U^{\gamma_1}_{1}\left(i_1\right) \cdots U^{\gamma_d}_{d}\left(i_d\right)
+\end{aligned}
+\end{equation}
+with \(\mathcal{G}\in\mathbb{R}^{r_{1}\times r_{2}\times\cdots\times r_{d}}\).  Each entry of \(\mathcal{A}\) is thus expressed as a multilinear combination of the core entries, modulated by columns of the factor matrices.  The truncated higher-order SVD (HOSVD) computes factor matrices by taking the leading singular vectors of each unfolding, yielding a Tucker representation whose error is quasi-optimal in the Frobenius norm \cite{DeLathauwer2000}.  
+
+The QTT–Tucker format \cite{dolgov2013} or Comb Tensor Networks (CTN) in the physics literature \cite{Chepiga2019}), combines the Tucker and QTT decompositions by representing both the core tensor and the factor matrices in nested low–rank formats (see Fig.~\ref{fig:TTI}).  
+Given a Tucker representation $(\mathcal{G},\{U_{k}\})$ of a tensor $\mathcal{A}\in\mathbb{R}^{n_{1}\times\cdots\times n_{d}}$, the core $\mathcal{G}$ is itself decomposed in TT form, $\mathcal{G}_{\gamma_{1}\dots\gamma_{d}}
+=G_{1}(\gamma_{1})\,G_{2}(\gamma_{2})\cdots G_{d}(\gamma_{d}),$
+with $G_{k}(\gamma_{k})\in\mathbb{R}^{r_{C,k-1}\times r_{C,k}}$, while each factor vector
+$U_{k}(:,\gamma_{k})$ is further compressed in QTT representation,
+$U(i_{k},\gamma_{k})
+=U_{k,1}(\gamma_{k},i_{k,1})\cdots U_{k,L}(i_{k,L}),$ 
+after binary encoding the indices $i_{k}\mapsto (i_{k,1},\dots,i_{k,L})$, see Fig.~\ref{fig:ndtt}.  
+This two-level structure combines the stability of Tucker with the logarithmic complexity of QTT, leading to efficient storage and computation for high–dimensional data. It further isolates dimensions, allowing efficient operations on each dimension. We note that in 1D QTT and QTT-Tucker are the same, whereas in 2D swapping the order of scales of the first dimension on a sequential QTT gives a QTT-format. Therefore, we would only see remarkable differences in 3 or more dimensions.
+
+
+\section{General Interpolation Framework}
+\label{app: interpolation}
+
+\begin{figure}[t!]
+    \centering
+
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        %\input{./tikz/1d_int.tex}
+        \includegraphics[width=1\columnwidth]{figures/1d_int.pdf}
+        \caption{Cubic interpolation}
+    \end{subfigure}
+
+    \vspace{1em} % optional spacing between diagrams
+
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \includegraphics[width=1\columnwidth]{figures/approximation.pdf}
+        %\input{./tikz/approximation.tex}
+        \caption{Cubic quasi-interpolation}
+    \end{subfigure} 
+    \caption{\textbf{Interpolation Schemes.} This figure shows different interpolation schemes using 4 data points on a regular grid, $F(x) = \sum_{j=-1}^2
+\phi_{3}\!\Bigl(\tfrac{x - x_{j}}{h}\Bigr)\,c_{j} \quad x \in [x_i,x_{i+1})$. Figure (a) shows a $C^1$ cubic interpolant (Keys' kernel \cite{Keys1981}), while figure (b) shows a $C^2$ B-spline quasi-interpolant \cite{Schoenberg1988}. The first method has a convergence error rate of $\mathcal{O}(h^3)$, whereas the second has a rate of $\mathcal{O}(h^2)$, where $h$ is the grid spacing.}
+\end{figure}
+
+This appendix formulates local polynomial interpolation and quasi-interpolation on uniform grids and bounds the error of upsampling functions and derivatives in tensor-train format.
+
+Given grid data $\{(x_k,f(x_k))\}_{k=1}^N$, we write the reconstruction as
+\begin{equation}
+\label{eq:gen-interp1D}
+F(x)
+\;=\;
+\sum_{\ell=1}^{N} c_{\ell} \, \varphi_{\ell}(x),
+\end{equation}
+where $\varphi_\ell$ are basis functions and $c_\ell$ are coefficients. For cardinal interpolation, $\varphi_\ell(x_j)=\delta_{\ell j}$ and $c_\ell=f(x_\ell)$. In quasi-interpolation, the coefficients can be the samples themselves or local combinations of them obtained by prefiltering.
+
+On a uniform grid $x_k=x_0+kh$, a translated compact kernel gives $\varphi_\ell(x)=\phi_p((x-x_\ell)/h)$, with $\phi_p$ piecewise polynomial of degree at most $p$. For $x=x_k+hu$ and $0\leq u<1$, Eq.~\eqref{eq:gen-interp1D} becomes
+\begin{equation}
+\label{eq:local-interp1D}
+F(x)=\sum_{j\in\mathcal K} c_{k+j}\,\phi_p(u-j),
+\end{equation}
+where $\mathcal K$ contains the shifts that contribute on the cell. The reconstruction error depends on the reproduction order of the kernel and the smoothness of $f$, as detailed below.
+
+For data on a \(d\)-dimensional Cartesian grid
+\(\{\mathbf x_{\mathbf k}=(x_{k_{1}}^{(1)},\dots,x_{k_{d}}^{(d)})\}\)
+with values \(f(\mathbf x_{\mathbf k})\), we consider the tensor-product basis
+\(\varphi_{\mathbf k}(\mathbf x) = \prod_{m=1}^{d} \varphi_m (x_{m})\),
+and define
+\begin{equation}
+\label{eq:gen-interpD}
+F(\mathbf x)
+=
+\sum_{k_{1}=1}^{N_{1}}\cdots\sum_{k_{d}=1}^{N_{d}}
+c_{k_{1}\dots k_{d}} \,\varphi_{\mathbf k}(\mathbf x)\,,
+\end{equation}
+The same sample or prefilter coefficients apply along each coordinate. Compact support limits the number of terms contributing at each point, and the product form allows the reconstruction to proceed one coordinate at a time.
+
+\sm{
+\subsection{Error estimate for upsampling functions and derivatives}
+}
+\label{app:classical-error}
+
+\sm{Assume the reconstruction in Eq.~\eqref{eq: ttint} uses
+$C^\kappa$ local polynomial pieces $P^{(k)}(u)$ and reproduces
+polynomials through degree $s-1$, with $s\geq1$. The Strang--Fix
+moment conditions~\cite{Strang2011} give}
+\begin{equation}
+\label{eq:app-sf-moments}
+\sum_k P^{(k)}(u)(k-u)^\ell
+=\delta_{\ell0},
+\qquad \ell=0,\ldots,s-1.
+\end{equation}
+\sm{For $0\leq r\leq\min(\kappa,s-1)$, define}
+\begin{equation}
+\label{eq:app-kernel-constants}
+\begin{aligned}
+\Lambda_r
+&=\sup_{u\in[0,1)}
+\sum_k|\partial_u^rP^{(k)}(u)|,\\
+C_{s,r}
+&=\sup_{u\in[0,1)}
+\sum_k|\partial_u^rP^{(k)}(u)|\,|k-u|^s,
+\end{aligned}
+\end{equation}
+\sm{We assume both constants are finite and write
+$\mathrm{RMSE}(e)=N^{-1/2}\|e\|_2$ for a grid error with $N$ entries.
+
+For a periodic $f\in C^s$, let $f_n=(f_a)_a$ with $f_a=f(x_a)$,
+$x_a=ah$, and $h=2^{-n}$. Write $\widehat f_n$ for the coarse TT.
+The fine-grid points are $x_a+h x_b$ with $x_b=2^{-m}b$.
+We define the upsampling operator $T_h^{(r)}$ for the $r$-th
+derivative by}
+\begin{equation}
+\label{eq:app-derivative-operator}
+\bigl(T_h^{(r)} f_n\bigr)_{a,b}
+=h^{-r}\sum_k
+\partial_u^rP^{(k)}(x_b)\,f_{a+k}.
+\end{equation}
+\sm{Coarse indices are periodic, and $T_h^{(0)}$ gives
+Eq.~\eqref{eq: ttint}. Let $f_{n+m}^{(r)}$ be the exact fine-grid
+samples of $f^{(r)}$ and $\widehat F^{(r)}$ the rounded TT for
+$T_h^{(r)}\widehat f_n$. The error satisfies}
+\begin{equation}
+\label{eq:app-classical-derivative-bound}
+\begin{aligned}
+&\mathrm{RMSE}
+\left(\widehat F^{(r)}-f_{n+m}^{(r)}\right)\\
+&\quad\leq
+\frac{h^{s-r}}{s!}
+C_{s,r}\|f^{(s)}\|_\infty\\
+&\qquad+
+h^{-r}\Lambda_r
+\mathrm{RMSE}(\widehat f_n-f_n)
++\epsilon_{\mathrm{round},r},
+\end{aligned}
+\end{equation}
+\sm{where
+$\epsilon_{\mathrm{round},r}
+=\mathrm{RMSE}(\widehat F^{(r)}
+-T_h^{(r)}\widehat f_n)$
+is the global TT-rounding error.}
+
+\begin{proof}
+At $x=x_a+h x_b$, let $p_x$ be the Taylor polynomial of $f$
+through degree $s-1$. Polynomial reproduction gives
+\begin{equation}
+\sum_k P^{(k)}(u)p_x(x_a+kh)=p_x(x_a+hu).
+\end{equation}
+Differentiate $r$ times with respect to $u$ with $p_x$ fixed and
+evaluate at $u=x_b$ to obtain
+\begin{equation}
+h^{-r}\sum_k\partial_u^rP^{(k)}(x_b)
+p_x(x_a+kh)=f^{(r)}(x).
+\end{equation}
+Consequently, Taylor's remainder gives
+\begin{equation}
+\begin{aligned}
+&\bigl|\bigl(T_h^{(r)}f_n\bigr)_{a,b}-f^{(r)}(x)\bigr|\\
+&\quad\leq
+\frac{h^{s-r}}{s!}\|f^{(s)}\|_\infty
+\sum_k|\partial_u^rP^{(k)}(x_b)|
+|k-x_b|^s\\
+&\quad\leq
+\frac{h^{s-r}}{s!}
+C_{s,r}\|f^{(s)}\|_\infty.
+\end{aligned}
+\end{equation}
+This pointwise bound also holds in RMSE for the exact reconstruction.
+
+Cyclic shifts preserve the Euclidean norm. Applying the triangle
+inequality to the shifted coarse errors at each $x_b$ and averaging
+the squared bounds over $b$ gives
+\begin{equation}
+\label{eq:app-derivative-stability}
+\begin{aligned}
+&\mathrm{RMSE}\left(T_h^{(r)}(\widehat f_n-f_n)\right)\\
+&\quad\leq h^{-r}\Lambda_r\mathrm{RMSE}(\widehat f_n-f_n).
+\end{aligned}
+\end{equation}
+Finally, decompose the total error as
+\begin{equation}
+\begin{aligned}
+\widehat F^{(r)}-f_{n+m}^{(r)}
+={}&
+\left(\widehat F^{(r)}
+-T_h^{(r)}\widehat f_n\right)\\
+&+T_h^{(r)}(\widehat f_n-f_n)\\
+&+\left(T_h^{(r)}f_n-f_{n+m}^{(r)}\right).
+\end{aligned}
+\end{equation}
+The triangle inequality, the stability estimate,
+and the preceding Taylor bound establish
+Eq.~\eqref{eq:app-classical-derivative-bound}.
+\end{proof}
+
+\sm{In our reconstruction, the first term in
+Eq.~\eqref{eq:app-classical-derivative-bound} dominates. As $h$
+decreases, the reconstruction term scales as $h^{s-r}$, so the
+second term eventually dominates the first at fixed nonzero
+coarse-TT error. At fixed coarse data and rounding error, the
+bound is independent of the number $m$ of added scales.}
+
+
+\sm{
+\section{Quantum Upsampling}
+\label{app: QCU}
+}
+In this appendix, we compute the output of the upsampling quantum circuit of Sec.~\ref{Sec:QC_SR} and its measurement probabilities. We also show how the resulting state supports coherent expectation-estimation primitives used in quantum Monte Carlo, derivative pricing, and financial risk
+analysis~\cite{Montanaro2015,Rebentrost2018,WoernerEgger2019}.
+
+Following the notation in Sec.~\ref{Sec:QC_SR}, let $A$ be the $n$-qubit input register, $B$ the $m$-qubit fine-scale register, and $C$ the ancillary register of $q=\lceil\log_2(p+1)\rceil$ qubits. The sums over $k$ below run over the active shifts $\mathcal K_+$ with distinct computational-basis labels $\ket{k}_C$.
+All coarse-grid indices are understood modulo $2^n$. Writing $\pi_{a,b}:=\pi_e$ for $e=2^ma+b$, the complete output of Eq.~\eqref{eq:qc-map} is
+\begin{equation}
+\label{eq:app-joint-state}
+\ket{\Omega_f}
+=\frac{1}{\sqrt{2^mZ_n}}\sum_{k,a,b}
+\sqrt{f_{a+k}P_{kb}}\ket{k}_C\ket{a,b}_{AB}.
+\end{equation}
+
+Ignoring $C$ when observing $AB$ is equivalent to taking the partial trace. The resulting state is generally mixed:
+\begin{equation}
+\label{eq:app-reduced-state}
+\begin{aligned}
+\rho_{AB}
+&=\operatorname{Tr}_C
+  \left(\ket{\Omega_f}\bra{\Omega_f}\right)\\
+&=\sum_k\alpha_k^2
+\left(S_k^\dagger\ket f\bra f S_k\right)
+\otimes
+\ket{\sqrt{P^{(k)}}}
+\bra{\sqrt{P^{(k)}}}.
+\end{aligned}
+\end{equation}
+Computational-basis measurement gives
+\begin{equation}
+\label{eq:app-sampling-probability}
+\begin{aligned}
+\Pr(A=a,B=b)
+&=\bra{a,b}\rho_{AB}\ket{a,b}\\
+&=\frac{1}{2^mZ_n}\sum_k f_{a+k}P_{kb}
+\equiv\pi_{a,b},
+\end{aligned}
+\end{equation}
+which is Eq.~\eqref{eq:qc_int}.
+Periodicity and the B-spline partition of unity give
+$\sum_{a,b,k}f_{a+k}P_{kb}=2^mZ_n$,
+so $\pi$ is normalized.
+Thus the circuit reproduces the desired measurement probabilities, although $\rho_{AB}$ is generally not the pure state with amplitudes $\sqrt{\pi_{a,b}}$. Although the circuit can be viewed as a sampling channel,
+we instead retain $C$ and use the joint state $\ket{\Omega_f}$ for coherent expectation estimation. \\
+
+\subsection{Coherent processing and estimation}
+\label{app: coherent p}
+
+\sm{
+Many applications of quantum sampling require the expectation of a
+known function of the sampled outcome. In quantum Monte Carlo, this
+function represents the observable or integrand of interest. In
+derivative pricing, it represents the contract payoff, whose
+expectation under a risk-neutral distribution determines the
+discounted price. In risk analysis, threshold indicators give
+cumulative probabilities used to determine Value-at-Risk, while
+tail-loss functions enter conditional risk
+measures~\cite{Montanaro2015,Rebentrost2018,WoernerEgger2019}.
+Here the sampled outcome is the refined index $(a,b)$, distributed
+according to $\pi_{a,b}$.
+}
+
+\sm{
+We assume that the application specifies a bounded function
+$g(a,b)\in[0,1]$ that can be evaluated reversibly from the binary
+indices. A bounded observable $h(a,b)\in[h_{\min},h_{\max}]$,
+with $h_{\max}>h_{\min}$, can be brought into this range by setting
+$g=(h-h_{\min})/(h_{\max}-h_{\min})$ and recovering its expectation
+by the corresponding affine transformation. Unbounded payoffs
+require truncation and a separate bound on the resulting bias.
+}
+
+For $g(a,b)\in[0,1]$, a reversible payoff rotation acting on $AB$
+and a flag qubit $F$ is defined by
+\begin{equation}
+\begin{aligned}
+R_g\ket{a,b}\ket0_F
+=\ket{a,b}\bigl(
+&\sqrt{1-g(a,b)}\ket0_F\\
+&+\sqrt{g(a,b)}\ket1_F
+\bigr).
+\end{aligned}
+\end{equation}
+
+\sm{
+To implement $R_g$, one coherently computes a finite-precision
+approximation of the angle
+$\theta_{a,b}=2\arcsin\sqrt{g(a,b)}$ into a work register,
+applies the corresponding controlled $R_y$ rotation to $F$,
+and reverses the angle computation to return the work register
+to $\ket0$. The payoff evaluation, arithmetic, rotation synthesis,
+and uncomputation contribute to the circuit cost. The displayed
+equation describes the ideal rotation. If its implementation
+encodes $\widetilde g$ with
+$\|\widetilde g-g\|_\infty\leq\epsilon_g$, the resulting expectation
+differs from the ideal one by at most $\epsilon_g$ for a fixed
+distribution $\pi$.
+}
+
+Applied to $\ket{\Omega_f}\ket0_F$, the ideal rotation gives
+\begin{equation}
+\label{eq:app-flag-mean}
+\Pr(F=1)=\sum_{a,b}\pi_{a,b}g(a,b)=\mu.
+\end{equation}
+Repeated measurements of $F$ estimate $\mu$ without measuring
+$A$, $B$, or $C$. This requires fresh input states but not
+inverse input preparation.
+
+Accelerated amplitude estimation additionally requires reversible
+state preparation and the corresponding reflection~\cite{Montanaro2015}.
+If $U_f\ket{0^n}=\ket f$ and both $U_f$ and $U_f^\dagger$
+are available, define
+\begin{align}
+\mathcal A
+&=U_I(I_C\otimes U_f\otimes I_B),\\
+\mathcal B
+&=(I_C\otimes R_g)(\mathcal A\otimes I_F).
+\end{align}
+\sm{
+The work registers used to implement these operations are
+initialized in $\ket0$ and included implicitly in the unitaries.
+}
+The reflection about the complete prepared state is
+\begin{equation}
+R_{\mathcal B}
+=\mathcal B
+(2\ket{0_{\rm all}}\bra{0_{\rm all}}-I)
+\mathcal B^\dagger,
+\end{equation}
+where all registers and any preparation workspace are included.
+The ancillary register $C$ may be ignored in final sampling,
+but remains part of the coherent reflections.
+
+\sm{
+The total estimation cost includes repeated applications of
+$\mathcal B$, $\mathcal B^\dagger$, and the required reflections,
+including the payoff computation and its inverse. Risk measures
+can require several such expectation estimates, with additional
+precision requirements from quantile determination or division
+by a tail probability.
+}
+Applications requiring the pure state
+$\sum_{a,b}\sqrt{\pi_{a,b}}\ket{a,b}$
+need additional state preparation or disentangling and
+are left for future work.
+
+\subsection{Resources and precision}
+
+We bound the circuit cost and implementation error in the
+output measurement distribution relative to the ideal
+quasi-interpolant.
+Let $\ket{\widetilde{\sqrt{P^{(k)}}}}$ be normalized MPS
+approximations to the polynomial-piece states, with maximum
+bond ranks $\chi_k$, satisfying
+\begin{equation}
+\left\|
+\ket{\widetilde{\sqrt{P^{(k)}}}}
+-\ket{\sqrt{P^{(k)}}}
+\right\|_2\leq\delta.
+\end{equation}
+In general, $\chi_k=\chi_k(p,m,\delta)$.
+Numerically, for degrees $p=1,\ldots,10$ and up to
+$m=20$ added qubits, we observed maximum bond ranks
+$\chi_{\max}=11$ at near-machine precision.
+
+We consider a sequential implementation with arbitrary
+single-qubit gates, CNOTs, and unrestricted connectivity.
+Sequential MPS preparation uses a bond register of
+$s_k=\lceil\log_2\chi_k\rceil$ qubits~\cite{seq_generation}.
+Each local isometry can be extended to a unitary on
+$s_k+1$ qubits, requiring $O(\chi_k^2)$ elementary
+gates~\cite{Shende2006}.
+The controls selecting each polynomial piece are computed,
+reused, and uncomputed, adding a constant factor to the
+controlled MPS preparation cost.
+Preparing $\ket{\psi}$ costs $O(p)$ gates;
+the two QFTs cost $O(n^2)$; selecting the polynomial pieces
+costs $O(pq)$; and their controlled Fourier rotations
+cost $O(pn)$.
+The controlled MPS preparations contribute
+$O(m\sum_k\chi_k^2)$ gates.
+Consequently,
+\begin{equation}
+\label{eq:app-gate-count}
+\begin{aligned}
+G_0
+&=O\!\left(
+n^2+p(n+q+1)+m\sum_k\chi_k^2
+\right),\\
+D_0&\leq G_0,
+\end{aligned}
+\end{equation}
+Here $G_0$ is the elementary-gate count and $D_0$ is a conservative serialized-depth bound. The count starts from the supplied input state, amplitudes $\alpha_k$, and classical MPS approximations. Computing the amplitudes and MPS descriptions is a separate classical cost.
+The additional workspace is
+$O(q+\log\chi_{\max})$ qubits, excluding $C$,
+and is uncomputed in the ideal implementation.
+
+Let $\widetilde\pi$ denote the implemented measurement
+distribution. Suppose the input trace-distance error is
+$\epsilon_{\rm in}$, the ancillary-state preparation error
+is $\|\ket{\widetilde\psi}-\ket\psi\|_2\leq\eta$,
+and every synthesized elementary gate has operator-norm
+error at most $\zeta$.
+Orthogonality of the polynomial-piece labels, a telescoping
+gate-error bound, and trace-distance contractivity yield
+\begin{equation}
+\label{eq:app-sampling-error}
+d_{\rm TV}(\widetilde\pi,\pi)
+\leq
+\epsilon_{\rm in}+\eta+\delta+G_0\zeta,
+\end{equation}
+where
+$d_{\rm TV}(u,v)=\frac12\sum_{a,b}|u_{a,b}-v_{a,b}|$.
+Choosing $\zeta=\epsilon_{\rm syn}/G_0$,
+Solovay--Kitaev compilation to a fixed inverse-closed
+universal gate set yields~\cite{DawsonNielsen2006}
+\begin{equation}
+\label{eq:app-finite-gates}
+G_{\rm fin},D_{\rm fin}
+=O\!\left[
+G_0\log^4\!\left(\frac{G_0}{\epsilon_{\rm syn}}\right)
+\right].
+\end{equation}
+With exact input and
+$\eta,\delta,\epsilon_{\rm syn}\leq\epsilon/3$,
+the sampling error is at most $\epsilon$.
+
+The implementation error is distinct from the quasi-interpolation error. For the unfiltered B-splines
+used here, partition of unity and linear precision give $\sum_kP_{kb}=1$ and $\sum_k kP_{kb}=x_b$.
+For a periodic $C^2$ function, setting $h=2^{-n}$, $x=x_a+hx_b$, and $F(x)=\sum_k f_{a+k}P_{kb}$, Taylor expansion gives
+\begin{equation}
+\label{eq:app-reconstruction-error}
+|F(x)-f(x)|
+\leq
+\frac{h^2}{2}\|f''\|_\infty
+\sum_kP_{kb}(k-x_b)^2.
+\end{equation}
+For fixed degree $p$, the bounded second moment yields an $O(h^2)$ function-value error independent of $m$.
+
+\section{Synthetic Noise}
+\label{app: synthetic noise}
+
+In this appendix, we review two fundamental techniques for synthesizing random signals and textures: the midpoint displacement algorithm, Sec.~\ref{app: midpoint}, and Perlin noise, Sec.~\ref{App: perlin}. We then describe how these constructions can be extended through fractal superposition to produce continuous, fractal-like fields with scale-dependent roughness.
+
+Midpoint displacement builds fractal profiles through hierarchical subdivision and random perturbations, leading naturally to self-similar structure. In contrast, Perlin noise assigns random gradient vectors to lattice points and interpolates their dot products with local offsets, producing smooth signals with controlled spectral characteristics.
+
+Together with fractal Brownian motion, these methods provide a flexible toolkit for generating synthetic fields with different visual and spectral properties, suitable for terrain modeling, procedural textures, and signal-processing applications.
+
+
+\subsection{Midpoint Displacement Algorithm}
+\label{app: midpoint}
+The midpoint displacement algorithm is a recursive method for generating fractal-like terrain profiles.  Starting with two endpoints at positions $x_0$ and $x_N$ with heights $h_0$ and $h_N$, the algorithm repeatedly inserts midpoints, setting each new height to the average of its two neighboring heights plus a random perturbation whose scale decreases with each level of subdivision.
+
+Let $H[0]=h_0$ and $H[N]=h_N$, choose an initial roughness amplitude $R$, and a decay factor $\alpha\in(0,1)$.  The recursion proceeds for levels $\ell=1,2,\dots,k$ where $N=2^k$, as follows:
+\begin{enumerate}
+  \item At level $\ell$, the segment length is $d=N/2^{\ell-1}$.  For each segment endpoint pair at indices $i$ and $i+d$, compute the midpoint index $m=i+d/2$.
+  \item Set $  H[m] = \tfrac12\bigl(H[i]+H[i+d]\bigr) + \mathrm{rand}\bigl([-R,R]\bigr).$
+
+  \item After processing all segments at this level, update $R\gets R\,\alpha$ and proceed to the next level.
+\end{enumerate}
+The final profile $\{H[0],H[1],\dots,H[N]\}$ exhibits statistical self‑similarity and natural roughness.
+
+\begin{algorithm}[H]
+\caption{1D Midpoint Displacement}
+\label{alg:midpoint}
+\begin{algorithmic}[1]
+\Function{MidpointDisplacement}{$N,\;h_0,\;h_N,\;R,\;\alpha$}
+  \State Allocate array $H[0\dots N]$, set $H[0]\gets h_0$, $H[N]\gets h_N$
+  \For{$\ell=1$ to $k$ where $N=2^k$}
+    \State $d \gets N/2^{\ell-1}$
+    \For{$i=0, d, 2d, \dots, N-d$}
+      \State $m \gets i + d/2$
+      \State $H[m] \gets (H[i] + H[i+d])/2 + \mathrm{rand}([-R,R])$
+    \EndFor
+    \State $R \gets R\,\alpha$
+  \EndFor
+  \State \Return $H$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+In Fig.~\ref{fig:midpoint} we show the transcription of this algorithm in the QTT formalism. First, we fix the total number of scales $M$, then for each scale $m$ we generate a random QTT, we multiply by a delta function that leaves only odd sites and then this QTT is linearly interpolated $M-m$ more scales. After linear interpolation, we multiply by the roughness factor $\alpha^m$. Finally, the fractal signal is the superposition of the interpolated and rescales random QTTs.
+
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=0.98\columnwidth]{figures/midpoint.pdf}
+    \caption{\textbf{QTT midpoint displacement algorithm.} Schematic of a one-dimensional \textit{midpoint displacement algorithm} implemented in \(\mathcal{O}(\log N)\) time and memory using TTI. We begin with a random QTT with \(k\) cores and linearly interpolate it with TTI up to \(n\) scales. We then form a weighted superposition of these linearly extended MPS representations.}
+    \label{fig:midpoint}
+\end{figure}
+
+
+\subsection{Perlin Noise}
+\label{App: perlin}
+
+Perlin noise is a procedural texture technique that generates smooth, pseudo-random patterns by interpolating gradient values on a regular lattice.  Classical Perlin uses unit-length gradients, so that each $g_i$ (or $\mathbf g_{\mathbf{i}}$ for multiple dimenisons) has $|g|=1$, yielding $\mathrm{Var}(g)=1$ and a flat gradient spectrum $S_g(\omega)=1$.  Consequently, the noise spectrum is $S_N(\omega)=\lvert H(\omega)\rvert^2,$ where $H(\omega)$ is the Fourier transform of the Perlin fade/interpolation kernel.  In our implementation, we draw gradients with $\mathbb E[g]=0$ and $\mathrm{Var}(g)=1$, so that $S_g(\omega)=1$ and the spectrum remains $S_N(\omega)=\lvert H(\omega)\rvert^2$.  If gradient values become correlated so that $S_g(\omega)\neq1$, then $S_N(\omega)=\lvert H(\omega)\rvert^2\,S_g(\omega),$ allowing controlled “coloring” of the noise by designing the gradient correlation structure.
+
+Perlin noise is often preferred over cubic noise due to its more natural spectral characteristics and isotropy. In the frequency domain, Perlin noise exhibits a smooth, broadband spectrum that decays gradually without introducing artificial cutoffs or ringing artifacts, yielding visually coherent textures across scales. In contrast, cubic noise, constructed from separable tensor‐product kernels, produces anisotropic spectra with rectangular lobes aligned to the coordinate axes, leading to directional artifacts and grid‐aligned features. This inherent isotropy and smoother spectral decay make Perlin noise better suited for generating visually consistent and physically plausible patterns.
+Next, we present Perlin noise in one dimension, we exemplify the multidimensional case with three dimensional noise.
+\subsubsection{1D Perlin Noise}
+
+At each integer $i\in\mathbb Z$, draw $g_i$ with zero mean and unit variance.  For any $x\in\mathbb R$ set $i_0=\lfloor x\rfloor$, $u=x-i_0\in[0,1)$, and compute $n_0=g_{i_0}\,u$ and $n_1=g_{i_0+1}\,(u-1)$.  Then, choose a fade function $f(t)$, either cubic $f_3(t)=3t^2-2t^3$ for $C^1$ continuity or quintic $f_5(t)=6t^5-15t^4+10t^3$ for $C^2$, and let $s=f(u)$.  Then the 1D Perlin noise is
+
+\begin{equation}
+\label{eq:perlin1D}
+N(x) = (1 - s)\,n_0 + s\,n_1.
+\end{equation}
+
+\begin{algorithm}[H]
+\caption{1D Perlin Noise }
+\label{alg:perlin1D-compact}
+\begin{algorithmic}[1]
+\Function{Perlin1D}{$x$}
+  \State $i_0\gets\lfloor x\rfloor,\;u\gets x-i_0$
+  \For{$a\in\{0,1\}$}
+    \State $n_a\gets\textsc{Gradient1D}(i_0+a)\times(u-a)$
+  \EndFor
+  \State $s\gets f(u)$
+  \State \Return $(1-s)\,n_0 + s\,n_1$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\iffalse
+\subsubsection{2D Perlin Noise}
+
+At each lattice point $(i,j)\in\mathbb Z^2$, draw $\mathbf g_{i,j}$ with $\mathbb E[\mathbf g]=\mathbf0$ and $\mathrm{Cov}(\mathbf g)=I$.  For $\mathbf x=(x,y)$ set $i_0=\lfloor x\rfloor$, $j_0=\lfloor y\rfloor$, $u=x-i_0$, $v=y-j_0$, and form corner offsets $\mathbf d_{ab}=(u-a,\;v-b)$ for $a,b\in\{0,1\}$.  Compute $n_{ab}=\mathbf g_{i_0+a,j_0+b}\cdot\mathbf d_{ab}$, set $s=f(u)$ and $t=f(v)$, then
+
+\begin{equation}
+\label{eq:perlin2D}
+n(x,y)
+= (1-t)\bigl((1-s)\,n_{00} + s\,n_{10}\bigr)
++ t\bigl((1-s)\,n_{01} + s\,n_{11}\bigr).
+\end{equation}
+
+Notice that the previous equation is just the 1D fade function applied to each dimension iteratively.
+
+\begin{algorithm}[H]
+\caption{2D Perlin Noise}
+\label{alg:perlin2D}
+\begin{algorithmic}[1]
+\Function{Perlin2D}{$x,y$}
+  \State $i_0\gets\lfloor x\rfloor,\;u\gets x-i_0,\;j_0\gets\lfloor y\rfloor,\;v\gets y-j_0$
+  \For{$(a,b)\in\{0,1\}^2$}
+    \State $n_{ab}\gets\textsc{Gradient}(i_0+a,j_0+b)\cdot(u-a,v-b)$
+  \EndFor
+  \State $s\gets f(u),\;t\gets f(v)$
+  \State \Return $(1-t)\bigl((1-s)n_{00}+s\,n_{10}\bigr)+t\bigl((1-s)n_{01}+s\,n_{11}\bigr)$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+\fi
+
+
+\subsubsection{3D Perlin Noise}
+
+At each lattice point $(i,j,k)\in\mathbb{Z}^3$, choose a gradient vector
+$\mathbf g_{i,j,k}\sim\mathcal{N}(\mathbf0,\mathbf 1)$
+(or uniformly on the unit sphere).  For a query point $\mathbf x=(x,y,z)$ set
+$i_0=\lfloor x\rfloor$, $j_0=\lfloor y\rfloor$, $k_0=\lfloor z\rfloor$,
+and $u=x-i_0$, $v=y-j_0$, $w=z-k_0$.  Apply the fade function
+$f_3(t)$ or $f_5(t)$ to get
+$s=f(u)$, $t=f(v)$, $r=f(w)$.  Compute the eight corner dot‑products
+$n_{abc}
+= \mathbf g_{\,i_0+a,j_0+b,k_0+c}\cdot(u-a,\;v-b,\;w-c),
+\quad a,b,c\in\{0,1\}.$
+Finally, interpolate trilinearly:
+\begin{equation}
+\label{eq:perlin3D}
+\begin{aligned}
+n(x,y,z)
+&=
+(1-r)\Bigl[(1-t)\bigl((1-s)n_{000}+s\,n_{100}\bigr)
+ \\& \quad \quad \quad \quad \quad \quad + t\bigl((1-s)n_{010}+s\,n_{110}\bigr)\Bigr]\\
+&\quad
++r\Bigl[(1-t)\bigl((1-s)n_{001}+s\,n_{101}\bigr)
+   \\
+   & \quad\quad\quad\quad\quad\quad+t\bigl((1-s)n_{011}+s\,n_{111}\bigr)\Bigr].
+\end{aligned}
+\end{equation}
+This produces a smoothly varying 3D field whose continuity depends on the choice of $f$. Notice that the previous equation is just the 1D fade function applied to each dimension iteratively.
+
+\begin{algorithm}[H]
+\caption{3D Perlin Noise}
+\label{alg:perlin3D-compact}
+\begin{algorithmic}[1]
+\Function{Perlin3D}{$x,y,z$}
+  \State $i_0\gets\lfloor x\rfloor,\;j_0\gets\lfloor y\rfloor,\;k_0\gets\lfloor z\rfloor$
+  \State $u\gets x-i_0,\;v\gets y-j_0,\;w\gets z-k_0$
+  \For{$(a,b,c)\in\{0,1\}^3$}
+    \State $n_{abc}\gets\textsc{Gradient3D}(i_0+a,j_0+b,k_0+c)\cdot(u-a,v-b,w-c)$
+  \EndFor
+  \State $s\gets f(u),\;t\gets f(v),\;r\gets f(w)$
+  \For{$c\in\{0,1\}$}
+    \State $m_{0c}\gets(1-s)\,n_{0,0,c}+s\,n_{1,0,c},\quad m_{1c}\gets(1-s)\,n_{0,1,c}+s\,n_{1,1,c}$
+    \State $p_c\gets(1-t)\,m_{0c}+t\,m_{1c}$
+  \EndFor
+  \State \Return $(1-r)\,p_0+r\,p_1$
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Fractal Noise}
+\label{app:fractal_noise}
+
+\textit{Fractal noise} or \textit{fractional Brownian motion} (fBm) takes a smooth noise function $n(\mathbf{x})$ (see Appendices \ref{App: perlin}) as its base and generates a hierarchical superposition of rescaled and attenuated copies, called \emph{octaves}.  The resulting signal exhibits statistical self-similarity across scales and with the proper attenuation it approximates the power-law spectral decay of natural phenomena, such as clouds, fire, water etc.
+
+ Therefore, fractal noise is defined as
+\begin{equation}
+f(x)
+= \sum_{k=0}^{O-1} \alpha^{k}\,
+  n\!\bigl(2^{k}\mathbf{x}\bigr),
+\label{eq:fractal_noise}
+\end{equation}
+where $O$ is the number of octaves, and $\alpha\in(0,1)$ controls the amplitude decay (called \emph{persistence}).  The term $n(2^{k}x)$ reproduces finer details at each scale, since it scales the spatial frequency, while $\alpha^{k}$ ensures that the total variance remains finite as $O\!\to\!\infty$.  Therefore, the superposition in~\eqref{eq:fractal_noise} yields a smooth non-periodic signal with fractal characteristics.  Increasing the number of octaves adds finer features, and smaller $\alpha$ results in a faster decay of high-frequency components.  This superposition of signals is fundamental in procedural generation, as it enables controlled roughness together with visually natural complexity.
+
+\subsubsection{QTT Fractal Noise}
+\begin{figure}[t!]
+    \centering
+\includegraphics[width=0.95\columnwidth]{figures/ptt.pdf}
+\caption{\textbf{Fractal noise synthesis.} Schematic of fractal noise construction in QTT format. We begin with a random QTT representing either value noise or gradient noise (Perlin noise), and then apply TTI to obtain a smooth representation. Coherence across scales is straightforward to enforce in QTT format: it is sufficient to evaluate the last cores at \(0\) and append a tensor of ones on the larger scales, with the same physical dimension as the original TT. The final fractal-noise function is obtained as a weighted superposition of rescaled noise functions.}
+    \label{fig:ptt}
+\end{figure}
+Here we describe how to create fractal noise in the TT formalism. Once a noise function $n(\mathbf{x})$ is created as a QTT using TTI, generating octaves is trivial.  For the octave $k$, evaluate the last $k$ cores to $0$ and prepend a QTT of $k$ cores of 1 (bond dimension 1) to create similar copies. This algorithm is illustrated in Fig.~\ref{fig:ptt}.
+
+
+
+\section{Synthetic Turbulence}
+\label{App:turbulence}
+
+This appendix describes the tensor-train construction of synthetic turbulence. The exact curl is divergence-free. The octave weights target a Kolmogorov spectrum $E(k)\propto k^{-5/3}$.
+
+\textit{Multiscale cascade.} The velocity is the curl of a vector potential $\boldsymbol A$. We model the potential derivatives by a multiscale sum.
+\begin{equation}\label{eq:turb_ansatz_appendix}
+\partial_i A_j(x,y,z)
+= \sum_{m=2}^{M-1} \omega_m\,\partial_iG^m_{j}(x,y,z),
+\end{equation}
+where each random TT field $G^m_{j}$ is defined on a $2^m\times2^m\times2^m$ grid, generated with input rank parameter $\chi_G$. We choose weights $\omega_m=2^{-4m/3}$ to target Kolmogorov scaling.
+
+\textit{TT-based spline interpolation:} To extend each coarse field $G^m_{j}$ to the finest scale without solving global systems, we apply the cubic B-spline quasi-interpolation described in Appendix~\ref{app: interpolation}.  This procedure upsamples the $2^m$ samples per axis to $2^M$ samples per axis and gives a periodic $C^2$ spline.
+
+\textit{Derivative evaluation.} We differentiate the spline pieces directly in the tensor-train format. In one dimension, for $x\in[x_i,x_{i+1})$,
+\begin{equation}
+    \frac{d}{dx}F(x) =
+\sum_{k} f(x_{i+k}) \, \frac1h \beta'_3\left(\frac{x-x_i}{h} -k\right)\,
+\end{equation}
+where $\beta'_3$ is the derivative of the cubic B-spline kernel (Supplemental Material Sec.~II\,C).  Expressing $\beta'_3\bigl(u\bigr)$ as a local quadratic basis yields a TT representation of $F'(x)$ with the same core structure (up to rounding).  This allows computing each $\partial_i A_j$ directly in TT form.
+
+\textit{Velocity reconstruction and rounding.} At each scale $m$, we reuse $G_j^m$ for both derivative directions $i\ne j$. In Algorithm~\ref{alg:qtt_Vcascade}, \textsc{DInt} denotes the physical spline derivative on the finest grid. The code evaluates the derivative with respect to the local coordinate and incorporates the factor $1/h_m=2^m$ into the octave weight.
+
+For each octave and potential component, we reuse the same shift-labeled coarse block for both derivative directions and contract it with the analytic polynomial tails. The rank, compression, and divergence sweeps use the spline interpolation without tolerance-based truncation. For both encodings, we sum all octave contributions and then round each velocity component independently at $10^{-8}$. The pre-round velocity used for comparison is the assembled curl of the prepared coarse fields.
+
+\textit{Divergence diagnostic.} Let $\boldsymbol u_-$ and $\boldsymbol u_+$ denote the assembled velocity before and after final rounding. We evaluate mean absolute divergence on the periodic unit cube using
+\begin{equation}
+    \left\langle |D\cdot\boldsymbol u_\pm| \right\rangle
+    = \frac{1}{|\mathcal S|}\sum_{\boldsymbol x\in\mathcal S}
+         \left|\sum_{j=1}^3 D_j u_{\pm,j}(\boldsymbol x)\right|.
+\end{equation}
+Here $D_j$ is the derivative of the cubic through four adjacent grid nodes along axis $j$ within the same finest spline cell. The diagnostic grid has $2^{M+3}$ nodes along each axis and 16 nodes per axis in each finest spline cell. We apply the stencil to the low-bit tensor factors before contracting the coarse factors or unfolding the field, which reduces roundoff from subtracting nearby fully contracted values. We take $\mathcal S$ to be the full grid at $M=5,6$ and $10^6$ uniformly sampled grid points at larger $M$. The same points are used before and after rounding. The curves use the original 20 seeds for each encoding and resolution. At $M=11$ the QTT-T mean absolute divergence changes from $4.97\times10^{-14}$ before rounding to $4.60\times10^{-8}$ after rounding. Two realizations contribute most of the post-round mean, showing that the effect of rounding can vary substantially across realizations.
+
+\iffalse
+\begin{algorithm}[H]
+\caption{3D QTT Stream Vector Cascade}
+\label{alg:tt_cascade}
+\begin{algorithmic}[1]
+\State $A_x,A_y,A_z \gets \mathbf 1$ \Comment{unit QTT tensors}
+\For{$m = 2$ \textbf{to} $M_{\text{scales}}-1$}
+    \State $\omega_{m} \gets (2^{-4/3})^{m}$ \Comment{cascade Kolmogorov weight}
+    \ForAll{$q \in \{x,y,z\}$} \Comment{loop over components}
+        \State $G_q^{\text{coarse}} \gets \textsc{RandnQTT}(3m,\chi)$ \Comment{random QTT noise}
+        \State $G_q^{\text{smooth}} \gets \textsc{Interpolate}\!\bigl(G_q^{\text{coarse}},M_{\text{scales}}\bigr)$
+        \State $A_q \gets \textsc{RoundTT}\!\bigl(A_q + \omega_{m}\,G_q^{\text{smooth}}\bigr)$
+    \EndFor
+\EndFor
+\State \Return $A_x,A_y,A_z$
+\end{algorithmic}
+\end{algorithm}
+\fi
+
+
+\begin{algorithm}[H]
+\caption{3D QTT Velocity Cascade}
+\label{alg:qtt_Vcascade}
+\begin{algorithmic}[1]
+\State $u_x,u_y,u_z \gets \mathbf 0$
+\For{$m=2$ \textbf{to} $M-1$}
+    \State $\omega_m\gets 2^{-4m/3}$
+    \ForAll{$j\in\{x,y,z\}$}
+        \State $G_j^m\gets\textsc{RandnQTT}(3m,\chi_G)$
+        \ForAll{$i\in\{x,y,z\}\setminus\{j\}$}
+            \State $D_{ij}\gets\textsc{DInt}(G_j^m,i,M)$
+        \EndFor
+    \EndFor
+    \State $u_x\gets u_x+\omega_m(D_{yz}-D_{zy})$
+    \State $u_y\gets u_y+\omega_m(D_{zx}-D_{xz})$
+    \State $u_z\gets u_z+\omega_m(D_{xy}-D_{yx})$
+\EndFor
+\ForAll{$j\in\{x,y,z\}$}
+    \State $u_j\gets\textsc{RoundTT}(u_j,10^{-8})$
+\EndFor
+\State \Return $u_x,u_y,u_z$
+\end{algorithmic}
+\end{algorithm}
+
+
+The cubic B-spline makes each potential component $C^2$, so mixed partials commute in the exact curl. The local spline reconstruction smooths each octave, and the weight $\omega_m$ attenuates finer octaves. Figure~\ref{fig:synthetic_turbulence}\textbf{(a)} compares the resulting spectrum with the target power law, while panel~\textbf{(b)} shows the departure from Gaussian flatness at small separations.
+
+\end{document}

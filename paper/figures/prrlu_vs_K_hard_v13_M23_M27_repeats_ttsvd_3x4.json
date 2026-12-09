@@ -1,0 +1,481 @@
+{
+  "complete": true,
+  "prrlu_rows": 600,
+  "expected_rows": 600,
+  "K_rows_reused": 600,
+  "K_recomputed": false,
+  "budgets": [
+    1e-14,
+    5e-10,
+    0.0008
+  ],
+  "max_cross_sweeps": 20,
+  "coverage": [
+    {
+      "method": "cross",
+      "scale": 19,
+      "attempted": 126,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 106,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 20,
+      "attempted": 75,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 55,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 21,
+      "attempted": 49,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 29,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 22,
+      "attempted": 25,
+      "source_rows": 20,
+      "uncapped": 21,
+      "capped": 4,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 23,
+      "attempted": 22,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 2,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 24,
+      "attempted": 21,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 1,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 25,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 26,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 27,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 28,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "d cross",
+      "scale": 19,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 18
+    },
+    {
+      "method": "d cross",
+      "scale": 20,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 19
+    },
+    {
+      "method": "d cross",
+      "scale": 21,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 18
+    },
+    {
+      "method": "d cross",
+      "scale": 22,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "d cross",
+      "scale": 23,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "d cross",
+      "scale": 24,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 18
+    },
+    {
+      "method": "d cross",
+      "scale": 25,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "d cross",
+      "scale": 26,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 19
+    },
+    {
+      "method": "d cross",
+      "scale": 27,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 19
+    },
+    {
+      "method": "d cross",
+      "scale": 28,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 19
+    },
+    {
+      "method": "dd cross",
+      "scale": 19,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 19
+    },
+    {
+      "method": "dd cross",
+      "scale": 20,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "dd cross",
+      "scale": 21,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 19
+    },
+    {
+      "method": "dd cross",
+      "scale": 22,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "dd cross",
+      "scale": 23,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 19
+    },
+    {
+      "method": "dd cross",
+      "scale": 24,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "dd cross",
+      "scale": 25,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "dd cross",
+      "scale": 26,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "dd cross",
+      "scale": 27,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 18
+    },
+    {
+      "method": "dd cross",
+      "scale": 28,
+      "attempted": 20,
+      "source_rows": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    }
+  ],
+  "total_time_paired_counts": {
+    "19": 20,
+    "20": 20,
+    "21": 20,
+    "22": 20,
+    "23": 20,
+    "24": 20,
+    "25": 20,
+    "26": 20,
+    "27": 20,
+    "28": 20
+  },
+  "selected_prrlu_rows": 600,
+  "plotted_derivatives": [
+    0,
+    1,
+    2
+  ],
+  "valid_repetitions_target": null,
+  "validity_policy": "Function: first 20 distinct starts per M with full-grid RMSE <= 1e-14. Derivatives: unchanged cached v3 final fits.",
+  "worsening_policy": {
+    "worsening_patience": 0,
+    "worsening_rtol": 0.01,
+    "worsening_min_sweeps": 5
+  },
+  "validation_size": 32768,
+  "method_validation_sizes": {
+    "cross": 32768,
+    "d cross": 4096,
+    "dd cross": 4096
+  },
+  "method_worsening_policies": {
+    "cross": {
+      "worsening_patience": 0,
+      "worsening_rtol": 0.01,
+      "worsening_min_sweeps": 5
+    },
+    "d cross": {
+      "worsening_patience": 3,
+      "worsening_rtol": 0.01,
+      "worsening_min_sweeps": 5
+    },
+    "dd cross": {
+      "worsening_patience": 3,
+      "worsening_rtol": 0.01,
+      "worsening_min_sweeps": 5
+    }
+  },
+  "function_execution_hosts": [
+    "dalma"
+  ],
+  "returned_iterate": "last",
+  "include_all_final_iterates": true,
+  "method_sources": {
+    "cross": {
+      "file": "metrics/data/masks/diagnostics/prrlu_fonly_pass20_hard_v13_M23_M27_repeats_ttsvd/selected_function_metrics.jsonl",
+      "experiment_family": "prrlu_Kbaseline_hard_v13_M23_M27_repeats_ttsvd",
+      "validation_size": 32768,
+      "worsening_policy": {
+        "worsening_patience": 0,
+        "worsening_rtol": 0.01,
+        "worsening_min_sweeps": 5
+      },
+      "max_cross_sweeps": 20
+    },
+    "d cross": {
+      "file": "metrics/data/masks/1d_function_ed_vld_Kref_prrlu_hard_v3_worsening_fullrmse_r1to20_s100.jsonl",
+      "experiment_family": "prrlu_Kbaseline_hard_v3_worsening_r20",
+      "validation_size": 4096,
+      "worsening_policy": {
+        "worsening_patience": 3,
+        "worsening_rtol": 0.01,
+        "worsening_min_sweeps": 5
+      },
+      "max_cross_sweeps": 100
+    },
+    "dd cross": {
+      "file": "metrics/data/masks/1d_function_ed_vld_Kref_prrlu_hard_v3_worsening_fullrmse_r1to20_s100.jsonl",
+      "experiment_family": "prrlu_Kbaseline_hard_v3_worsening_r20",
+      "validation_size": 4096,
+      "worsening_policy": {
+        "worsening_patience": 3,
+        "worsening_rtol": 0.01,
+        "worsening_min_sweeps": 5
+      },
+      "max_cross_sweeps": 100
+    }
+  },
+  "method_source_sha256": {
+    "metrics/data/masks/diagnostics/prrlu_fonly_pass20_hard_v13_M23_M27_repeats_ttsvd/selected_function_metrics.jsonl": "edcd7c9a08d741d2971e5ab8201462056b68a535744d7cd2a7db1ac15136ce0e",
+    "metrics/data/masks/1d_function_ed_vld_Kref_prrlu_hard_v3_worsening_fullrmse_r1to20_s100.jsonl": "3a36463b1f92e9073409cbc23918da65703f8efc9288ae10f213358d50c9430a"
+  },
+  "total_times_recomputed_from_method_times": true,
+  "plot_format_source": "metrics/plotting.ipynb cell 9; compression column with internal-rank inset, shaded uncertainty, regular titles, scientific function axes, renamed methods",
+  "uncertainty": "Mean +/- SEM across 20 full-grid passing f fits; derivatives retain their cached 20 final fits.",
+  "full_grid_pass_repetitions": {
+    "cross": 20
+  },
+  "collection_cost_csv": "metrics/data/masks/diagnostics/prrlu_fonly_pass20_hard_v13_M23_M27_repeats_ttsvd/collection_costs.csv",
+  "time_curve_population": "Function: successful-run means over 20 full-domain passing fits at every M, with the complete independent batches substituted at M23 and M27 by user request. Saved derivative timings reused.",
+  "source_collection_directory": "metrics/data/masks/diagnostics/prrlu_fonly_pass20_hard_v9_val32768_s20_dalma",
+  "level_collection_directories": {
+    "23": "metrics/data/masks/diagnostics/prrlu_fonly_M23_repeat_v11_val32768_s20_dalma/M23",
+    "27": "metrics/data/masks/diagnostics/prrlu_fonly_M23_M27_repeat_v10_val32768_s20_dalma/M27"
+  },
+  "level_worker_settings": {
+    "23": {
+      "first_seed_repetition": 7251
+    },
+    "27": {
+      "first_seed_repetition": 6251
+    }
+  },
+  "level_execution": null,
+  "uncertainty_display": "shaded bands",
+  "rank_inset": "Internal bond ranks at cached profile level: K cached repetition 1; prrLU median and interquartile range across reported repetitions",
+  "stop_counts": {
+    "cross": {
+      "e_vld": 200
+    },
+    "d cross": {
+      "e_vld": 200
+    },
+    "dd cross": {
+      "e_vld": 200
+    }
+  },
+  "missing_point_policy": "All finite final iterates are included regardless of stop reason or guide pass",
+  "total_time_definition": "prrLU=sum(three method times); K=one shared coarse setup plus three fine builds",
+  "baseline_sha256": {
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r20.jsonl": "469c27ff1b07735114165d4801a4dfed51dbacdc0e5f60ec498a51a8878bc53e",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r21to50.jsonl": "74560511c1c95bb216c8c2e6e62f14d285f1e84b241c73b8ff4e713aaf640d7b",
+    "metrics/data/masks/v8_bond_profiles_M28.json": "53a2f82fd85b9e395bbbc7755ea972f0e1625c6008db1d001f94656d3489d14b"
+  },
+  "coarse_ttsvd_mean_seconds": 0.05837661480763927,
+  "coarse_ttsvd_repetitions": 20
+}

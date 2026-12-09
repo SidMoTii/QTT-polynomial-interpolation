@@ -1,0 +1,51 @@
+% The original vector curves fill the frame at the manuscript's data limits.
+% Source frame and tick positions are in PDF points, poster positions in mm.
+\begin{scope}[x=1mm,y=-1mm,text=black,
+    every node/.style={inner sep=0pt,outer sep=0pt},
+    timing tick/.style={font=\PosterFont{36}{39}},
+    timing label/.style={font=\rmfamily\PosterFont{39}{42}}]
+  \def\timingpdf{function_derivatives_total_time.pdf}
+
+  \node[font=\rmfamily\PosterFont{42}{45}] at (138,7.3)
+    {Total time for $f$, $f'$ and $f''$};
+  \ImageAt[viewport=37.7bp 62.1bp 711.9bp 385.67bp,clip,height=137.43mm]
+    {30.84}{16.29}{218.32}{\timingpdf}
+
+  % Use the paper's tick locations on the enlarged poster axes.
+  \foreach \value/\sourceX in {20/124.1404,22/267.3745,24/410.6085,26/553.8426,28/697.0766}{
+    \pgfmathsetmacro{\tickX}{31+(\sourceX-38.2)/673.2*218}
+    \draw[line width=1.3pt] (\tickX,153.5) -- ++(0,1.8);
+    \node[timing tick,anchor=north] at (\tickX,156.1) {$\value$};}
+  \foreach \value/\sourceY in {0/62.60625,2/111.22888,4/159.8515,6/208.47414,
+      8/257.09678,10/305.7194,12/354.342}{
+    \pgfmathsetmacro{\tickY}{153.5-(\sourceY-62.60625)/322.56*137}
+    \draw[line width=1.3pt] (31,\tickY) -- ++(-1.8,0);
+    \node[timing tick,anchor=east] at (27.4,\tickY) {$\value$};}
+  \node[timing label,rotate=90] at (5,85) {Time (s)};
+  \node[timing label] at (139.5,173.2) {Fine-grid bits $M$};
+
+  % The paper's legend and reference profiles keep their original aspect ratios.
+  \ImageAt[viewport=210bp 462bp 499bp 490bp,clip]{36.5}{21}{151}{\timingpdf}
+  % Separate the paper's three vector curves from their manuscript-size text:
+  % gs -q -dSAFER -dBATCH -dNOPAUSE -dFILTERTEXT -dFIXEDMEDIA -dDEVICEWIDTHPOINTS=325 -dDEVICEHEIGHTPOINTS=885.166 -sDEVICE=pdfwrite -sOutputFile=figures/timing-profile-curves.pdf ../figures/prrlu_vs_K_hard_v13_M23_M27_repeats_ttsvd_3x4.pdf
+  % The source profiles share x in [0,1] and have independent ordinate scales.
+  \begin{scope}[every node/.style={inner sep=0pt,outer sep=0pt,font=\PosterFont{24}{27}}]
+    \foreach \left/\lo/\hi/\label/\exponent in {
+        47/547.94/764.606/f/-1,118/305.273/521.940/{f'}/1,188/62.606/279.273/{f''}/4}{
+      \ImageAt[viewport=44.7bp \lo bp 323.1bp \hi bp,clip,height=44.59mm]{\left}{91}{57.3}{timing-profile-curves.pdf}
+      % The old derivative symbols are vector paths in this empty corner.
+      \fill[white] (\left+44.8,125) rectangle (\left+54,134.7);
+      \draw[line width=1pt] (\left,91) rectangle (\left+57.3,135.59);
+      \node[anchor=west,font=\PosterFont{30}{33}] at (\left,84) {$\label$};
+      \node[anchor=east] at (\left+57.3,84) {$\times 10^{\exponent}$};
+      \foreach \dx/\val in {0/0,57.3/1}{
+        \draw[line width=1pt] (\left+\dx,135.59) -- ++(0,1.2);
+        \node[anchor=north] at (\left+\dx,137.2) {$\val$};}}
+    \foreach \left/\y/\val in {
+        47/94.90/1,47/111.05/0,47/127.20/-1,
+        118/99.22/2,118/114.12/0,118/129.01/-2,
+        188/93.14/1,188/113.17/0,188/133.21/-1}{
+      \draw[line width=1pt] (\left,\y) -- ++(-1.1,0);
+      \node[anchor=east] at (\left-1.55,\y) {$\val$};}
+  \end{scope}
+\end{scope}

@@ -1,0 +1,83 @@
+% Build in paper/poster/figures with pdflatex application-plots.tex.
+% Both panels reuse the exact artwork from the paper. Viewports are in PDF points.
+\documentclass[tikz,multi=tikzpicture,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{newtxmath,graphicx}
+\graphicspath{{../../figures/}}
+\definecolor{qttblue}{RGB}{31,119,180}
+\definecolor{qttgreen}{RGB}{44,160,44}
+\definecolor{guideone}{RGB}{214,39,40}
+\definecolor{guidetwo}{RGB}{148,103,189}
+\definecolor{inputcolor}{RGB}{255,127,14}
+\definecolor{ink}{RGB}{33,37,41}
+\newcommand{\labels}{\fontsize{33}{38}\selectfont}
+\newcommand{\ticks}{\fontsize{30}{35}\selectfont}
+\tikzset{panel/.style={x=1mm,y=1mm,every node/.style={inner sep=0pt,outer sep=0pt,font=\ticks,text=ink}},
+  frame/.style={draw=ink,line width=1.7pt}}
+\newcommand{\plotcrop}[6]{%
+  \node[anchor=south west] at (#1,#2) {%
+    \includegraphics[viewport=#3,clip,width=#4mm,height=#5mm]{#6.pdf}};}
+\newcommand{\xtick}[3]{\draw[frame] (#1,#2) -- ++(0,-1.8);
+  \node[anchor=north] at (#1,#2-3.0) {#3};}
+\newcommand{\ytick}[3]{\draw[frame] (#1,#2) -- ++(-1.8,0);
+  \node[anchor=east] at (#1-3.2,#2) {#3};}
+\newcommand{\spectrum}{synthetic_results_original_seeds}
+\newcommand{\density}{probability_upsampling}
+\begin{document}
+\begin{tikzpicture}[panel]
+  \path[use as bounding box] (0,0) rectangle (252,166);
+  % The axis frame in the manuscript spans (56.8512,88.452)--(384.0725,336.42).
+  % Preserve its data curves and bands while placing the legend above the panel.
+  \begin{scope}[even odd rule]
+    \clip (44,28) rectangle (248,141)
+       (176.8,116.4) rectangle (246.5,140.4)
+       (189,29) rectangle (232,42.2)
+       (53,29.1) rectangle (148,98.1);
+    \plotcrop{44}{28}{56.8512 88.452 384.0725 336.42}{204}{113}{\spectrum}
+  \end{scope}
+  % Place the original velocity snapshot at its native aspect ratio.
+  \plotcrop{49}{30.6}{72 91.44 222.48 241.20}{65}{64.69}{\spectrum}
+  \draw[frame] (44,28) rectangle (248,141);
+  % Tick positions are inherited from the log-transformed axes of manuscript Fig. 6(a).
+  \foreach \x/\v in {56.52/1,108.50/10,160.46/100,212.43/1000} {\xtick{\x}{28}{\v}}
+  \foreach \y/\ex in {35.145/-10,57.448/-8,79.748/-6,102.049/-4,124.349/-2}
+    {\ytick{44}{\y}{$10^{\ex}$}}
+  \node[rotate=90,font=\labels] at (8,84.5) {Energy $E(k)$};
+  \node[font=\labels] at (146,5.4) {Wavenumber $k$};
+  \draw[qttblue,line width=4.2pt] (35,155) -- (49,155);
+  \node[anchor=west] at (52,155) {QTT-I};
+  \draw[qttgreen,line width=4.2pt] (102,155) -- (116,155);
+  \node[anchor=west] at (119,155) {QTT-T};
+  \draw[guideone,line width=2.8pt,dash pattern=on 7pt off 4pt] (172,157) -- (187,157);
+  \draw[guidetwo,line width=2.8pt,dash pattern=on 7pt off 4pt] (172,153) -- (187,153);
+  \node[anchor=west] at (190,155) {$k^{-5/3}$};
+\end{tikzpicture}
+\begin{tikzpicture}[panel]
+  \path[use as bounding box] (0,0) rectangle (252,166);
+  % Reuse the supplementary density curves; give the magnified node its own scale.
+  \begin{scope}
+    \clip (40,28) -- (248,28) -- (248,62) -- (160.8,62) --
+      (160.8,72.0) -- (159.5,72.0) -- (159.5,141) -- (40,141) -- cycle;
+    \plotcrop{40}{28}{41.31 132.12061 233.28 207.432}{208}{113}{\density}
+  \end{scope}
+  \draw[frame] (40,28) rectangle (248,141);
+  \foreach \x/\v in {60.8/-4,102.4/-2,144/0,185.6/2,227.2/4}
+    {\xtick{\x}{28}{$\v$}}
+  \foreach \y/\v in {28/0,75.688/0.5,123.375/1.0}{\ytick{40}{\y}{\v}}
+  \node[rotate=90,font=\labels] at (8,84.5) {Density $\rho$};
+  \node[font=\labels] at (144,5.4) {Oscillator position $q$};
+  \plotcrop{181}{87}{168.0102 162.245165 227.5209 202.913317}{61}{47}{\density}
+  \draw[frame] (181,87) rectangle (242,134);
+  \xtick{203.88}{87}{0.30}
+  \xtick{229.29}{87}{0.35}
+  \ytick{181}{89.13}{0}
+  \ytick{181}{113.18}{0.05}
+  \draw[inputcolor,line width=2.8pt,fill=white] (6,155) circle (1.65);
+  \node[anchor=west] at (11,155) {9-qubit input};
+  \draw[qttblue,line width=4.2pt] (83,155) -- (97,155);
+  \node[anchor=west] at (100,155) {12-qubit output};
+  \draw[black!80,line width=3.3pt,dash pattern=on 8pt off 5pt] (182,155) -- (196,155);
+  \node[anchor=west] at (199,155) {Reference};
+\end{tikzpicture}
+\end{document}

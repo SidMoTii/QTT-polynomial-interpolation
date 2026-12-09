@@ -1,0 +1,421 @@
+group,profile,metric,target,method,scale,saved,usable
+tti,shared,fullrmse,50,TTI B3,19,50,50
+tti,shared,fullrmse,50,TTI B3,20,50,50
+tti,shared,fullrmse,50,TTI B3,21,50,50
+tti,shared,fullrmse,50,TTI B3,22,50,50
+tti,shared,fullrmse,50,TTI B3,23,50,50
+tti,shared,fullrmse,50,TTI B3,24,50,50
+tti,shared,fullrmse,50,TTI B3,25,50,50
+tti,shared,fullrmse,50,TTI B3,26,50,50
+tti,shared,fullrmse,50,TTI B3,27,50,50
+tti,shared,fullrmse,50,TTI B3,28,50,50
+tti,shared,fullrmse,50,TTI K,19,50,50
+tti,shared,fullrmse,50,TTI K,20,50,50
+tti,shared,fullrmse,50,TTI K,21,50,50
+tti,shared,fullrmse,50,TTI K,22,50,50
+tti,shared,fullrmse,50,TTI K,23,50,50
+tti,shared,fullrmse,50,TTI K,24,50,50
+tti,shared,fullrmse,50,TTI K,25,50,50
+tti,shared,fullrmse,50,TTI K,26,50,50
+tti,shared,fullrmse,50,TTI K,27,50,50
+tti,shared,fullrmse,50,TTI K,28,50,50
+tti,shared,fullrmse,50,TTI Keys,19,50,50
+tti,shared,fullrmse,50,TTI Keys,20,50,50
+tti,shared,fullrmse,50,TTI Keys,21,50,50
+tti,shared,fullrmse,50,TTI Keys,22,50,50
+tti,shared,fullrmse,50,TTI Keys,23,50,50
+tti,shared,fullrmse,50,TTI Keys,24,50,50
+tti,shared,fullrmse,50,TTI Keys,25,50,50
+tti,shared,fullrmse,50,TTI Keys,26,50,50
+tti,shared,fullrmse,50,TTI Keys,27,50,50
+tti,shared,fullrmse,50,TTI Keys,28,50,50
+tti,shared,fullrmse,50,d TTI B3,19,50,50
+tti,shared,fullrmse,50,d TTI B3,20,50,50
+tti,shared,fullrmse,50,d TTI B3,21,50,50
+tti,shared,fullrmse,50,d TTI B3,22,50,50
+tti,shared,fullrmse,50,d TTI B3,23,50,50
+tti,shared,fullrmse,50,d TTI B3,24,50,50
+tti,shared,fullrmse,50,d TTI B3,25,50,50
+tti,shared,fullrmse,50,d TTI B3,26,50,50
+tti,shared,fullrmse,50,d TTI B3,27,50,50
+tti,shared,fullrmse,50,d TTI B3,28,50,50
+tti,shared,fullrmse,50,d TTI K,19,50,50
+tti,shared,fullrmse,50,d TTI K,20,50,50
+tti,shared,fullrmse,50,d TTI K,21,50,50
+tti,shared,fullrmse,50,d TTI K,22,50,50
+tti,shared,fullrmse,50,d TTI K,23,50,50
+tti,shared,fullrmse,50,d TTI K,24,50,50
+tti,shared,fullrmse,50,d TTI K,25,50,50
+tti,shared,fullrmse,50,d TTI K,26,50,50
+tti,shared,fullrmse,50,d TTI K,27,50,50
+tti,shared,fullrmse,50,d TTI K,28,50,50
+tti,shared,fullrmse,50,d TTI Keys,19,50,50
+tti,shared,fullrmse,50,d TTI Keys,20,50,50
+tti,shared,fullrmse,50,d TTI Keys,21,50,50
+tti,shared,fullrmse,50,d TTI Keys,22,50,50
+tti,shared,fullrmse,50,d TTI Keys,23,50,50
+tti,shared,fullrmse,50,d TTI Keys,24,50,50
+tti,shared,fullrmse,50,d TTI Keys,25,50,50
+tti,shared,fullrmse,50,d TTI Keys,26,50,50
+tti,shared,fullrmse,50,d TTI Keys,27,50,50
+tti,shared,fullrmse,50,d TTI Keys,28,50,50
+tti,shared,fullrmse,50,dd TTI B3,19,50,50
+tti,shared,fullrmse,50,dd TTI B3,20,50,50
+tti,shared,fullrmse,50,dd TTI B3,21,50,50
+tti,shared,fullrmse,50,dd TTI B3,22,50,50
+tti,shared,fullrmse,50,dd TTI B3,23,50,50
+tti,shared,fullrmse,50,dd TTI B3,24,50,50
+tti,shared,fullrmse,50,dd TTI B3,25,50,50
+tti,shared,fullrmse,50,dd TTI B3,26,50,50
+tti,shared,fullrmse,50,dd TTI B3,27,50,50
+tti,shared,fullrmse,50,dd TTI B3,28,50,50
+tti,shared,fullrmse,50,dd TTI K,19,50,50
+tti,shared,fullrmse,50,dd TTI K,20,50,50
+tti,shared,fullrmse,50,dd TTI K,21,50,50
+tti,shared,fullrmse,50,dd TTI K,22,50,50
+tti,shared,fullrmse,50,dd TTI K,23,50,50
+tti,shared,fullrmse,50,dd TTI K,24,50,50
+tti,shared,fullrmse,50,dd TTI K,25,50,50
+tti,shared,fullrmse,50,dd TTI K,26,50,50
+tti,shared,fullrmse,50,dd TTI K,27,50,50
+tti,shared,fullrmse,50,dd TTI K,28,50,50
+tti,shared,fullrmse,50,dd TTI Keys,19,50,50
+tti,shared,fullrmse,50,dd TTI Keys,20,50,50
+tti,shared,fullrmse,50,dd TTI Keys,21,50,50
+tti,shared,fullrmse,50,dd TTI Keys,22,50,50
+tti,shared,fullrmse,50,dd TTI Keys,23,50,50
+tti,shared,fullrmse,50,dd TTI Keys,24,50,50
+tti,shared,fullrmse,50,dd TTI Keys,25,50,50
+tti,shared,fullrmse,50,dd TTI Keys,26,50,50
+tti,shared,fullrmse,50,dd TTI Keys,27,50,50
+tti,shared,fullrmse,50,dd TTI Keys,28,50,50
+maxvol,hard,fullrmse,50,cross,19,50,50
+maxvol,hard,fullrmse,50,cross,20,50,50
+maxvol,hard,fullrmse,50,cross,21,50,50
+maxvol,hard,fullrmse,50,cross,22,50,50
+maxvol,hard,fullrmse,50,cross,23,50,50
+maxvol,hard,fullrmse,50,cross,24,50,50
+maxvol,hard,fullrmse,50,cross,25,50,50
+maxvol,hard,fullrmse,50,cross,26,50,50
+maxvol,hard,fullrmse,50,cross,27,50,50
+maxvol,hard,fullrmse,50,cross,28,50,50
+maxvol,hard,fullrmse,50,d cross,19,50,50
+maxvol,hard,fullrmse,50,d cross,20,50,50
+maxvol,hard,fullrmse,50,d cross,21,50,50
+maxvol,hard,fullrmse,50,d cross,22,50,50
+maxvol,hard,fullrmse,50,d cross,23,50,50
+maxvol,hard,fullrmse,50,d cross,24,50,50
+maxvol,hard,fullrmse,50,d cross,25,50,50
+maxvol,hard,fullrmse,50,d cross,26,50,50
+maxvol,hard,fullrmse,50,d cross,27,50,50
+maxvol,hard,fullrmse,50,d cross,28,50,50
+maxvol,hard,fullrmse,50,dd cross,19,50,50
+maxvol,hard,fullrmse,50,dd cross,20,50,50
+maxvol,hard,fullrmse,50,dd cross,21,50,50
+maxvol,hard,fullrmse,50,dd cross,22,50,50
+maxvol,hard,fullrmse,50,dd cross,23,50,50
+maxvol,hard,fullrmse,50,dd cross,24,50,50
+maxvol,hard,fullrmse,50,dd cross,25,50,50
+maxvol,hard,fullrmse,50,dd cross,26,50,50
+maxvol,hard,fullrmse,50,dd cross,27,50,50
+maxvol,hard,fullrmse,50,dd cross,28,50,50
+prrlu,hard,fullrmse,50,cross,19,50,27
+prrlu,hard,fullrmse,50,cross,20,50,30
+prrlu,hard,fullrmse,50,cross,21,50,35
+prrlu,hard,fullrmse,50,cross,22,50,48
+prrlu,hard,fullrmse,50,cross,23,50,46
+prrlu,hard,fullrmse,50,cross,24,50,49
+prrlu,hard,fullrmse,50,cross,25,50,50
+prrlu,hard,fullrmse,50,cross,26,50,50
+prrlu,hard,fullrmse,50,cross,27,50,49
+prrlu,hard,fullrmse,50,cross,28,50,50
+prrlu,hard,fullrmse,50,d cross,19,50,50
+prrlu,hard,fullrmse,50,d cross,20,50,50
+prrlu,hard,fullrmse,50,d cross,21,50,50
+prrlu,hard,fullrmse,50,d cross,22,50,50
+prrlu,hard,fullrmse,50,d cross,23,50,50
+prrlu,hard,fullrmse,50,d cross,24,50,50
+prrlu,hard,fullrmse,50,d cross,25,50,50
+prrlu,hard,fullrmse,50,d cross,26,50,50
+prrlu,hard,fullrmse,50,d cross,27,50,50
+prrlu,hard,fullrmse,50,d cross,28,50,50
+prrlu,hard,fullrmse,50,dd cross,19,50,50
+prrlu,hard,fullrmse,50,dd cross,20,50,50
+prrlu,hard,fullrmse,50,dd cross,21,50,50
+prrlu,hard,fullrmse,50,dd cross,22,50,50
+prrlu,hard,fullrmse,50,dd cross,23,50,50
+prrlu,hard,fullrmse,50,dd cross,24,50,50
+prrlu,hard,fullrmse,50,dd cross,25,50,50
+prrlu,hard,fullrmse,50,dd cross,26,50,50
+prrlu,hard,fullrmse,50,dd cross,27,50,50
+prrlu,hard,fullrmse,50,dd cross,28,50,50
+maxvol,loose,fullrmse,50,cross,19,50,50
+maxvol,loose,fullrmse,50,cross,20,50,50
+maxvol,loose,fullrmse,50,cross,21,50,50
+maxvol,loose,fullrmse,50,cross,22,50,50
+maxvol,loose,fullrmse,50,cross,23,50,50
+maxvol,loose,fullrmse,50,cross,24,50,50
+maxvol,loose,fullrmse,50,cross,25,50,50
+maxvol,loose,fullrmse,50,cross,26,50,50
+maxvol,loose,fullrmse,50,cross,27,50,50
+maxvol,loose,fullrmse,50,cross,28,50,50
+maxvol,loose,fullrmse,50,d cross,19,50,50
+maxvol,loose,fullrmse,50,d cross,20,50,50
+maxvol,loose,fullrmse,50,d cross,21,50,50
+maxvol,loose,fullrmse,50,d cross,22,50,50
+maxvol,loose,fullrmse,50,d cross,23,50,50
+maxvol,loose,fullrmse,50,d cross,24,50,50
+maxvol,loose,fullrmse,50,d cross,25,50,50
+maxvol,loose,fullrmse,50,d cross,26,50,50
+maxvol,loose,fullrmse,50,d cross,27,50,50
+maxvol,loose,fullrmse,50,d cross,28,50,50
+maxvol,loose,fullrmse,50,dd cross,19,50,50
+maxvol,loose,fullrmse,50,dd cross,20,50,50
+maxvol,loose,fullrmse,50,dd cross,21,50,50
+maxvol,loose,fullrmse,50,dd cross,22,50,50
+maxvol,loose,fullrmse,50,dd cross,23,50,50
+maxvol,loose,fullrmse,50,dd cross,24,50,50
+maxvol,loose,fullrmse,50,dd cross,25,50,50
+maxvol,loose,fullrmse,50,dd cross,26,50,50
+maxvol,loose,fullrmse,50,dd cross,27,50,50
+maxvol,loose,fullrmse,50,dd cross,28,50,50
+prrlu,loose,fullrmse,50,cross,19,50,39
+prrlu,loose,fullrmse,50,cross,20,50,47
+prrlu,loose,fullrmse,50,cross,21,50,47
+prrlu,loose,fullrmse,50,cross,22,50,49
+prrlu,loose,fullrmse,50,cross,23,50,50
+prrlu,loose,fullrmse,50,cross,24,50,50
+prrlu,loose,fullrmse,50,cross,25,50,50
+prrlu,loose,fullrmse,50,cross,26,50,50
+prrlu,loose,fullrmse,50,cross,27,50,49
+prrlu,loose,fullrmse,50,cross,28,50,50
+prrlu,loose,fullrmse,50,d cross,19,50,50
+prrlu,loose,fullrmse,50,d cross,20,50,50
+prrlu,loose,fullrmse,50,d cross,21,50,50
+prrlu,loose,fullrmse,50,d cross,22,50,50
+prrlu,loose,fullrmse,50,d cross,23,50,50
+prrlu,loose,fullrmse,50,d cross,24,50,50
+prrlu,loose,fullrmse,50,d cross,25,50,50
+prrlu,loose,fullrmse,50,d cross,26,50,50
+prrlu,loose,fullrmse,50,d cross,27,50,50
+prrlu,loose,fullrmse,50,d cross,28,50,50
+prrlu,loose,fullrmse,50,dd cross,19,50,50
+prrlu,loose,fullrmse,50,dd cross,20,50,50
+prrlu,loose,fullrmse,50,dd cross,21,50,50
+prrlu,loose,fullrmse,50,dd cross,22,50,50
+prrlu,loose,fullrmse,50,dd cross,23,50,50
+prrlu,loose,fullrmse,50,dd cross,24,50,50
+prrlu,loose,fullrmse,50,dd cross,25,50,50
+prrlu,loose,fullrmse,50,dd cross,26,50,50
+prrlu,loose,fullrmse,50,dd cross,27,50,50
+prrlu,loose,fullrmse,50,dd cross,28,50,50
+tti,shared,sampled,20,TTI B3,19,20,20
+tti,shared,sampled,20,TTI B3,20,20,20
+tti,shared,sampled,20,TTI B3,21,20,20
+tti,shared,sampled,20,TTI B3,22,20,20
+tti,shared,sampled,20,TTI B3,23,20,20
+tti,shared,sampled,20,TTI B3,24,20,20
+tti,shared,sampled,20,TTI B3,25,20,20
+tti,shared,sampled,20,TTI B3,26,20,20
+tti,shared,sampled,20,TTI B3,27,20,20
+tti,shared,sampled,20,TTI B3,28,20,20
+tti,shared,sampled,20,TTI K,19,20,20
+tti,shared,sampled,20,TTI K,20,20,20
+tti,shared,sampled,20,TTI K,21,20,20
+tti,shared,sampled,20,TTI K,22,20,20
+tti,shared,sampled,20,TTI K,23,20,20
+tti,shared,sampled,20,TTI K,24,20,20
+tti,shared,sampled,20,TTI K,25,20,20
+tti,shared,sampled,20,TTI K,26,20,20
+tti,shared,sampled,20,TTI K,27,20,20
+tti,shared,sampled,20,TTI K,28,20,20
+tti,shared,sampled,20,TTI Keys,19,20,20
+tti,shared,sampled,20,TTI Keys,20,20,20
+tti,shared,sampled,20,TTI Keys,21,20,20
+tti,shared,sampled,20,TTI Keys,22,20,20
+tti,shared,sampled,20,TTI Keys,23,20,20
+tti,shared,sampled,20,TTI Keys,24,20,20
+tti,shared,sampled,20,TTI Keys,25,20,20
+tti,shared,sampled,20,TTI Keys,26,20,20
+tti,shared,sampled,20,TTI Keys,27,20,20
+tti,shared,sampled,20,TTI Keys,28,20,20
+tti,shared,sampled,20,d TTI B3,19,20,20
+tti,shared,sampled,20,d TTI B3,20,20,20
+tti,shared,sampled,20,d TTI B3,21,20,20
+tti,shared,sampled,20,d TTI B3,22,20,20
+tti,shared,sampled,20,d TTI B3,23,20,20
+tti,shared,sampled,20,d TTI B3,24,20,20
+tti,shared,sampled,20,d TTI B3,25,20,20
+tti,shared,sampled,20,d TTI B3,26,20,20
+tti,shared,sampled,20,d TTI B3,27,20,20
+tti,shared,sampled,20,d TTI B3,28,20,20
+tti,shared,sampled,20,d TTI K,19,20,20
+tti,shared,sampled,20,d TTI K,20,20,20
+tti,shared,sampled,20,d TTI K,21,20,20
+tti,shared,sampled,20,d TTI K,22,20,20
+tti,shared,sampled,20,d TTI K,23,20,20
+tti,shared,sampled,20,d TTI K,24,20,20
+tti,shared,sampled,20,d TTI K,25,20,20
+tti,shared,sampled,20,d TTI K,26,20,20
+tti,shared,sampled,20,d TTI K,27,20,20
+tti,shared,sampled,20,d TTI K,28,20,20
+tti,shared,sampled,20,d TTI Keys,19,20,20
+tti,shared,sampled,20,d TTI Keys,20,20,20
+tti,shared,sampled,20,d TTI Keys,21,20,20
+tti,shared,sampled,20,d TTI Keys,22,20,20
+tti,shared,sampled,20,d TTI Keys,23,20,20
+tti,shared,sampled,20,d TTI Keys,24,20,20
+tti,shared,sampled,20,d TTI Keys,25,20,20
+tti,shared,sampled,20,d TTI Keys,26,20,20
+tti,shared,sampled,20,d TTI Keys,27,20,20
+tti,shared,sampled,20,d TTI Keys,28,20,20
+tti,shared,sampled,20,dd TTI B3,19,20,20
+tti,shared,sampled,20,dd TTI B3,20,20,20
+tti,shared,sampled,20,dd TTI B3,21,20,20
+tti,shared,sampled,20,dd TTI B3,22,20,20
+tti,shared,sampled,20,dd TTI B3,23,20,20
+tti,shared,sampled,20,dd TTI B3,24,20,20
+tti,shared,sampled,20,dd TTI B3,25,20,20
+tti,shared,sampled,20,dd TTI B3,26,20,20
+tti,shared,sampled,20,dd TTI B3,27,20,20
+tti,shared,sampled,20,dd TTI B3,28,20,20
+tti,shared,sampled,20,dd TTI K,19,20,20
+tti,shared,sampled,20,dd TTI K,20,20,20
+tti,shared,sampled,20,dd TTI K,21,20,20
+tti,shared,sampled,20,dd TTI K,22,20,20
+tti,shared,sampled,20,dd TTI K,23,20,20
+tti,shared,sampled,20,dd TTI K,24,20,20
+tti,shared,sampled,20,dd TTI K,25,20,20
+tti,shared,sampled,20,dd TTI K,26,20,20
+tti,shared,sampled,20,dd TTI K,27,20,20
+tti,shared,sampled,20,dd TTI K,28,20,20
+tti,shared,sampled,20,dd TTI Keys,19,20,20
+tti,shared,sampled,20,dd TTI Keys,20,20,20
+tti,shared,sampled,20,dd TTI Keys,21,20,20
+tti,shared,sampled,20,dd TTI Keys,22,20,20
+tti,shared,sampled,20,dd TTI Keys,23,20,20
+tti,shared,sampled,20,dd TTI Keys,24,20,20
+tti,shared,sampled,20,dd TTI Keys,25,20,20
+tti,shared,sampled,20,dd TTI Keys,26,20,20
+tti,shared,sampled,20,dd TTI Keys,27,20,20
+tti,shared,sampled,20,dd TTI Keys,28,20,20
+maxvol,hard,sampled,20,cross,19,20,20
+maxvol,hard,sampled,20,cross,20,20,20
+maxvol,hard,sampled,20,cross,21,20,20
+maxvol,hard,sampled,20,cross,22,20,20
+maxvol,hard,sampled,20,cross,23,20,20
+maxvol,hard,sampled,20,cross,24,20,20
+maxvol,hard,sampled,20,cross,25,20,20
+maxvol,hard,sampled,20,cross,26,20,20
+maxvol,hard,sampled,20,cross,27,20,20
+maxvol,hard,sampled,20,cross,28,20,20
+maxvol,hard,sampled,20,d cross,19,20,20
+maxvol,hard,sampled,20,d cross,20,20,20
+maxvol,hard,sampled,20,d cross,21,20,20
+maxvol,hard,sampled,20,d cross,22,20,20
+maxvol,hard,sampled,20,d cross,23,20,20
+maxvol,hard,sampled,20,d cross,24,20,20
+maxvol,hard,sampled,20,d cross,25,20,20
+maxvol,hard,sampled,20,d cross,26,20,20
+maxvol,hard,sampled,20,d cross,27,20,20
+maxvol,hard,sampled,20,d cross,28,20,20
+maxvol,hard,sampled,20,dd cross,19,20,20
+maxvol,hard,sampled,20,dd cross,20,20,20
+maxvol,hard,sampled,20,dd cross,21,20,20
+maxvol,hard,sampled,20,dd cross,22,20,20
+maxvol,hard,sampled,20,dd cross,23,20,20
+maxvol,hard,sampled,20,dd cross,24,20,20
+maxvol,hard,sampled,20,dd cross,25,20,20
+maxvol,hard,sampled,20,dd cross,26,20,20
+maxvol,hard,sampled,20,dd cross,27,20,20
+maxvol,hard,sampled,20,dd cross,28,20,20
+prrlu,hard,sampled,20,cross,19,20,10
+prrlu,hard,sampled,20,cross,20,20,11
+prrlu,hard,sampled,20,cross,21,20,13
+prrlu,hard,sampled,20,cross,22,20,19
+prrlu,hard,sampled,20,cross,23,20,18
+prrlu,hard,sampled,20,cross,24,20,20
+prrlu,hard,sampled,20,cross,25,20,20
+prrlu,hard,sampled,20,cross,26,20,20
+prrlu,hard,sampled,20,cross,27,20,20
+prrlu,hard,sampled,20,cross,28,20,20
+prrlu,hard,sampled,20,d cross,19,20,20
+prrlu,hard,sampled,20,d cross,20,20,20
+prrlu,hard,sampled,20,d cross,21,20,20
+prrlu,hard,sampled,20,d cross,22,20,20
+prrlu,hard,sampled,20,d cross,23,20,20
+prrlu,hard,sampled,20,d cross,24,20,20
+prrlu,hard,sampled,20,d cross,25,20,20
+prrlu,hard,sampled,20,d cross,26,20,20
+prrlu,hard,sampled,20,d cross,27,20,20
+prrlu,hard,sampled,20,d cross,28,20,20
+prrlu,hard,sampled,20,dd cross,19,20,20
+prrlu,hard,sampled,20,dd cross,20,20,20
+prrlu,hard,sampled,20,dd cross,21,20,20
+prrlu,hard,sampled,20,dd cross,22,20,20
+prrlu,hard,sampled,20,dd cross,23,20,20
+prrlu,hard,sampled,20,dd cross,24,20,20
+prrlu,hard,sampled,20,dd cross,25,20,20
+prrlu,hard,sampled,20,dd cross,26,20,20
+prrlu,hard,sampled,20,dd cross,27,20,20
+prrlu,hard,sampled,20,dd cross,28,20,20
+maxvol,loose,sampled,20,cross,19,20,20
+maxvol,loose,sampled,20,cross,20,20,20
+maxvol,loose,sampled,20,cross,21,20,20
+maxvol,loose,sampled,20,cross,22,20,20
+maxvol,loose,sampled,20,cross,23,20,20
+maxvol,loose,sampled,20,cross,24,20,20
+maxvol,loose,sampled,20,cross,25,20,20
+maxvol,loose,sampled,20,cross,26,20,20
+maxvol,loose,sampled,20,cross,27,20,20
+maxvol,loose,sampled,20,cross,28,20,20
+maxvol,loose,sampled,20,d cross,19,20,20
+maxvol,loose,sampled,20,d cross,20,20,20
+maxvol,loose,sampled,20,d cross,21,20,20
+maxvol,loose,sampled,20,d cross,22,20,20
+maxvol,loose,sampled,20,d cross,23,20,20
+maxvol,loose,sampled,20,d cross,24,20,20
+maxvol,loose,sampled,20,d cross,25,20,20
+maxvol,loose,sampled,20,d cross,26,20,20
+maxvol,loose,sampled,20,d cross,27,20,20
+maxvol,loose,sampled,20,d cross,28,20,20
+maxvol,loose,sampled,20,dd cross,19,20,20
+maxvol,loose,sampled,20,dd cross,20,20,20
+maxvol,loose,sampled,20,dd cross,21,20,20
+maxvol,loose,sampled,20,dd cross,22,20,20
+maxvol,loose,sampled,20,dd cross,23,20,20
+maxvol,loose,sampled,20,dd cross,24,20,20
+maxvol,loose,sampled,20,dd cross,25,20,20
+maxvol,loose,sampled,20,dd cross,26,20,20
+maxvol,loose,sampled,20,dd cross,27,20,20
+maxvol,loose,sampled,20,dd cross,28,20,20
+prrlu,loose,sampled,20,cross,19,20,15
+prrlu,loose,sampled,20,cross,20,20,18
+prrlu,loose,sampled,20,cross,21,20,19
+prrlu,loose,sampled,20,cross,22,20,19
+prrlu,loose,sampled,20,cross,23,20,20
+prrlu,loose,sampled,20,cross,24,20,20
+prrlu,loose,sampled,20,cross,25,20,20
+prrlu,loose,sampled,20,cross,26,20,20
+prrlu,loose,sampled,20,cross,27,20,20
+prrlu,loose,sampled,20,cross,28,20,20
+prrlu,loose,sampled,20,d cross,19,20,20
+prrlu,loose,sampled,20,d cross,20,20,20
+prrlu,loose,sampled,20,d cross,21,20,20
+prrlu,loose,sampled,20,d cross,22,20,20
+prrlu,loose,sampled,20,d cross,23,20,20
+prrlu,loose,sampled,20,d cross,24,20,20
+prrlu,loose,sampled,20,d cross,25,20,20
+prrlu,loose,sampled,20,d cross,26,20,20
+prrlu,loose,sampled,20,d cross,27,20,20
+prrlu,loose,sampled,20,d cross,28,20,20
+prrlu,loose,sampled,20,dd cross,19,20,20
+prrlu,loose,sampled,20,dd cross,20,20,20
+prrlu,loose,sampled,20,dd cross,21,20,20
+prrlu,loose,sampled,20,dd cross,22,20,20
+prrlu,loose,sampled,20,dd cross,23,20,20
+prrlu,loose,sampled,20,dd cross,24,20,20
+prrlu,loose,sampled,20,dd cross,25,20,20
+prrlu,loose,sampled,20,dd cross,26,20,20
+prrlu,loose,sampled,20,dd cross,27,20,20
+prrlu,loose,sampled,20,dd cross,28,20,20

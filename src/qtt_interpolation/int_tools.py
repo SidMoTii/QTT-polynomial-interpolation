@@ -63,7 +63,10 @@ def qtt_skcubic2d(mps, fscale,f_boundary, eps = 1e-15, order = 1, p_derivative =
         delta2 = dmps(2**ni -2,ni) + 3*dmps(2**ni -1,ni)
         delta2e = tntt.kron(delta2,onesf)
     
-        if boundary == 'lineare':
+        if boundary == 'quadratic':
+            # Keep the quadratic ghost extrapolation initialized above.
+            pass
+        elif boundary == 'lineare':
             Om10 = smm10 + 2*dmpo(0,0,ni) - dmpo(0,1,ni) 
             O20 = sm20 - dmpo(2**ni-1,2**ni-1,ni) 
             delta2 = dmps(2**ni -2,ni) + 2*dmps(2**ni -1,ni)
@@ -2094,11 +2097,70 @@ def compute_flatness_p(u, max_sep, L):
     return seps, flats
 
 
-def qtt_I_1D(mps, fscale,f_boundary, eps = 1e-15, order = 1, p_derivative = 0,boundary = 'lineare'):
+def qtt_I_1D(mps, fscale,f_boundary, eps = 1e-15, order = 1, p_derivative = 0,boundary = 'lineare', boundary_correction='quadratic'):
+    """Construct a cubic-kernel QTT and its local-coordinate derivatives.
+
+    For Keys' cubic (order=1, a=-1/2) and the unfiltered cubic B-spline
+    (order=2), boundary='periodic_corrected' builds a periodic interior and
+    replaces the three cells affected by circular wrapping. boundary_correction
+    selects the replacement closure (quadratic by default, matching the original
+    benchmark). Keys' corrected kernel currently uses the quadratic closure;
+    cubic/quartic closures are also available for the B-spline.
+    Construction and replacement operate entirely on TT cores.
+    """
 
     
     ni = len(mps.N)
     nc = fscale - ni 
+
+    if boundary == 'periodic_corrected':
+        if order not in (1, 2):
+            raise ValueError('periodic_corrected requires order=1 or order=2')
+        if nc < 1:
+            raise ValueError('fscale must be larger than the coarse QTT scale')
+        if boundary_correction not in (
+                'quadratic', 'cubic', 'quartic', 'optimized', 'linear',
+                'lineare', 'mirror', 'clamped'):
+            raise ValueError('unsupported boundary_correction')
+        if order == 1 and boundary_correction != 'quadratic':
+            raise ValueError("Keys' periodic correction requires a quadratic closure")
+        periodic = qtt_I_1D(
+            mps, fscale, f_boundary, eps=eps, order=order,
+            p_derivative=p_derivative, boundary='periodic')
+        replacement = qtt_I_1D(
+            mps, fscale, f_boundary, eps=eps, order=order,
+            p_derivative=p_derivative, boundary=boundary_correction)
+        n = 2**ni
+        boundary_cells = sorted({0, n-2, n-1})
+        boundary_coarse = dmps(boundary_cells[0], ni)
+        for cell in boundary_cells[1:]:
+            boundary_coarse = boundary_coarse + dmps(cell, ni)
+        boundary_mask = tntt.kron(
+            boundary_coarse, tntt.ones([2]*nc)).round(eps)
+        interior_mask = (tntt.ones([2]*fscale) - boundary_mask).round(eps)
+        return (
+            periodic*interior_mask + replacement*boundary_mask).round(eps)
+
+    if boundary == 'periodic_optimized':
+        if order != 2:
+            raise ValueError(
+                "periodic_optimized is defined for the unfiltered order=2 kernel")
+        n = 2**ni
+        periodic = qtt_I_1D(
+            mps, fscale, f_boundary, eps=eps, order=order,
+            p_derivative=p_derivative, boundary='periodic')
+        optimized = qtt_I_1D(
+            mps, fscale, f_boundary, eps=eps, order=order,
+            p_derivative=p_derivative, boundary='optimized')
+        boundary_cells = (0, n-2, n-1)
+        boundary_coarse = dmps(boundary_cells[0], ni)
+        for cell in boundary_cells[1:]:
+            boundary_coarse = boundary_coarse + dmps(cell, ni)
+        boundary_mask = tntt.kron(
+            boundary_coarse, tntt.ones([2]*nc)).round(eps)
+        interior_mask = (tntt.ones([2]*fscale) - boundary_mask).round(eps)
+        return (
+            periodic*interior_mask + optimized*boundary_mask).round(eps)
 
     sm10 = R_qtt( 2**ni -1, ni)
     sm20 = R_qtt( 2**ni -2, ni)
@@ -2134,7 +2196,54 @@ def qtt_I_1D(mps, fscale,f_boundary, eps = 1e-15, order = 1, p_derivative = 0,bo
         delta2 = dmps(2**ni -2,ni) + 3*dmps(2**ni -1,ni)
 
     
-        if boundary == 'lineare':
+        if boundary == 'quadratic':
+            # Keep the three-point quadratic extrapolation initialized above.
+            pass
+        elif boundary == 'optimized':
+            if 2**ni < 6:
+                raise ValueError(
+                    'optimized extrapolation requires at least six coarse samples')
+            # Six-sample closure optimized for the unfiltered cubic B-spline.
+            Om10 = (smm10
+                    + (151*dmpo(0, 0, ni) - 215*dmpo(0, 1, ni)
+                       + 70*dmpo(0, 2, ni) + 110*dmpo(0, 3, ni)
+                       - 109*dmpo(0, 4, ni) + 29*dmpo(0, 5, ni))/36.0)
+            O20 = (sm20
+                   + (-215*dmpo(2**ni-1, 2**ni-1, ni)
+                      + 70*dmpo(2**ni-1, 2**ni-2, ni)
+                      + 110*dmpo(2**ni-1, 2**ni-3, ni)
+                      - 109*dmpo(2**ni-1, 2**ni-4, ni)
+                      + 29*dmpo(2**ni-1, 2**ni-5, ni))/36.0)
+            delta2 = (dmps(2**ni-2, ni)
+                      + (151.0/36.0)*dmps(2**ni-1, ni))
+        elif boundary == 'periodic':
+            # Circular closure for the four taps f[i-1], ..., f[i+2].
+            Om10 = smm10 + dmpo(0, 2**ni-1, ni)
+            sm10 = sm10 + dmpo(2**ni-1, 0, ni)
+            O20 = (sm20 + dmpo(2**ni-2, 0, ni)
+                   + dmpo(2**ni-1, 1, ni))
+            delta = 0.0 * delta
+            delta2 = 0.0 * dmps(2**ni-1, ni)
+        elif boundary == 'cubic':
+            Om10 = (smm10 + 4*dmpo(0, 0, ni) - 6*dmpo(0, 1, ni)
+                    + 4*dmpo(0, 2, ni) - dmpo(0, 3, ni))
+            O20 = (sm20 - 6*dmpo(2**ni-1, 2**ni-1, ni)
+                   + 4*dmpo(2**ni-1, 2**ni-2, ni)
+                   - dmpo(2**ni-1, 2**ni-3, ni))
+            delta2 = dmps(2**ni-2, ni) + 4*dmps(2**ni-1, ni)
+        elif boundary == 'quartic':
+            if 2**ni < 5:
+                raise ValueError(
+                    'quartic extrapolation requires at least five coarse samples')
+            Om10 = (smm10 + 5*dmpo(0, 0, ni) - 10*dmpo(0, 1, ni)
+                    + 10*dmpo(0, 2, ni) - 5*dmpo(0, 3, ni)
+                    + dmpo(0, 4, ni))
+            O20 = (sm20 - 10*dmpo(2**ni-1, 2**ni-1, ni)
+                   + 10*dmpo(2**ni-1, 2**ni-2, ni)
+                   - 5*dmpo(2**ni-1, 2**ni-3, ni)
+                   + dmpo(2**ni-1, 2**ni-4, ni))
+            delta2 = dmps(2**ni-2, ni) + 5*dmps(2**ni-1, ni)
+        elif boundary in ('linear', 'lineare'):
             Om10 = smm10 + 2*dmpo(0,0,ni) - dmpo(0,1,ni) 
             O20 = sm20 - dmpo(2**ni-1,2**ni-1,ni) 
             delta2 = dmps(2**ni -2,ni) + 2*dmps(2**ni -1,ni)
@@ -2148,6 +2257,15 @@ def qtt_I_1D(mps, fscale,f_boundary, eps = 1e-15, order = 1, p_derivative = 0,bo
             delta2 = dmps(2**ni -2,ni) + dmps(2**ni -1,ni)
     
 
+    if order == 1 and boundary == 'periodic':
+        # Keys' kernel has the same four offsets as the unfiltered B-spline.
+        Om10 = smm10 + dmpo(0, 2**ni-1, ni)
+        sm10 = sm10 + dmpo(2**ni-1, 0, ni)
+        O20 = (sm20 + dmpo(2**ni-2, 0, ni)
+               + dmpo(2**ni-1, 1, ni))
+        delta = 0.0 * delta
+        delta2 = 0.0 * dmps(2**ni-1, ni)
+
     corner = f_boundary*delta
     corner2 = f_boundary*delta2
 
@@ -2158,3 +2276,556 @@ def qtt_I_1D(mps, fscale,f_boundary, eps = 1e-15, order = 1, p_derivative = 0,bo
     f_kcs = f_kcs.round(eps)
 
     return f_kcs
+
+
+def qtt_I_1D_6tap(mps, fscale, f_boundary, eps=1e-15,
+                   p_derivative=0, boundary='cubic'):
+    """Interpolate a 1D QTT with the symmetric compact six-tap kernel.
+
+    For ``x/h = i + u`` with ``0 <= u < 1``, the six polynomial weights
+    multiply the samples ``f[i-2], ..., f[i+3]``.  The kernel is
+
+    .. math::
+
+        K(t) = \begin{cases}
+        (15 - 27t^2 + 14t^3)/18, & 0 \leq t < 1,\\
+        (69 - 117t + 63t^2 - 11t^3)/36, & 1 \leq t < 2,\\
+        -(3-t)^3/36, & 2 \leq t < 3,\\
+        0, & t \geq 3.
+        \end{cases}
+
+    The returned derivatives are with respect to the local cell coordinate
+    ``u``.  As for :func:`qtt_I_1D`, multiply derivative order ``q`` by
+    ``(2**len(mps.N))**q`` to obtain derivatives with respect to ``x`` on
+    ``[0, 1]``.
+
+    Args:
+        mps: Coarse QTT samples on ``[0, 1)``.
+        fscale: Number of QTT modes at the target resolution.
+        f_boundary: Function value at the right endpoint ``x=1``.
+        eps: TT rounding tolerance.
+        p_derivative: Polynomial derivative order (0, 1, or 2).
+        boundary: ``'cubic'`` (default), ``'quartic'``, ``'optimized'``, or
+            ``'linear'`` ghost extrapolation; ``'periodic'`` applies circular
+            wrapping and ignores ``f_boundary``. ``'periodic_corrected'`` and
+            ``'periodic_optimized'`` use a periodic interior and replace its
+            five affected boundary cells with the cubic or optimized closure.
+    """
+    ni = len(mps.N)
+    nc = fscale - ni
+    n = 2**ni
+    if nc < 1:
+        raise ValueError('fscale must be larger than the coarse QTT scale')
+    if ni < 2:
+        raise ValueError('the six-tap kernel requires at least four coarse samples')
+    if p_derivative not in (0, 1, 2):
+        raise ValueError('p_derivative must be 0, 1, or 2')
+    if boundary == 'lineare':
+        boundary = 'linear'
+    if boundary not in (
+            'cubic', 'quartic', 'optimized', 'linear', 'periodic',
+            'periodic_corrected', 'periodic_optimized'):
+        raise ValueError(
+            "boundary must be 'cubic', 'quartic', 'optimized', 'linear', "
+            "'periodic', 'periodic_corrected', or 'periodic_optimized'")
+    if boundary == 'quartic' and n < 5:
+        raise ValueError('quartic extrapolation requires at least five coarse samples')
+    if boundary == 'optimized' and n < 6:
+        raise ValueError('optimized extrapolation requires at least six coarse samples')
+
+    if boundary in ('periodic_corrected', 'periodic_optimized'):
+        periodic = qtt_I_1D_6tap(
+            mps, fscale, f_boundary, eps=eps,
+            p_derivative=p_derivative, boundary='periodic')
+        closure_name = ('cubic' if boundary == 'periodic_corrected'
+                        else 'optimized')
+        closure = qtt_I_1D_6tap(
+            mps, fscale, f_boundary, eps=eps,
+            p_derivative=p_derivative, boundary=closure_name)
+
+        # Only these coarse cells refer to wrapped/ghost samples for offsets
+        # -2, ..., +3.  Select rather than subtract the seam contribution so
+        # the large periodic jump never cancels against a boundary correction.
+        boundary_cells = sorted({0, 1, n-3, n-2, n-1})
+        boundary_coarse = dmps(boundary_cells[0], ni)
+        for cell in boundary_cells[1:]:
+            boundary_coarse = boundary_coarse + dmps(cell, ni)
+        boundary_mask = tntt.kron(
+            boundary_coarse, tntt.ones([2]*nc)).round(eps)
+        interior_mask = (
+            tntt.ones([2]*fscale) - boundary_mask).round(eps)
+        return (
+            periodic*interior_mask + closure*boundary_mask).round(eps)
+
+    # Shifted weights for offsets -2, -1, 0, 1, 2, 3.  Each row stores
+    # coefficients in ascending monomial order [1, u, u^2, u^3].
+    shifted_coefficients = tn.tensor([
+        [-1,   3,  -3,   1],
+        [ 4, -24,  30, -11],
+        [30,   0, -54,  28],
+        [ 4,  24,  30, -28],
+        [-1,  -3,  -3,  11],
+        [ 0,   0,   0,  -1],
+    ], dtype=tn.float64) / 36.0
+
+    left1 = L_qtt(1, ni)
+    left2 = L_qtt(2, ni)
+    right1 = R_qtt(n - 1, ni)
+    right2 = R_qtt(n - 2, ni)
+    right3 = R_qtt(n - 3, ni)
+
+    if boundary == 'periodic':
+        # Circular shifts require no extrapolated values or endpoint sample.
+        op_m1 = left1 + dmpo(0, n-1, ni)
+        op_m2 = (left2 + dmpo(0, n-2, ni) + dmpo(1, n-1, ni))
+        op_p1 = right1 + dmpo(n-1, 0, ni)
+        op_p2 = (right2 + dmpo(n-2, 0, ni) + dmpo(n-1, 1, ni))
+        op_p3 = (right3 + dmpo(n-3, 0, ni) + dmpo(n-2, 1, ni)
+                 + dmpo(n-1, 2, ni))
+        tap_values = [
+            op_m2 @ mps,
+            op_m1 @ mps,
+            mps,
+            op_p1 @ mps,
+            op_p2 @ mps,
+            op_p3 @ mps,
+        ]
+    elif boundary == 'optimized':
+        # Six-sample closures optimized for this filtered cubic kernel.
+        # Row zero needs f[-2], row one needs f[-1]; reverse at the right.
+        op_m1 = (left1
+                 + (21*dmpo(0, 0, ni) - 30*dmpo(0, 1, ni)
+                    + 10*dmpo(0, 2, ni) + 15*dmpo(0, 3, ni)
+                    - 15*dmpo(0, 4, ni) + 4*dmpo(0, 5, ni))/5.0)
+        op_m2 = (left2
+                 + (34*dmpo(0, 0, ni) - 65*dmpo(0, 1, ni)
+                    + 25*dmpo(0, 2, ni) + 38*dmpo(0, 3, ni)
+                    - 40*dmpo(0, 4, ni) + 11*dmpo(0, 5, ni))/3.0
+                 + (21*dmpo(1, 0, ni) - 30*dmpo(1, 1, ni)
+                    + 10*dmpo(1, 2, ni) + 15*dmpo(1, 3, ni)
+                    - 15*dmpo(1, 4, ni) + 4*dmpo(1, 5, ni))/5.0)
+
+        op_p2 = (right2
+                 - 6*dmpo(n-1, n-1, ni) + 2*dmpo(n-1, n-2, ni)
+                 + 3*dmpo(n-1, n-3, ni) - 3*dmpo(n-1, n-4, ni)
+                 + (4.0/5.0)*dmpo(n-1, n-5, ni))
+        boundary_p2 = f_boundary * (
+            dmps(n-2, ni) + (21.0/5.0)*dmps(n-1, ni))
+
+        op_p3 = (right3
+                 - 6*dmpo(n-2, n-1, ni) + 2*dmpo(n-2, n-2, ni)
+                 + 3*dmpo(n-2, n-3, ni) - 3*dmpo(n-2, n-4, ni)
+                 + (4.0/5.0)*dmpo(n-2, n-5, ni)
+                 - (65.0/3.0)*dmpo(n-1, n-1, ni)
+                 + (25.0/3.0)*dmpo(n-1, n-2, ni)
+                 + (38.0/3.0)*dmpo(n-1, n-3, ni)
+                 - (40.0/3.0)*dmpo(n-1, n-4, ni)
+                 + (11.0/3.0)*dmpo(n-1, n-5, ni))
+        boundary_p3 = f_boundary * (
+            dmps(n-3, ni) + (21.0/5.0)*dmps(n-2, ni)
+            + (34.0/3.0)*dmps(n-1, ni))
+    elif boundary == 'quartic':
+        # Degree-four extrapolation from f[0:5].
+        # Row zero needs f[-2], while row one needs f[-1].
+        op_m1 = (left1 + 5*dmpo(0, 0, ni) - 10*dmpo(0, 1, ni)
+                 + 10*dmpo(0, 2, ni) - 5*dmpo(0, 3, ni)
+                 + dmpo(0, 4, ni))
+        op_m2 = (left2
+                 + 15*dmpo(0, 0, ni) - 40*dmpo(0, 1, ni)
+                 + 45*dmpo(0, 2, ni) - 24*dmpo(0, 3, ni)
+                 + 5*dmpo(0, 4, ni)
+                 + 5*dmpo(1, 0, ni) - 10*dmpo(1, 1, ni)
+                 + 10*dmpo(1, 2, ni) - 5*dmpo(1, 3, ni)
+                 + dmpo(1, 4, ni))
+
+        # Reverse the five-point closure at the right endpoint.  The supplied
+        # f_boundary is f[n], which is not stored in the coarse QTT.
+        op_p2 = (right2
+                 - 10*dmpo(n-1, n-1, ni) + 10*dmpo(n-1, n-2, ni)
+                 - 5*dmpo(n-1, n-3, ni) + dmpo(n-1, n-4, ni))
+        boundary_p2 = f_boundary * (dmps(n-2, ni) + 5*dmps(n-1, ni))
+
+        op_p3 = (right3
+                 - 10*dmpo(n-2, n-1, ni) + 10*dmpo(n-2, n-2, ni)
+                 - 5*dmpo(n-2, n-3, ni) + dmpo(n-2, n-4, ni)
+                 - 40*dmpo(n-1, n-1, ni) + 45*dmpo(n-1, n-2, ni)
+                 - 24*dmpo(n-1, n-3, ni) + 5*dmpo(n-1, n-4, ni))
+        boundary_p3 = f_boundary * (
+            dmps(n-3, ni) + 5*dmps(n-2, ni) + 15*dmps(n-1, ni))
+    elif boundary == 'cubic':
+        # Cubic extrapolation from f[0:4] gives f[-1] and f[-2].
+        op_m1 = (left1 + 4*dmpo(0, 0, ni) - 6*dmpo(0, 1, ni)
+                 + 4*dmpo(0, 2, ni) - dmpo(0, 3, ni))
+        op_m2 = (left2
+                 + 10*dmpo(0, 0, ni) - 20*dmpo(0, 1, ni)
+                 + 15*dmpo(0, 2, ni) - 4*dmpo(0, 3, ni)
+                 + 4*dmpo(1, 0, ni) - 6*dmpo(1, 1, ni)
+                 + 4*dmpo(1, 2, ni) - dmpo(1, 3, ni))
+
+        # At the right boundary f[n] is supplied explicitly.  Extrapolate
+        # f[n+1] and f[n+2] from f[n-3:n+1].
+        op_p2 = (right2
+                 - 6*dmpo(n-1, n-1, ni) + 4*dmpo(n-1, n-2, ni)
+                 - dmpo(n-1, n-3, ni))
+        boundary_p2 = f_boundary * (dmps(n-2, ni) + 4*dmps(n-1, ni))
+
+        op_p3 = (right3
+                 - 6*dmpo(n-2, n-1, ni) + 4*dmpo(n-2, n-2, ni)
+                 - dmpo(n-2, n-3, ni)
+                 - 20*dmpo(n-1, n-1, ni) + 15*dmpo(n-1, n-2, ni)
+                 - 4*dmpo(n-1, n-3, ni))
+        boundary_p3 = f_boundary * (
+            dmps(n-3, ni) + 4*dmps(n-2, ni) + 10*dmps(n-1, ni))
+    else:
+        # Linear ghost points preserve constants and affine functions.
+        op_m1 = left1 + 2*dmpo(0, 0, ni) - dmpo(0, 1, ni)
+        op_m2 = (left2 + 3*dmpo(0, 0, ni) - 2*dmpo(0, 1, ni)
+                 + 2*dmpo(1, 0, ni) - dmpo(1, 1, ni))
+        op_p2 = right2 - dmpo(n-1, n-1, ni)
+        boundary_p2 = f_boundary * (dmps(n-2, ni) + 2*dmps(n-1, ni))
+        op_p3 = (right3 - dmpo(n-2, n-1, ni)
+                 - 2*dmpo(n-1, n-1, ni))
+        boundary_p3 = f_boundary * (
+            dmps(n-3, ni) + 2*dmps(n-2, ni) + 3*dmps(n-1, ni))
+
+    if boundary != 'periodic':
+        tap_values = [
+            op_m2 @ mps,
+            op_m1 @ mps,
+            mps,
+            right1 @ mps + f_boundary*dmps(n-1, ni),
+            op_p2 @ mps + boundary_p2,
+            op_p3 @ mps + boundary_p3,
+        ]
+
+    derivative_coefficients = d_coeff_mat(
+        shifted_coefficients, p_derivative)
+    polynomials = [
+        tntt.TT(qtt_polynomial_cores(row, nc))
+        for row in derivative_coefficients
+    ]
+
+    interpolant = tntt.kron(tap_values[0], polynomials[0])
+    for tap, polynomial in zip(tap_values[1:], polynomials[1:]):
+        interpolant = interpolant + tntt.kron(tap, polynomial)
+    return interpolant.round(eps)
+
+
+def qtt_I_1D_prepare(mps, fscale, f_boundary, kernel='keys',
+                     boundary='quadratic'):
+    """Apply all kernel shift MPOs to one supplied coarse QTT.
+
+    Keys C1 cubic and unfiltered B3 use offsets -1, 0, 1, 2 with quadratic
+    ghosts.  Six-tap K uses offsets -2, -1, 0, 1, 2, 3 with cubic ghosts.
+    ``periodic_corrected`` is an alias for the corresponding ghost closure:
+    these MPOs already agree with the periodic shifts on interior cells.
+
+    This function neither rounds the individual shifts nor decomposes dense
+    values.  ``qtt_I_1D_round_coarse`` forms their labeled direct sum and rounds
+    that entire coarse block once, independently of all polynomial tails.
+    """
+    if kernel not in ('keys', 'bspline', 'six_tap'):
+        raise ValueError("kernel must be 'keys', 'bspline', or 'six_tap'")
+    closure = 'cubic' if kernel == 'six_tap' else 'quadratic'
+    if boundary not in (closure, 'periodic_corrected'):
+        raise ValueError(f"{kernel} requires boundary='{closure}'")
+    ni = len(mps.N)
+    nc = fscale - ni
+    n = 2**ni
+    if nc < 1:
+        raise ValueError('fscale must be larger than the coarse QTT scale')
+    if ni < 2 or mps.N != [2]*ni or mps.is_ttm:
+        raise ValueError('mps must be a coarse QTT vector with >= 2 binary modes')
+
+    left1 = L_qtt(1, ni)
+    right1 = R_qtt(n - 1, ni)
+    right2 = R_qtt(n - 2, ni)
+
+    if kernel in ('keys', 'bspline'):
+        # f[-1] = 3 f[0] - 3 f[1] + f[2].  At the right endpoint f[n]
+        # is supplied, so f[n+1] = 3 f[n] - 3 f[n-1] + f[n-2].
+        quadratic_m1 = (left1 + 3*dmpo(0, 0, ni) - 3*dmpo(0, 1, ni)
+                        + dmpo(0, 2, ni))
+        quadratic_p2 = (right2 - 3*dmpo(n-1, n-1, ni)
+                        + dmpo(n-1, n-2, ni))
+        taps = (
+            quadratic_m1 @ mps,
+            mps,
+            right1 @ mps + f_boundary*dmps(n-1, ni),
+            quadratic_p2 @ mps + f_boundary*(
+                dmps(n-2, ni) + 3*dmps(n-1, ni)),
+        )
+        return {
+            'kernel': kernel,
+            'boundary': closure,
+            'nc': nc,
+            'fscale': fscale,
+            'taps': taps,
+            'label_count': 4,
+            'coarse_rounded': False,
+        }
+
+    left2 = L_qtt(2, ni)
+    right3 = R_qtt(n - 3, ni)
+
+    # Cubic ghost extrapolation for the five boundary cells affected by the
+    # circular shifts.  These are identical to qtt_I_1D_6tap(..., 'cubic').
+    cubic_m1 = (left1 + 4*dmpo(0, 0, ni) - 6*dmpo(0, 1, ni)
+                + 4*dmpo(0, 2, ni) - dmpo(0, 3, ni))
+    cubic_m2 = (left2
+                + 10*dmpo(0, 0, ni) - 20*dmpo(0, 1, ni)
+                + 15*dmpo(0, 2, ni) - 4*dmpo(0, 3, ni)
+                + 4*dmpo(1, 0, ni) - 6*dmpo(1, 1, ni)
+                + 4*dmpo(1, 2, ni) - dmpo(1, 3, ni))
+    cubic_p2 = (right2
+                - 6*dmpo(n-1, n-1, ni) + 4*dmpo(n-1, n-2, ni)
+                - dmpo(n-1, n-3, ni))
+    cubic_p3 = (right3
+                - 6*dmpo(n-2, n-1, ni) + 4*dmpo(n-2, n-2, ni)
+                - dmpo(n-2, n-3, ni)
+                - 20*dmpo(n-1, n-1, ni) + 15*dmpo(n-1, n-2, ni)
+                - 4*dmpo(n-1, n-3, ni))
+    boundary_p2 = f_boundary * (
+        dmps(n-2, ni) + 4*dmps(n-1, ni))
+    boundary_p3 = f_boundary * (
+        dmps(n-3, ni) + 4*dmps(n-2, ni) + 10*dmps(n-1, ni))
+    cubic_taps = (
+        cubic_m2 @ mps,
+        cubic_m1 @ mps,
+        mps,
+        right1 @ mps + f_boundary*dmps(n-1, ni),
+        cubic_p2 @ mps + boundary_p2,
+        cubic_p3 @ mps + boundary_p3,
+    )
+
+    # The cubic operators agree with periodic shifts on every interior cell,
+    # and already replace wrapped entries with the required ghost samples.
+    # Applying full TT masks here would only inflate the intermediate ranks.
+    return {
+        'kernel': kernel,
+        'boundary': closure,
+        'nc': nc,
+        'fscale': fscale,
+        'taps': cubic_taps,
+        'label_count': 6,
+        'coarse_rounded': False,
+    }
+
+
+def qtt_I_1D_round_coarse(prepared, eps=1e-15):
+    """Round the sum of labeled MPO shifts as one coarse block TT.
+
+    The physical label is the final mode, so different shifts remain distinct
+    columns during compression rather than being summed before multiplication
+    by their polynomial weights.  The entire coarse block is rounded once.
+    """
+    taps = prepared['taps']
+    count = len(taps)
+    depth = len(taps[0].cores)
+    if count != prepared['label_count'] or any(
+            tap.N != taps[0].N for tap in taps):
+        raise ValueError('coarse TTs must share a shape and match the label count')
+    cores = []
+    if depth == 1:
+        mode = taps[0].cores[0].shape[1]
+        core = tn.zeros(
+            (1, mode, count), dtype=taps[0].cores[0].dtype,
+            device=taps[0].cores[0].device)
+        for label, tap in enumerate(taps):
+            core[0, :, label] = tap.cores[0][0, :, 0]
+        cores.append(core)
+    else:
+        cores.append(tn.cat([tap.cores[0] for tap in taps], dim=2))
+        for site in range(1, depth - 1):
+            left_sizes = [tap.cores[site].shape[0] for tap in taps]
+            right_sizes = [tap.cores[site].shape[2] for tap in taps]
+            mode = taps[0].cores[site].shape[1]
+            core = tn.zeros(
+                (sum(left_sizes), mode, sum(right_sizes)),
+                dtype=taps[0].cores[site].dtype,
+                device=taps[0].cores[site].device)
+            left_offset = right_offset = 0
+            for tap, left_size, right_size in zip(
+                    taps, left_sizes, right_sizes):
+                core[left_offset:left_offset+left_size, :,
+                     right_offset:right_offset+right_size] = tap.cores[site]
+                left_offset += left_size
+                right_offset += right_size
+            cores.append(core)
+        left_sizes = [tap.cores[-1].shape[0] for tap in taps]
+        mode = taps[0].cores[-1].shape[1]
+        last = tn.zeros(
+            (sum(left_sizes), mode, count),
+            dtype=taps[0].cores[-1].dtype,
+            device=taps[0].cores[-1].device)
+        left_offset = 0
+        for label, (tap, left_size) in enumerate(zip(taps, left_sizes)):
+            last[left_offset:left_offset+left_size, :, label] = (
+                tap.cores[-1][:, :, 0])
+            left_offset += left_size
+        cores.append(last)
+
+    # Encode the open shift bond as a physical label mode so torchtt can round
+    # the block while retaining unit outer ranks.
+    label_core = tn.eye(
+        count, dtype=cores[-1].dtype, device=cores[-1].device).reshape(
+            count, count, 1)
+    rounded = dict(prepared)
+    rounded['coarse_block'] = tntt.TT(cores + [label_core]).round(eps)
+    if rounded['coarse_block'].N[-1] != count:
+        raise RuntimeError('coarse block rounding did not preserve the shift label')
+    rounded.pop('taps')
+    rounded['coarse_rounded'] = True
+    return rounded
+
+
+def qtt_I_1D_polynomial_tails(prepared, p_derivative=0, eps=1e-15):
+    """Build one left-labeled fine TT from the analytic kernel polynomials."""
+    if p_derivative not in (0, 1, 2):
+        raise ValueError('p_derivative must be 0, 1, or 2')
+    kernel = prepared['kernel']
+    if kernel == 'keys':
+        shifted_coefficients = tn.tensor([
+            [0, -1,  2, -1],
+            [2,  0, -5,  3],
+            [0,  1,  4, -3],
+            [0,  0, -1,  1],
+        ], dtype=tn.float64) / 2.0
+    elif kernel == 'bspline':
+        shifted_coefficients = tn.tensor([
+            [1, -3,  3, -1],
+            [4,  0, -6,  3],
+            [1,  3,  3, -3],
+            [0,  0,  0,  1],
+        ], dtype=tn.float64) / 6.0
+    elif kernel == 'six_tap':
+        shifted_coefficients = tn.tensor([
+            [-1,   3,  -3,   1],
+            [ 4, -24,  30, -11],
+            [30,   0, -54,  28],
+            [ 4,  24,  30, -28],
+            [-1,  -3,  -3,  11],
+            [ 0,   0,   0,  -1],
+        ], dtype=tn.float64) / 36.0
+    else:
+        raise ValueError('unsupported kernel in prepared coarse block')
+    if prepared['nc'] < 1:
+        raise ValueError('the fine polynomial block requires at least one mode')
+    coefficients = d_coeff_mat(shifted_coefficients, p_derivative)
+    tails = tuple(
+        tntt.TT(qtt_polynomial_cores(row, prepared['nc']))
+        for row in coefficients
+    )
+    count = len(tails)
+    if count != prepared['label_count']:
+        raise ValueError('polynomial count does not match the coarse shift label')
+    depth = len(tails[0].cores)
+    if eps == 0 and depth > 1:
+        # Only the first core depends on the polynomial coefficients. All
+        # labels share the same monomial translation cores and final powers.
+        first = tn.cat([tail.cores[0] for tail in tails], dim=0)
+        labels = tn.eye(count, dtype=first.dtype, device=first.device)[None]
+        return tntt.TT([labels, first, *tails[0].cores[1:]])
+    cores = []
+    if depth == 1:
+        mode = tails[0].cores[0].shape[1]
+        core = tn.zeros(
+            (count, mode, 1), dtype=tails[0].cores[0].dtype,
+            device=tails[0].cores[0].device)
+        for label, tail in enumerate(tails):
+            core[label, :, 0] = tail.cores[0][0, :, 0]
+        cores.append(core)
+    else:
+        right_sizes = [tail.cores[0].shape[2] for tail in tails]
+        mode = tails[0].cores[0].shape[1]
+        first = tn.zeros(
+            (count, mode, sum(right_sizes)),
+            dtype=tails[0].cores[0].dtype,
+            device=tails[0].cores[0].device)
+        right_offset = 0
+        for label, (tail, right_size) in enumerate(zip(tails, right_sizes)):
+            first[label, :, right_offset:right_offset+right_size] = (
+                tail.cores[0][0])
+            right_offset += right_size
+        cores.append(first)
+        for site in range(1, depth - 1):
+            left_sizes = [tail.cores[site].shape[0] for tail in tails]
+            right_sizes = [tail.cores[site].shape[2] for tail in tails]
+            mode = tails[0].cores[site].shape[1]
+            core = tn.zeros(
+                (sum(left_sizes), mode, sum(right_sizes)),
+                dtype=tails[0].cores[site].dtype,
+                device=tails[0].cores[site].device)
+            left_offset = right_offset = 0
+            for tail, left_size, right_size in zip(
+                    tails, left_sizes, right_sizes):
+                core[left_offset:left_offset+left_size, :,
+                     right_offset:right_offset+right_size] = tail.cores[site]
+                left_offset += left_size
+                right_offset += right_size
+            cores.append(core)
+        cores.append(tn.cat([tail.cores[-1] for tail in tails], dim=0))
+    label_core = tn.eye(
+        count, dtype=cores[0].dtype, device=cores[0].device).reshape(
+            1, count, count)
+    block = tntt.TT([label_core] + cores).round(eps)
+    if block.N[0] != count:
+        raise RuntimeError('tail block rounding did not preserve the shift label')
+    return block
+
+
+def qtt_I_1D_from_prepared(prepared, p_derivative=0, eps=1e-15,
+                          polynomial_tails=None):
+    """Contract separately rounded coarse and tail blocks into one TT.
+
+    The contraction introduces no TT sum or uncontrolled rank growth, so the
+    joined cores are already the requested representation and need no final
+    global round.
+    """
+    if not prepared.get('coarse_rounded', False):
+        raise ValueError('round the prepared coarse shifts before assembly')
+    if p_derivative not in (0, 1, 2):
+        raise ValueError('p_derivative must be 0, 1, or 2')
+    if polynomial_tails is None:
+        polynomial_tails = qtt_I_1D_polynomial_tails(
+            prepared, p_derivative=p_derivative, eps=eps)
+    coarse = prepared['coarse_block']
+    count = prepared['label_count']
+    if coarse.N[-1] != count or polynomial_tails.N[0] != count:
+        raise ValueError('coarse and tail block TTs require matching shift labels')
+    if polynomial_tails.N[1:] != [2]*prepared['nc']:
+        raise ValueError('polynomial tails do not match the target fine scale')
+    # Contract the two physical label legs.  Absorb the resulting bridge into
+    # the first physical tail core, then omit both label cores from the output.
+    bridge = coarse.cores[-1][:, :, 0] @ polynomial_tails.cores[0][0, :, :]
+    first_tail = tn.einsum(
+        'ab,bnc->anc', bridge, polynomial_tails.cores[1])
+    joined_cores = (
+        coarse.cores[:-1] + [first_tail] + polynomial_tails.cores[2:])
+    return tntt.TT(joined_cores)
+
+
+def qtt_I_1D_6tap_prepare(mps, fscale, f_boundary, eps=1e-15,
+                          boundary='periodic_corrected'):
+    """Compatibility wrapper for the single-SVD six-tap coarse preparation."""
+    return qtt_I_1D_prepare(
+        mps, fscale, f_boundary, kernel='six_tap', boundary=boundary)
+
+
+def qtt_I_1D_6tap_round_coarse(prepared, eps=1e-15):
+    """Compatibility wrapper for rounding the shared labeled coarse block."""
+    return qtt_I_1D_round_coarse(prepared, eps=eps)
+
+
+def qtt_I_1D_6tap_polynomial_tails(prepared, p_derivative=0, eps=1e-15):
+    """Compatibility wrapper for the rounded six-tap fine block."""
+    return qtt_I_1D_polynomial_tails(
+        prepared, p_derivative=p_derivative, eps=eps)
+
+
+def qtt_I_1D_6tap_from_prepared(prepared, p_derivative=0, eps=1e-15,
+                                polynomial_tails=None):
+    """Compatibility wrapper for label contraction without a final round."""
+    return qtt_I_1D_from_prepared(
+        prepared, p_derivative=p_derivative, eps=eps,
+        polynomial_tails=polynomial_tails)

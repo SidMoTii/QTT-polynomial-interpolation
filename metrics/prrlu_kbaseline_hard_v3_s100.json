@@ -1,0 +1,67 @@
+{
+  "name": "20 repetitions: prrLU versus cached six-tap K, v3, 100 sweeps",
+  "experiment_family": "prrlu_Kbaseline_hard_v3_s100",
+  "reference_baseline": "six_tap_K",
+  "budgets": [
+    5e-15,
+    5e-10,
+    0.0008
+  ],
+  "budget_profile": "hard",
+  "repetitions": 20,
+  "repetitions_per_task": 20,
+  "coarse_level": 18,
+  "target_levels": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "max_cross_sweeps": 100,
+  "validation_size": 4096,
+  "error_metric": "uniform_full_rmse",
+  "baseline_files": [
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r20.jsonl",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r21to50.jsonl"
+  ],
+  "baseline_bond_profiles": "metrics/data/masks/v8_bond_profiles_M28.json",
+  "chunks": [
+    {
+      "task": 2,
+      "rep_start": 1,
+      "repetitions": 20,
+      "file": "metrics/data/masks/1d_function_ed_vld_Kref_prrlu_hard_v3_fullrmse_r1to20_s100.jsonl"
+    }
+  ],
+  "plot_stem": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_3x4",
+  "rank_plot_stem": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_rank_distribution",
+  "total_time_plot_stem": "metrics/plots/one_dimensional/prrlu_vs_k/prrlu_vs_K_hard_v3_r20_s100_total_time",
+  "rmse_yticks": [
+    [
+      1e-15,
+      1e-14
+    ],
+    [
+      1e-10,
+      1e-09
+    ],
+    [
+      0.0001,
+      0.001
+    ]
+  ],
+  "plot_policy": "Reuse cached K with matching repetitions. Exclude sweep/rank-capped prrLU fits, report coverage, and leave gaps if none reach validation at a level. Total time pairs complete uncapped triples and charges K coarse setup once. Use the notebook layout without budget annotations.",
+  "job_id": "3571068_2",
+  "monitor_job_id": "3571080",
+  "max_cross_rank": 201,
+  "repeats_manifest": "metrics/prrlu_kbaseline_hard_v3.json",
+  "launcher": "cluster/masks/prrlu_kbaseline_s100.sh",
+  "array_task": 2,
+  "array_job_id": "3571068"
+}

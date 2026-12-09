@@ -1,0 +1,34 @@
+% Place this 326 x 151 mm register circuit in a shifted poster scope.
+\begin{scope}[x=1mm,y=-1mm,
+    every node/.style={inner sep=0pt,outer sep=0pt,font=\PosterFont{38}{43}},
+    regwire/.style={draw=Slate,line width=2.3pt,line cap=round},
+    op/.style={draw=Slate,line width=2.2pt,fill=Lavender,rounded corners=2.2mm,
+               minimum height=23mm,minimum width=51mm},
+    kop/.style={op,draw=Violet,fill=Violet!9,minimum width=59mm}]
+  \foreach \yy in {25,75,125}
+    \draw[regwire] (66,\yy) -- (289,\yy);
+  \foreach \yy/\name/\initial in {25/{Control $C$}/{$|0^q\rangle$},
+       75/{Coarse $A$}/{$|f\rangle$},125/{Fine $B$}/{$|0^m\rangle$}}{
+    \node[anchor=west] at (1,\yy-6) {\name};
+    \node[anchor=west,text=Slate] at (1,\yy+8) {\initial};
+  }
+
+  \node[op] at (100,25) {Weights};
+  \node[op] at (100,75) {QFT};
+  % The value of register C selects both operations coherently.
+  \draw[regwire] (177,25) -- (177,125);
+  \fill[Violet] (177,25) circle[radius=2.7mm];
+  \node[anchor=south,text=Violet] at (177,19) {$k$};
+  \node[kop] at (177,75) {Phase $k$};
+  \node[kop] at (177,125) {Kernel $k$};
+  \node[op] at (242,75) {QFT$^\dagger$};
+
+  \node[anchor=west,fill=white,inner xsep=3mm,text=Slate] at (253,25) {Discard};
+  \foreach \yy/\out in {75/a,125/b}{
+    \draw[draw=Slate,fill=white,line width=2.2pt,rounded corners=1.7mm]
+      (280,\yy-10) rectangle (300,\yy+10);
+    \draw[regwire] (283,\yy+4) .. controls (283,\yy-4.2) and (297,\yy-4.2) .. (297,\yy+4);
+    \draw[regwire,->] (290,\yy+3) -- (295,\yy-5.5);
+    \node[anchor=west] at (305,\yy) {$\out$};
+  }
+\end{scope}

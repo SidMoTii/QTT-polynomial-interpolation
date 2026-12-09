@@ -16,7 +16,7 @@ import os
 # %% Data preparation
 # prepare output directory & JSONL file
 
-jsonl_path = BASE_DIR / "metrics" / "data" / "masks" / "1d_funciton.jsonl"
+jsonl_path = BASE_DIR / "metrics" / "data" / "masks" / "1d_function.jsonl"
 
 
 # %% Configuration
@@ -66,17 +66,17 @@ for i in range(reps):
     for p in range(p_coarse+1,p_final+1):
         print('dimension ',p)
         t = time()
-        ext = qtt_I_1D(fc0, p,f_h3( tn.tensor(1.0,requires_grad=False)), eps = 1e-14, order = 1, p_derivative = 0,boundary = 'linear')
+        ext = qtt_I_1D(fc0, p,f_h3( tn.tensor(1.0,requires_grad=False)), eps = 1e-14, order = 1, p_derivative = 0,boundary = 'quadratic')
         t_int = time() - t
         rmax_tti = np.max(ext.R)
         comp_tti = tt_comp(ext)
         t = time()
-        dext = (2**p_coarse)*qtt_I_1D(fc0, p,f_h3( tn.tensor(1.0,requires_grad=False)), eps = 1e-14, order = 1, p_derivative = 1,boundary = 'linear')
+        dext = (2**p_coarse)*qtt_I_1D(fc0, p,f_h3( tn.tensor(1.0,requires_grad=False)), eps = 1e-14, order = 1, p_derivative = 1,boundary = 'quadratic')
         t_dint = time() - t
         rmax_dtti = np.max(dext.R)
         comp_dtti = tt_comp(ext)
         t = time()
-        ddext = (4**p_coarse)*qtt_I_1D(fc0, p,f_h3( tn.tensor(1.0,requires_grad=False)), eps = 1e-14, order = 2, p_derivative = 2,boundary = 'linear')
+        ddext = (4**p_coarse)*qtt_I_1D(fc0, p,f_h3( tn.tensor(1.0,requires_grad=False)), eps = 1e-14, order = 2, p_derivative = 2,boundary = 'quadratic')
         t_ddint = time() - t
         rmax_ddtti  =np.max(ddext.R)
         comp_ddtti = tt_comp(ext)

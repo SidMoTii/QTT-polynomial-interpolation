@@ -1,0 +1,54 @@
+% Recompose the manuscript's vector curves in a 252 x 175 mm poster panel.
+% Viewports are in PDF points. Regenerate the text-free curves from paper/poster:
+% gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=pdfwrite -dFILTERTEXT -sOutputFile=figures/cat-state-curves.pdf ../figures/probability_upsampling.pdf
+\begin{scope}[x=1mm,y=-1mm,text=black,
+    every node/.style={inner sep=0pt,outer sep=0pt},
+    frame/.style={draw=black,line width=1.5pt},
+    tick/.style={font=\PosterFont{37}{41}},
+    inset tick/.style={font=\PosterFont{28}{32}}]
+  \def\catcrop#1#2#3#4#5{%
+    \node[anchor=north west] at (#1,#2) {\includegraphics[
+      viewport=#3,clip,width=#4mm,height=#5mm]{cat-state-curves.pdf}};}
+  % Keep the original three-series legend, including the marker and dash styles.
+  \ImageAt[viewport=19bp 226.8bp 223bp 236.8bp,clip]{2}{1.5}{247}{probability_upsampling.pdf}
+
+  % The left-hand display margin runs to q=-6. All original data for
+  % -5 <= q <= 5 are drawn, including the tails along the zero line.
+  \begin{scope}[even odd rule]
+    \clip (52.9,21) -- (248,21) -- (248,144.2) -- (249,144.2) --
+          (249,145) -- (51.73,145) -- (51.73,144.2) -- (52.9,144.2) -- cycle
+          (178,25) rectangle (246.5,101);
+    \catcrop{51.73}{20}{41.31 132.12061 233.28 207.432}{197.27}{125}
+  \end{scope}
+  \draw[frame] (32,20) rectangle (249,145);
+  \foreach \x/\value in {71.45/-4,110.91/-2,150.36/0,189.82/2,229.27/4}{
+    \draw[frame] (\x,145) -- ++(0,2);
+    \node[tick,anchor=north] at (\x,148) {$\value$};}
+  \foreach \y/\value in {145/0,92.25/0.5,39.50/1.0}{
+    \draw[frame] (32,\y) -- ++(-2,0);
+    \node[tick,anchor=east] at (29,\y) {$\value$};}
+  \node[font=\PosterFont{40}{44},rotate=90] at (5,84) {$\rho$};
+  \node[font=\rmfamily\PosterFont{39}{43}] at (140.5,169) {Oscillator position $q$};
+
+  % The full-grid error keeps its own q scale above the left density tail.
+  \node[font=\rmfamily\PosterFont{28}{32}] at (88,27)
+    {Error $10^3(\widehat{\rho}-\rho_{\rm ref})$};
+  \catcrop{48}{35}{41.31 28.944 233.28 104.255397}{80}{65}
+  \draw[frame] (48,35) rectangle (128,100);
+  \foreach \x/\value in {56/-4,88/0,120/4}{
+    \draw[frame] (\x,100) -- ++(0,1.3);
+    \node[inset tick,anchor=north] at (\x,101.6) {$\value$};}
+  \foreach \y/\value in {99.43/-4,65.70/0,48.84/2}{
+    \draw[frame] (48,\y) -- ++(-1.3,0);
+    \node[inset tick,anchor=east] at (46.2,\y) {$\value$};}
+
+  % Keep the original interference-node zoom and its coarse input samples.
+  \catcrop{181}{23}{168.0102 162.245165 227.5209 202.913317}{63}{43.05}
+  \draw[frame] (181,23) rectangle (244,66.05);
+  \foreach \x/\value in {204.625/0.30,230.875/0.35}{
+    \draw[frame] (\x,66.05) -- ++(0,1.4);
+    \node[inset tick,anchor=north] at (\x,68) {$\value$};}
+  \foreach \y/\value in {64.1/0,42.07/0.05}{
+    \draw[frame] (181,\y) -- ++(-1.4,0);
+    \node[inset tick,anchor=east] at (179,\y) {$\value$};}
+\end{scope}

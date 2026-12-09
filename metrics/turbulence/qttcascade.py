@@ -5,6 +5,10 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 import torch as tn
 import torchtt as tntt
 from src.qtt_interpolation.utils import *
+from src.qtt_interpolation.volume_interpolation import (
+    interpolate_morton_cubic,
+    prepare_morton_cubic,
+)
 
 
 def d_coeff_mat(M, order=0):
@@ -159,11 +163,29 @@ def qtt_skquad3d_p(mps, fscale, eps = 1e-15,epsilon = 0.1,boundary='lineare',p_d
 
     return f_kcs
 
-def gen_noisy_qtt(Nscales,nrank,cscale=2,var=1,dims=3,pdim=2):
+def gen_noisy_qtt(Nscales, nrank, cscale=2, var=1, dims=3, pdim=2, *, cap_and_normalize=True, normalize_variance=True, coarse_rank_cap=5):
+    """Generate random octaves, optionally capping and normalizing their ranks and variance."""
     noises = []
-    for scale in range(cscale,Nscales):
-        noises.append(tntt.randn([pdim]*dims*scale,[1]+[nrank]*(dims*scale-1)+[1],var=var).to_qtt().round(rmax=5) ) 
+    for scale in range(cscale, Nscales):
+        modes = dims * scale
+        ranks = [1] + [nrank] * (modes - 1) + [1]
+        octave = tntt.randn([pdim] * modes, ranks, var=var)
+        if pdim != 2:
+            octave = octave.to_qtt()
+        if cap_and_normalize:
+            octave = octave.round(rmax=coarse_rank_cap)
+        if cap_and_normalize and normalize_variance and var > 0:
+            # The hard rank cap discards a growing fraction of the octave
+            # energy as the grid grows. Restore the variance before weighting.
+            count = pdim ** modes
+            mean = octave.sum() / count
+            variance = octave.norm(squared=True) / count - mean.square()
+            if variance <= 0:
+                raise ValueError(f"Cannot normalize zero variance at octave {scale}")
+            octave = octave * tn.sqrt(var / variance)
+        noises.append(octave)
     return noises
+
 
 def mx(coesf):
         return [0] + coesf 
@@ -686,7 +708,13 @@ def gen_qTT_cascade_3d_CC(Nscales=10, nrank=10, noise_scale=5,noctaves=5,  level
 
 
 
-def gen_qTT_cascade_3d(Nscales=10, nrank=10, levels=None, seed=None,epsilon=0.1 , method = 'skc', eps=1e-10,var=1,order=1, field='stream'):
+def gen_qTT_cascade_3d(Nscales=10, nrank=10, levels=None, seed=None,epsilon=0.1 , method = 'skc', eps=1e-10,var=1,order=1, field='stream',
+                       *, return_pre_round=False, labeled_tti=True,
+                       manuscript_octaves=False, grouped_octaves=False, capped_octaves=False,
+                       coarse_rank_cap=5, interpolation_eps=None):
+    """Generate the cascade and optionally return velocity just before its final round."""
+    if return_pre_round and field != 'velocity':
+        raise ValueError('pre-round fields are only available for velocity')
 
     if levels is None:
         levels = Nscales
@@ -694,9 +722,18 @@ def gen_qTT_cascade_3d(Nscales=10, nrank=10, levels=None, seed=None,epsilon=0.1 
         tn.manual_seed(seed)
 
     # Initialize the stream function uniformly.
-    noisex = gen_noisy_qtt(levels,nrank,var=var,cscale=2,dims=1,pdim=8)
-    noisey = gen_noisy_qtt(levels,nrank,var=var,cscale=2,dims=1,pdim=8)
-    noisez = gen_noisy_qtt(levels,nrank,var=var,cscale=2,dims=1,pdim=8)
+    if sum((manuscript_octaves, grouped_octaves, capped_octaves)) > 1:
+        raise ValueError('choose one random octave initializer')
+    if manuscript_octaves:
+        octave_options = dict(dims=3, pdim=2, cap_and_normalize=False)
+    elif grouped_octaves:
+        octave_options = dict(dims=1, pdim=8, cap_and_normalize=False)
+    else:
+        octave_options = dict(dims=1, pdim=8, normalize_variance=not capped_octaves,
+                              coarse_rank_cap=coarse_rank_cap)
+    noisex, noisey, noisez = (
+        gen_noisy_qtt(levels, nrank, var=var, **octave_options) for _ in range(3)
+    )
 
     if field == 'stream':
         Ax = 0
@@ -738,7 +775,11 @@ def gen_qTT_cascade_3d(Nscales=10, nrank=10, levels=None, seed=None,epsilon=0.1 
         return Az, Ay, Az
 
     elif field == 'velocity':
+        if not noisex:
+            raise ValueError('velocity requires at least one cascade octave')
         base_scaling = 2.0 ** (-1.0/3.0)
+        if interpolation_eps is None:
+            interpolation_eps = min(eps, 1e-14)
         #pyAx = 0
         #pzAx = 0
         #pxAy = 0
@@ -760,6 +801,23 @@ def gen_qTT_cascade_3d(Nscales=10, nrank=10, levels=None, seed=None,epsilon=0.1 
                 raise Exception('Not implemented')
 
             # Interpolate to full resolution using splines interpolation
+
+            elif method == 'skc' and labeled_tti:
+                kernel = {1: 'keys', 2: 'bspline'}[order]
+                Ax, Ay, Az = (
+                    prepare_morton_cubic(noise[i], eps=interpolation_eps)
+                    for noise in (noisex, noisey, noisez)
+                )
+
+                def derivative(prepared, axis):
+                    orders = tuple(int(j == axis) for j in range(3))
+                    return am * interpolate_morton_cubic(
+                        prepared, Nscales, eps=interpolation_eps,
+                        kernel=kernel, derivatives=orders)
+
+                pyAx, pzAx = derivative(Ax, 1), derivative(Ax, 2)
+                pxAy, pzAy = derivative(Ay, 0), derivative(Ay, 2)
+                pxAz, pyAz = derivative(Az, 0), derivative(Az, 1)
 
             elif method == 'skc':
                 pyAx =  qtt_skcubic3d_p(am *noisex[i],Nscales,  eps=eps, epsilon=epsilon, order=order, p_derivative=[0,1,0])
@@ -785,10 +843,8 @@ def gen_qTT_cascade_3d(Nscales=10, nrank=10, levels=None, seed=None,epsilon=0.1 
             vy += (-1)*pxAz + pzAx
             vz += pxAy - pyAx
 
-        vy = vy.round(eps)
-        vx = vx.round(eps)
-        vz = vz.round(eps)
-
-        return vx, vy, vz
+        pre_round = (vx, vy, vz)
+        rounded = tuple(component.round(eps) for component in pre_round)
+        return (pre_round, rounded) if return_pre_round else rounded
     else:
         raise Exception('Field not implemented')

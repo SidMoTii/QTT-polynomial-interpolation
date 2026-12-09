@@ -1,0 +1,167 @@
+{
+  "complete": true,
+  "prrlu_rows": 200,
+  "expected_rows": 200,
+  "K_rows_reused": 200,
+  "K_recomputed": false,
+  "budgets": [
+    1e-13,
+    5e-10,
+    0.0008
+  ],
+  "max_cross_sweeps": 100,
+  "coverage": [
+    {
+      "method": "cross",
+      "scale": 19,
+      "attempted": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 8
+    },
+    {
+      "method": "cross",
+      "scale": 20,
+      "attempted": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 11
+    },
+    {
+      "method": "cross",
+      "scale": 21,
+      "attempted": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 12
+    },
+    {
+      "method": "cross",
+      "scale": 22,
+      "attempted": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 19
+    },
+    {
+      "method": "cross",
+      "scale": 23,
+      "attempted": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 17
+    },
+    {
+      "method": "cross",
+      "scale": 24,
+      "attempted": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 25,
+      "attempted": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 26,
+      "attempted": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 27,
+      "attempted": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    },
+    {
+      "method": "cross",
+      "scale": 28,
+      "attempted": 20,
+      "uncapped": 20,
+      "capped": 0,
+      "selected": 20,
+      "missing": 0,
+      "budget_passes": 20
+    }
+  ],
+  "total_time_paired_counts": {},
+  "selected_prrlu_rows": 200,
+  "plotted_derivatives": [
+    0
+  ],
+  "valid_repetitions_target": null,
+  "validity_policy": "Report all twenty finite final TTs per method and level. Threshold passes and stop reasons are diagnostic, not exclusion rules.",
+  "worsening_policy": {
+    "worsening_patience": 3,
+    "worsening_rtol": 0.01,
+    "worsening_min_sweeps": 5
+  },
+  "returned_iterate": "last",
+  "include_all_final_iterates": true,
+  "method_sources": {
+    "cross": {
+      "file": "metrics/data/masks/1d_function_ed_vld_Kref_prrlu_hard_v3_f1e13_only_worsening_fullrmse_r1to20_s100.jsonl",
+      "experiment_family": "prrlu_Kbaseline_hard_v3_f1e13_worsening_r20"
+    },
+    "d cross": {
+      "file": "metrics/data/masks/1d_function_ed_vld_Kref_prrlu_hard_v3_worsening_fullrmse_r1to20_s100.jsonl",
+      "experiment_family": "prrlu_Kbaseline_hard_v3_worsening_r20"
+    },
+    "dd cross": {
+      "file": "metrics/data/masks/1d_function_ed_vld_Kref_prrlu_hard_v3_worsening_fullrmse_r1to20_s100.jsonl",
+      "experiment_family": "prrlu_Kbaseline_hard_v3_worsening_r20"
+    }
+  },
+  "method_source_sha256": {
+    "metrics/data/masks/1d_function_ed_vld_Kref_prrlu_hard_v3_f1e13_only_worsening_fullrmse_r1to20_s100.jsonl": "236ed9298212fbefa2e3f09b4c62212edc8f42b7d396a3b02b7bd923313c2395",
+    "metrics/data/masks/1d_function_ed_vld_Kref_prrlu_hard_v3_worsening_fullrmse_r1to20_s100.jsonl": "3a36463b1f92e9073409cbc23918da65703f8efc9288ae10f213358d50c9430a"
+  },
+  "total_times_recomputed_from_method_times": true,
+  "plot_format_source": "metrics/plotting.ipynb cell 9; compression column with internal-rank inset, shaded uncertainty, regular titles, scientific function axes, renamed methods",
+  "uncertainty": "mean +/- SEM across all finite final iterates",
+  "uncertainty_display": "shaded bands",
+  "rank_inset": "Internal bond ranks at cached profile level: K cached repetition 1; prrLU median and interquartile range across reported repetitions",
+  "stop_counts": {
+    "cross": {
+      "e_vld": 171,
+      "error_worsening": 29
+    },
+    "d cross": {},
+    "dd cross": {}
+  },
+  "missing_point_policy": "All finite final iterates are included regardless of stop reason or guide pass",
+  "total_time_definition": "prrLU=sum(three method times); K=one shared coarse setup plus three fine builds",
+  "baseline_sha256": {
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r20.jsonl": "469c27ff1b07735114165d4801a4dfed51dbacdc0e5f60ec498a51a8878bc53e",
+    "metrics/data/masks/1d_function_ed_vld_reset_v8_split_tti_shared_fullrmse_r21to50.jsonl": "74560511c1c95bb216c8c2e6e62f14d285f1e84b241c73b8ff4e713aaf640d7b",
+    "metrics/data/masks/v8_bond_profiles_M28.json": "53a2f82fd85b9e395bbbc7755ea972f0e1625c6008db1d001f94656d3489d14b"
+  }
+}
